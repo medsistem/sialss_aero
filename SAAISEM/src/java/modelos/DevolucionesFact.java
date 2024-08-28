@@ -17,6 +17,7 @@ public class DevolucionesFact {
     String clavepro, descripcion, lote, caducidad, requerido, ubicacion, surtido, devolucion, costo, monto, documento, iddocumento;
     int folio,origen,proyecto,proyectoM;
     String fechamov, docreferencia, docmovimiento, iddevolucion;
+    private String desproy;
 
     public String getIddevolucion() {
         return iddevolucion;
@@ -216,6 +217,20 @@ public class DevolucionesFact {
 
     public void setProyectoM(int proyectoM) {
         this.proyectoM = proyectoM;
+    }
+
+    /**
+     * @return the desproy
+     */
+    public String getDesproy() {
+        return desproy;
+    }
+
+    /**
+     * @param desproy the desproy to set
+     */
+    public void setDesproy(String desproy) {
+        this.desproy = desproy;
     }
     
 }

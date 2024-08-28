@@ -1027,12 +1027,12 @@
         <servlet-name>MovimientoInventario</servlet-name>
         <url-pattern>/MovimientoInventario</url-pattern>
     </servlet-mapping>
-    <listener>
+    <!--  <listener>
         <listener-class>com.medalfa.saa.cronJobs.FoliosUrgentesCron</listener-class>
     </listener>
     <listener>
         <listener-class>com.medalfa.saa.cronJobs.IncidenciaReciboCron</listener-class>
-    </listener>
+    </listener>-->
     <session-config>
         <session-timeout>
             3600

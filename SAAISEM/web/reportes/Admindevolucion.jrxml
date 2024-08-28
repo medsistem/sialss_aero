@@ -78,7 +78,7 @@ ORDER BY M.F_ProMov + 0;]]>
 	<pageHeader>
 		<band height="94">
 			<textField isStretchWithOverflow="true">
-				<reportElement uuid="2fa00f35-a6fa-4f60-9d8e-1312e126dafa" x="145" y="49" width="286" height="16"/>
+				<reportElement uuid="2fa00f35-a6fa-4f60-9d8e-1312e126dafa" x="145" y="40" width="330" height="25"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="SansSerif" size="8" isBold="true"/>
 				</textElement>
@@ -92,7 +92,7 @@ ORDER BY M.F_ProMov + 0;]]>
 				<text><![CDATA[FOLIO DEVOLUCION:]]></text>
 			</staticText>
 			<staticText>
-				<reportElement uuid="c27b3cb2-5b49-42d7-8b6e-0eeb56115486" x="186" y="35" width="212" height="13"/>
+				<reportElement uuid="c27b3cb2-5b49-42d7-8b6e-0eeb56115486" x="187" y="27" width="212" height="13"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="SansSerif"/>
 				</textElement>
@@ -113,7 +113,7 @@ ORDER BY M.F_ProMov + 0;]]>
 				<textFieldExpression><![CDATA[$F{F_DocDev}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement uuid="6be46b34-f50c-460a-a987-8357a2a33a47" x="219" y="1" width="138" height="13"/>
+				<reportElement uuid="6be46b34-f50c-460a-a987-8357a2a33a47" x="147" y="1" width="314" height="13"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="SansSerif"/>
 				</textElement>
@@ -162,7 +162,7 @@ ORDER BY M.F_ProMov + 0;]]>
 				<textFieldExpression><![CDATA[$F{F_Direc}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement uuid="86946d24-83aa-4ec7-b3dd-81a25094ad1f" x="145" y="14" width="286" height="21"/>
+				<reportElement uuid="86946d24-83aa-4ec7-b3dd-81a25094ad1f" x="145" y="14" width="316" height="13"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial" size="7" isBold="false"/>
 				</textElement>

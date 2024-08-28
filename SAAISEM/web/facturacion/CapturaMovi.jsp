@@ -134,7 +134,7 @@
                             <%
                                 try {
                                     con.conectar();
-                                    ResultSet rset = con.consulta("SELECT F_IdCon,CONCAT('[',F_IdCon,']  ',F_DesCon) AS F_DesCon FROM tb_coninv WHERE  F_IdCon  IN (11,62,19,18,2,10,16,23,6,9,30,53,59,58,66,54,68,57,67,70,71,63,69,72);");
+                                    ResultSet rset = con.consulta("SELECT F_IdCon,CONCAT('[',F_IdCon,']  ',F_DesCon) AS F_DesCon FROM tb_coninv WHERE  F_IdCon  IN (2,5,11,62,19,18,10,16,23,6,9,30,53,59,58,66,54,68,57,67,70,71,63,69,72);");
                                     while (rset.next()) {
                             %>
                             <option value="<%=rset.getString(1)%>"

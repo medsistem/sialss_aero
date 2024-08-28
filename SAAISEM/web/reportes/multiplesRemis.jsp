@@ -364,6 +364,7 @@
                         parameters.put("ImagenControlado", ImagenControlado);
                         parameters.put("CargoResponsable", CargoResponsable);
                         parameters.put("NombreResponsable", NombreResponsable);
+                       reportFile = new File(application.getRealPath("/reportes/ImprimeFolios.jasper"));
                     }
               
                 
@@ -388,7 +389,7 @@
                 // printRequestAttributes.add(Sides.ONE_SIDED);
                 exporter.setParameter(JRExporterParameter.JASPER_PRINT, jasperPrint);
                 exporter.setParameter(JRPrintServiceExporterParameter.PRINT_REQUEST_ATTRIBUTE_SET,
-                        printRequestAttributes);
+                 printRequestAttributes);
 
                 exporter.setParameter(JRPrintServiceExporterParameter.PRINT_SERVICE_ATTRIBUTE_SET, impresoras[Epson].getAttributes());
                 exporter.setParameter(JRPrintServiceExporterParameter.DISPLAY_PAGE_DIALOG, Boolean.FALSE);

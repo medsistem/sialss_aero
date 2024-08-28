@@ -31,7 +31,7 @@
         usua = (String) sesion.getAttribute("nombre");
         tipo = (String) sesion.getAttribute("Tipo");
         username = (String) sesion.getAttribute("Usuario");
-        if(!tipo.equals("1") && !tipo.equals("7") && !tipo.equals("12") && !tipo.equals("9") && !username.equals("silvinomm") && !username.equals("ivaned") && !username.equals("robert") && !username.equals("mjgalindo") && !username.equals("AArriaga") && !username.equals("MVelazquez") ){
+        if(!tipo.equals("1") && !tipo.equals("7") && !tipo.equals("12") && !tipo.equals("9")  && !username.equals("ivaned") && !username.equals("robert")  ){
             response.sendRedirect("./index.jsp");
         }} else {
         response.sendRedirect("index.jsp");
@@ -94,11 +94,12 @@
                             <thead>
                                 <tr>
                                      <th scope="col">Fecha Dev.</th>
-                                     <th scope="col">Doc. Dev.</th>
+                                     <th scope="col">Documento Devolución</th>
                                      <th scope="col">Clave Cli.</th>
                                      <th scope="col">Nombre</th>
                                      <th scope="col">Fec. Ent.</th>
-                                     <th scope="col">Doc. Ref.</th>
+                                     <th scope="col">Documento Referencia</th>
+                                     <th scope="col">Proyecto</th>
                                      <th scope="col">Devolución</th>
                                      <th scope="col">Marbete</th>
                                 </tr>
@@ -112,6 +113,7 @@
                                     <td><c:out value="${detalle.unidad}" /></td>
                                     <td class="text-center"><c:out value="${detalle.fechaentrega}" /></td>
                                     <td class="text-center"><c:out value="${detalle.docreferencia}" /></td>
+                                    <td class="text-center"><c:out value="${detalle.desproy}" /></td>
                                     <td class="text-center"><a href="reimpDevolucion.jsp?fol_gnkl=<c:out value="${detalle.docmovimiento}" />" target="_blank"  class="btn btn-block btn-info form-control glyphicon glyphicon-print"></a></td>
                                     <td class="text-center"><a href="reportes/MarbeteDevo.jsp?fol_gnkl=<c:out value="${detalle.docreferencia}" />&Proyecto=<c:out value="${detalle.proyecto}" />" target="_blank"  class="btn btn-block btn-primary form-control glyphicon glyphicon-print"></a></td>
                                 </tr>
@@ -156,7 +158,7 @@
                 //alert(elemento);
                 var pass = document.getElementById(elemento).value;
                 var id = elemento.split("ContraCancel");
-                if (pass === "rosalino") {
+                if (pass === "D3vlo04") {
                     //alert(pass);
                     document.getElementById(id[1]).disabled = false;
                     //$(id[1]).prop("disabled", false);
