@@ -625,7 +625,8 @@
 
                         <li class="divider"></li>
                         <li><a href="/SIALSS_MULTI/ParametrofacturaU.jsp">Parametro Facturación por usuario Proyecto</a></li>
-                      
+                        <li><a href="/SIALSS_MULTI/facturacion/CapturaMovi.jsp">Captura Movimiento</a></li>
+                        <li class="divider"></li>
                         <!--
                            <li><a href="#"  onclick="window.open('/SIALSS_MULTI/modula/modulaHistorico.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Histórico Modula</a></li>
                         -->
