@@ -179,7 +179,7 @@ public class ReporteadorV2 extends HttpServlet {
 
                 case "municipio":
                     campos.append(", m.F_DesMunIS AS Municipio");
-                    tablas.append(" INNER JOIN tb_muniis AS m ON u.F_ClaMun = m.F_ClaMunIS");
+                    tablas.append(" INNER JOIN tb_muniis AS m ON  j.F_ClaJurIS = m.F_JurMunIS AND  j.F_Estado = m.F_Estado AND U.F_ClaMun = M.F_ClaMunIS");
                     break;
 
                 case "nivel":
@@ -369,7 +369,7 @@ public class ReporteadorV2 extends HttpServlet {
                         separator = ",";
                     }
 
-                    tablas.append(" INNER JOIN tb_muniis AS m ON u.F_ClaMun = m.F_ClaMunIS");
+                    tablas.append(" INNER JOIN tb_muniis AS m ON  j.F_ClaJurIS = m.F_JurMunIS AND  j.F_Estado = m.F_Estado AND U.F_ClaMun = M.F_ClaMunIS");
                     campos.append(separator);
                     campos.append("m.F_DesMunIS AS Municipio");
                     agrupamientos.append(separator);

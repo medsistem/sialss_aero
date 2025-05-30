@@ -166,8 +166,9 @@
                                 </select>
 
                             </div>
-                            <div class="col-sm-1">                                      
-                                <button class="btn btn-block btn-primary glyphicon glyphicon-refresh" type = "submit" value = "refresh" name = "accion" ></button>
+                            <div class="col-sm-1">      
+                                <input type="hidden"  id="tipcap" name="tipcap" value="1"  />
+                                <button class="btn btn-block btn-primary glyphicon glyphicon-refresh" type = "submit" value = "refresh1" name = "accion" ></button>
                             </div>
 
                             <div class="col-sm-1">
@@ -319,7 +320,7 @@
                                     </select>
                                 </div>
                                 <div class="col-sm-3">
-                                    <button class="btn btn-block btn-primary glyphicon glyphicon-refresh" type = "submit" value = "refresh" name = "accion" ></button>
+                                    <button class="btn btn-block btn-primary glyphicon glyphicon-refresh" type = "submit" value = "refresh1" name = "accion" ></button>
                                 </div>
                                 <div class="col-sm-3">
                                     <label for="prov" class="control-label"><a href="marcas.jsp" target="_blank">Alta de Marca</a></label>
@@ -448,7 +449,7 @@
                                 </select>
                             </div>
                             <div class="col-sm-1">
-                                <button class="btn btn-block btn-primary glyphicon glyphicon-refresh" type = "submit" value = "refresh" name = "accion" ></button>
+                                <button class="btn btn-block btn-primary glyphicon glyphicon-refresh" type = "submit" value = "refresh1" name = "accion" ></button>
                             </div>
                             <div class="col-sm-1">
                                 <label for="prov" class="col-sm-1 control-label"><a href="marcas.jsp" target="_blank">Alta</a></label>

@@ -1342,10 +1342,10 @@ public class InterfaceSendetoDaoImpl implements InterfaceSenderoDao {
                 compras.setPzaCajas(rs.getInt(26));
                 compras.setCajasI(rs.getInt(27));
                 compras.setProyecto(rs.getInt(28));
-                if (compras.getFolLot() == 0) {
+              //  if (compras.getFolLot() == 0) {
                     compras.setIndiceAInsertar(indiceLote);
                     indiceLote = indiceLote + 1;
-                }
+             //   }
                 String queryperdido = "select F_Presentacion, F_UniMed, Plazo_Pago from tb_pedidoisem2017 where F_NoCompra = '" + ordenCompra + "' and F_Clave = '" + rs.getString(1) + "' ";
                 String especial = "select  F_FileFac, F_FecCad, F_Marca,F_FileRemi,F_FolFac, F_FecApl, F_Hora,F_FactorEmpaque,F_OrdenSuministro from tb_compratemp where F_IdCom='" + IdReg + "' ";
                 psPedidoIsem = con.getConn().prepareStatement(queryperdido);
@@ -1400,18 +1400,18 @@ public class InterfaceSendetoDaoImpl implements InterfaceSenderoDao {
                 psInsertCompra.setString(13, c.getUser());
                 psInsertCompra.setString(14, c.getObservaciones());
                 
-                if (c.getFolLot() != 0) {
-                    psInsertLote = con.getConn().prepareStatement(ACTUALIZAR_TB_LOTE);
-                    psInsertLote.setInt(1, c.getExistenciaInsertar());
-                    psInsertLote.setInt(2, c.getFolLot());
-                    psInsertLote.setString(3, UbicaNS);//Ubicacion
-                    psInsertLote.setInt(4, c.getProyecto());
-                    psInsertLote.execute();
-                    psInsertKardex.setInt(6, c.getFolLot());
-                    psInsertCompra.setInt(15, c.getFolLot());
-                    psInsertCompra.setInt(36, c.getFolLot());
-
-                } else {
+//                if (c.getFolLot() != 0) {
+//                    psInsertLote = con.getConn().prepareStatement(ACTUALIZAR_TB_LOTE);
+//                    psInsertLote.setInt(1, c.getExistenciaInsertar());
+//                    psInsertLote.setInt(2, c.getFolLot());
+//                    psInsertLote.setString(3, UbicaNS);//Ubicacion
+//                    psInsertLote.setInt(4, c.getProyecto());
+//                    psInsertLote.execute();
+//                    psInsertKardex.setInt(6, c.getFolLot());
+//                    psInsertCompra.setInt(15, c.getFolLot());
+//                    psInsertCompra.setInt(36, c.getFolLot());
+//
+//                } else {
                     psInsertLote = con.getConn().prepareStatement(INSERTAR_TB_LOTE);
                     psInsertLote.setString(1, c.getClave());
                     psInsertLote.setString(2, c.getLote());
@@ -1432,7 +1432,7 @@ public class InterfaceSendetoDaoImpl implements InterfaceSenderoDao {
                     psInsertCompra.setInt(15, c.getIndiceAInsertar());
                     psInsertCompra.setInt(36, c.getIndiceAInsertar());
 
-                }
+//                }
                 psInsertCompra.setInt(16, c.getTarimas());
                 psInsertCompra.setInt(17, c.getTarimasI());
                 psInsertCompra.setInt(18, c.getCajasI());

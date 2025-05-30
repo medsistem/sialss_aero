@@ -5,7 +5,7 @@
 	<property name="ireport.y" value="0"/>
 	<parameter name="Usu" class="java.lang.String"/>
 	<queryString>
-		<![CDATA[SELECT F.F_ClaDoc, O.F_Req, F.F_ClaCli, U.F_NomCli, DATE_FORMAT(F.F_FecApl, '%d/%m/%Y') AS F_FecApl, F.F_StsFact, FORMAT(SUM(F.F_Monto), 2) AS F_Monto, DATE_FORMAT(F.F_FecEnt, '%d/%m/%Y') AS F_FecEnt, F_Min AS FECMIN, F_Max AS FECMAX FROM tb_factura F LEFT JOIN tb_obserfact O ON F.F_ClaDoc = O.F_IdFact AND F.F_Proyecto = O.F_Proyecto INNER JOIN tb_uniatn U ON F.F_ClaCli = U.F_ClaCli INNER JOIN tb_imprelacion R ON F.F_ClaDoc = R.F_ClaDoc AND F.F_Proyecto = R.F_Proyecto WHERE R.F_User = $P{Usu} GROUP BY F.F_ClaDoc, F.F_Proyecto ORDER BY F.F_ClaDoc + 0]]>
+		<![CDATA[SELECT F.F_ClaDoc, IFNULL(O.F_Req, 'V') as F_Req, F.F_ClaCli, U.F_NomCli, DATE_FORMAT(F.F_FecApl, '%d/%m/%Y') AS F_FecApl, F.F_StsFact, FORMAT(SUM(F.F_Monto), 2) AS F_Monto, DATE_FORMAT(F.F_FecEnt, '%d/%m/%Y') AS F_FecEnt, F_Min AS FECMIN, F_Max AS FECMAX FROM tb_factura F LEFT JOIN tb_obserfact O ON F.F_ClaDoc = O.F_IdFact AND F.F_Proyecto = O.F_Proyecto INNER JOIN tb_uniatn U ON F.F_ClaCli = U.F_ClaCli INNER JOIN tb_imprelacion R ON F.F_ClaDoc = R.F_ClaDoc AND F.F_Proyecto = R.F_Proyecto WHERE R.F_User = $P{Usu}  AND F.F_StsFact = 'A' GROUP BY F.F_ClaDoc, F.F_Proyecto ORDER BY F.F_ClaDoc + 0]]>
 	</queryString>
 	<field name="F_ClaDoc" class="java.lang.Integer">
 		<fieldDescription><![CDATA[]]></fieldDescription>

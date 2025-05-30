@@ -51,8 +51,12 @@ public class Altas extends HttpServlet {
         String usua = (String) sesion.getAttribute("nombre");
         String clave = "", descr = "", cb = "", Cuenta = "", Marca = "", codbar2 = "", PresPro = "", tipo = "";
         int ban1 = 0, contador = 0, ban2 = 0, tipcap = 0;
+        
         String boton = request.getParameter("accion");
+        tipcap = Integer.parseInt(request.getParameter("tipcap"));
         String ancla = "";
+        
+        System.out.println("tipcap: "+tipcap);
         try {
             if (request.getParameter("accion").equals("codigo")) {
                 try {
@@ -236,9 +240,10 @@ public class Altas extends HttpServlet {
 
                 }
             }
-            if (request.getParameter("accion").equals("refresh")) {
+            if (request.getParameter("accion").equals("refresh1")) {
                 try {
                     ban1 = 1;
+                    ban2 = 0;
                     descr = request.getParameter("descripci");
                     clave = request.getParameter("clave1");
                     PresPro = request.getParameter("Presentaci");
@@ -246,6 +251,20 @@ public class Altas extends HttpServlet {
 
                 }
             }
+            
+            if (request.getParameter("accion").equals("refresh")) {
+                try {
+                    ban1 = 1;
+                    ban2 = 0;
+                    descr = request.getParameter("descripci");
+                    clave = request.getParameter("clave1");
+                    PresPro = request.getParameter("Presentaci");
+                } catch (Exception e) {
+
+                }
+            }
+            
+        
 
             ///Ingreso manual
             if (request.getParameter("accion").equals("capturar")) {

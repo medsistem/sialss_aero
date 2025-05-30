@@ -112,7 +112,7 @@ boolean editable = false;
                 sesion.setAttribute("fecha_ini", fecha_ini);
                 sesion.setAttribute("fecha_fin", fecha_fin);
                 System.out.println("fecha_ini:" + fecha_ini + " fecha_fin:" + fecha_fin);
-                Consulta = "SELECT DATE_FORMAT(D.F_FecDev,'%d/%m/%Y') AS F_FecDev,D.F_DocDev,F.F_ClaCli,U.F_NomCli,DATE_FORMAT(F.F_FecEnt,'%d/%m/%Y') AS F_FecEnt,D.F_DocRef,D.F_IdDev, D.F_Proyecto, p.F_DesProy FROM tb_devoluciones D INNER JOIN tb_factura F ON D.F_DocRef=F.F_ClaDoc INNER JOIN tb_uniatn U ON F.F_ClaCli=U.F_ClaCli INNER JOIN tb_proyectos p ON D.F_Proyecto = p.F_Id WHERE D.F_FecDev BETWEEN ? AND ? GROUP BY D.F_DocRef ORDER BY D.F_DocDev;";
+                Consulta = "SELECT DATE_FORMAT(D.F_FecDev,'%d/%m/%Y') AS F_FecDev,D.F_DocDev,F.F_ClaCli,U.F_NomCli,DATE_FORMAT(F.F_FecEnt,'%d/%m/%Y') AS F_FecEnt,D.F_DocRef,D.F_IdDev, D.F_Proyecto, p.F_DesProy FROM tb_devoluciones D INNER JOIN tb_factura F ON D.F_DocRef=F.F_ClaDoc INNER JOIN tb_uniatn U ON F.F_ClaCli=U.F_ClaCli INNER JOIN tb_proyectos p ON D.F_Proyecto = p.F_Id WHERE D.F_FecDev BETWEEN ? AND ? GROUP BY D.F_DocRef ,D.F_DocDev ORDER BY D.F_DocDev;";
                 ps = con.getConn().prepareStatement(Consulta);
                 ps.setString(1, fecha_ini + " 00:00:00");
                 ps.setString(2, fecha_fin + " 23:59:59");
