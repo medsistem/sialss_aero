@@ -38,9 +38,9 @@ public class conection {
         
         this.UsuarioBD = "saa_sialss";
         this.Password = "C3n+05@2605@2022";
-        this.Url = "jdbc:mariadb://127.0.0.1:3306/sialss_multi";
-//          this.Url = "jdbc:mariadb://189.194.249.162:3306/sialss_multi";
-//      this.Url = "jdbc:mariadb://10.22.1.13:3306/sialss_multi?autoReconnect=true"; 
+//        this.Url = "jdbc:mariadb://127.0.0.1:3306/sialss_multi";
+//          this.Url = "jdbc:mariadb://192.168.0.180:3306/sialss_multi";
+      this.Url = "jdbc:mariadb://192.168.0.184:3306/sialss_multi?autoReconnect=true"; 
         this.DriverClassName = "org.mariadb.jdbc.Driver";            
         
     }

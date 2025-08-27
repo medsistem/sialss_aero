@@ -44,11 +44,11 @@ java.util.Date fecha = new Date();
         <!-- Estilos CSS -->
         <link href="css/bootstrap.css" rel="stylesheet">
         <link rel="stylesheet" href="css/cupertino/jquery-ui-1.10.3.custom.css" />
-        <link href="css/navbar-fixed-top.css" rel="stylesheet">
+        
         <link href="css/datepicker3.css" rel="stylesheet">
         <link rel="stylesheet" type="text/css" href="css/dataTables.bootstrap.css">
         <!---->
-        <title>SIE Sistema de Ingreso de Entradas</title>
+        <title>SIALSS MULTI</title>
     </head>
     <body>
         <div class="container">
@@ -114,7 +114,7 @@ java.util.Date fecha = new Date();
                                         <td><%=rset.getString(6)%></td>
                                         
                                         <td>
-                                            <a href="reimpReporte.jsp?F_FolRemi=<%=rset.getString("F_FolRemi")%>&F_OrdCom=<%=rset.getString("F_OrdCom")%>&fol_gnkl=<%=rset.getString(1)%>&fecha=<%=rset.getString(4)%>" target="_blank" class="btn btn-block btn-primary">ACUSE MDF</a>
+                                            <a href="reimpReporte.jsp?F_FolRemi=<%=rset.getString("F_FolRemi")%>&F_OrdCom=<%=rset.getString("F_OrdCom")%>&fol_gnkl=<%=rset.getString(1)%>&fecha=<%=rset.getString(4)%>" target="_blank" class="btn btn-block btn-primary">ACUSE GNKLB</a>
                                         </td>
                                         <!-- <td>
                                             <a href="reimpReporteInsabi.jsp?F_FolRemi=<%=rset.getString("F_FolRemi")%>&F_OrdCom=<%=rset.getString("F_OrdCom")%>&fol_gnkl=<%=rset.getString(1)%>&fecha=<%=rset.getString(4)%>" target="_blank" class="btn btn-block btn-info">ACUSE INSA</a>
@@ -194,7 +194,7 @@ java.util.Date fecha = new Date();
                             </div>
 
                             <div style="display: none;" class="text-center" id="Loader">
-                                <img src="imagenes/ajax-loader-1.gif" height="150" />
+                                <img src="Estilos/image/ajax-loader-1.gif" height="150" />
                             </div>
                             <div class="modal-footer">
                                 <button type="submit" class="btn btn-primary" onclick="return validaISEM();" name="accion" value="actualizarCB">Imprimir</button>
@@ -241,7 +241,7 @@ java.util.Date fecha = new Date();
                                 </div>
                             </div>
                             <div style="display: none;" class="text-center" id="LoaderRemi">
-                                <img src="imagenes/ajax-loader-1.gif" height="150" />
+                                <img src="Estilos/image/ajax-loader-1.gif" height="150" />
                             </div>
                             <div class="modal-footer">
                                 <button type="submit" class="btn btn-primary" onclick="return validaRemision();" name="accion" value="actualizarRemi" id="actualizaRemi" disabled>Actualizar</button>

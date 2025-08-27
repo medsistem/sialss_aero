@@ -180,7 +180,7 @@
         //////////////////////////////////////////////////
         System.out.println("Todos los proyectos");
         ResultSet DatosFactMed = null;
-
+/*
         if (TipoInsumo.equals("0")) {
             System.out.println("Tipo de insumo cero");
             DatosFactMed = con.consulta("SELECT F.F_ClaCli, U.F_NomCli, U.F_Direc, F.F_ClaDoc, DATE_FORMAT(F_FecEnt, '%d/%m/%Y') AS F_FecEnt, F.F_ClaPro, M.F_DesPro AS F_DesPro, L.F_ClaLot, DATE_FORMAT(L.F_FecCad, '%d/%m/%Y') AS F_FecCad, SUM(F.F_CantReq) AS F_CantReq, SUM(F.F_CantSur) AS F_CantSur, SUM(F.F_Costo) AS F_Costo, SUM(F.F_Monto) AS F_Monto, DATE_FORMAT(F_FecApl, '%d/%m/%Y') AS F_FecApl, U.F_Razon,  L.F_Proyecto, P.F_DesProy, J.F_DesJurIS, MU.F_DesMunIS, CASE WHEN RF.F_ClaPro IS NOT NULL THEN 'red_fria.jpg' ELSE 'Nored_fria.jpg' END AS REDFRI, M.F_TipMed, M.F_Costo as Costom, F_OC,L.F_Origen FROM tb_factura F INNER JOIN tb_lote L ON F.F_Lote = L.F_FolLot AND F.F_Ubicacion = L.F_Ubica AND F.F_ClaPro = L.F_ClaPro INNER JOIN tb_uniatn U ON F.F_ClaCli = U.F_ClaCli INNER JOIN tb_medica M ON F.F_ClaPro = M.F_ClaPro INNER JOIN tb_proyectos P ON F.F_Proyecto=P.F_Id LEFT JOIN tb_juriis J ON U.F_ClaJur = J.F_ClaJurIS LEFT JOIN tb_muniis MU ON U.F_ClaMun = MU.F_ClaMunIS AND U.F_ClaJur = MU.F_JurMunIS LEFT JOIN tb_redfria RF ON F.F_ClaPro = RF.F_ClaPro and F.F_Ubicacion in ('REDFRIA') WHERE F_ClaDoc='" + remis + "'  and F_CantSur>0 and F_DocAnt !='1' AND F.F_Proyecto = '" + ProyectoFactura + "' AND RF.F_ClaPro IS NULL GROUP BY F.F_ClaPro, L.F_ClaLot, L.F_FecCad  ORDER BY REDFRI ASC, F.F_ClaPro + 0;");
@@ -215,7 +215,7 @@
             MontoTMat = MontoTMat + MontoMat;
             Ban = 1;
         }
-
+*/
         if (TipoInsumo.equals("1")) {
 
             imgOrigen = "image/Nored_fria.jpg";
@@ -378,7 +378,7 @@
                 System.out.println("Usuario: " + User);
                 System.out.println("F_Obs: " + F_Obs);
                 System.out.println("Origen imagen: " + imgOrigen);
-                System.out.println("Origen: " + Origen);
+                //System.out.println("Origen: " + Origen);
                 System.out.println("Proyectof: " + ProyectoFactura);
                 System.out.println("RedFria" + RedFria);
                 System.out.println("Imgape" + Imgape);
@@ -399,7 +399,7 @@
                     exporter.exportReport();
                 } catch (Exception ex) {
 
-                    System.out.println("Error-> " + ex);
+                    System.out.println("Error en multiples-> " + ex);
 
                 }
             }

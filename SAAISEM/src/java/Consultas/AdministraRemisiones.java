@@ -8,6 +8,7 @@ package Consultas;
 import conn.ConectionDB;
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.sql.CallableStatement;
 
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -61,6 +62,7 @@ public class AdministraRemisiones extends HttpServlet {
         PreparedStatement ps = null;
         PreparedStatement psProyecto = null;
        // PreparedCallStatement psd = null;
+       CallableStatement call0 = null;
         ResultSet rs = null;
         ResultSet rsProyecto = null;
         String Consulta = "", Condicion = "", Sts = "", ConsultaProyecto = "";
@@ -88,20 +90,22 @@ public class AdministraRemisiones extends HttpServlet {
 
             if (Accion.equals("ListaRemision")) {
 
-                sesion.setAttribute("fecha_ini", fechaSistema2);
-                sesion.setAttribute("fecha_fin", fechaSistema2);
+//                sesion.setAttribute("fecha_ini", fechaSistema2);
+//                sesion.setAttribute("fecha_fin", fechaSistema2);
                 sesion.setAttribute("folio1", Folio1);
                 sesion.setAttribute("folio2", Folio2);
                 
-                Consulta = "(SELECT f.F_ClaDoc, f.F_ClaCli, CONCAT(u.F_NomCli, ' - CONTROLADO') AS F_NomCli, F_StsFact, DATE_FORMAT(F_FecApl, '%d/%m/%Y') AS F_FecApl, DATE_FORMAT(F_FecEnt, '%d/%m/%Y') AS F_FecEnt, IF(SUM(f.F_CantReq)>0,'A','M') AS F_Req, u.F_Tipo, f.F_Proyecto, p.F_DesProy, ps.F_DesProy AS F_DesProyFact, '4' AS BAN,'CONTROLADO' AS ubi FROM tb_factura f INNER JOIN tb_uniatn u ON f.F_ClaCli = u.F_ClaCli LEFT JOIN tb_obserfact o ON f.F_ClaDoc = o.F_IdFact INNER JOIN tb_proyectos p ON f.F_Proyecto = p.F_Id INNER JOIN tb_proyectos ps ON f.F_Proyecto = ps.F_Id WHERE f.F_Ubicacion RLIKE 'CONTROLADO|CTRL' and f.F_Ubicacion LIKE '%VACUNA%' AND f.F_CantSur > 0 AND F_FecEnt = CURDATE() GROUP BY f.F_ClaDoc , f.F_ClaCli , F_StsFact , f.F_Proyecto ORDER BY f.F_ClaDoc + 0) UNION \n" +
-"(SELECT f.F_ClaDoc, f.F_ClaCli, CONCAT(u.F_NomCli, ' - REDFRIA') AS F_NomCli, F_StsFact, DATE_FORMAT(F_FecApl, '%d/%m/%Y') AS F_FecApl, DATE_FORMAT(F_FecEnt, '%d/%m/%Y') AS F_FecEnt,IF(SUM(f.F_CantReq)>0,'A','M') AS F_Req, u.F_Tipo, f.F_Proyecto, p.F_DesProy, ps.F_DesProy AS F_DesProyFact, '2' AS BAN,'REDFRIA' AS ubi FROM tb_factura f INNER JOIN tb_uniatn u ON f.F_ClaCli = u.F_ClaCli LEFT JOIN tb_obserfact o ON f.F_ClaDoc = o.F_IdFact INNER JOIN tb_proyectos p ON f.F_Proyecto = p.F_Id INNER JOIN tb_proyectos ps ON f.F_Proyecto = ps.F_Id WHERE f.F_Ubicacion RLIKE 'REDFRIA|RF' AND f.F_CantSur > 0 AND F_FecEnt = CURDATE() GROUP BY f.F_ClaDoc , f.F_ClaCli , F_StsFact , f.F_Proyecto ORDER BY f.F_ClaDoc + 0) UNION \n" +
-"(SELECT f.F_ClaDoc, f.F_ClaCli, CONCAT(u.F_NomCli, ' - NORMAL') AS F_NomCli, F_StsFact, DATE_FORMAT(F_FecApl, '%d/%m/%Y') AS F_FecApl, DATE_FORMAT(F_FecEnt, '%d/%m/%Y') AS F_FecEnt,IF(SUM(f.F_CantReq)>0,'A','M') AS F_Req, u.F_Tipo, f.F_Proyecto, p.F_DesProy, ps.F_DesProy AS F_DesProyFact, '1' AS BAN,'NORMAL' AS ubi FROM tb_factura f INNER JOIN tb_uniatn u ON f.F_ClaCli = u.F_ClaCli LEFT JOIN tb_obserfact o ON f.F_ClaDoc = o.F_IdFact INNER JOIN tb_proyectos p ON f.F_Proyecto = p.F_Id INNER JOIN tb_proyectos ps ON f.F_Proyecto = ps.F_Id WHERE f.F_Ubicacion NOT RLIKE 'CONTROLADO|CTRL' AND f.F_Ubicacion NOT RLIKE 'REDFRIA|RF' AND f.F_Ubicacion NOT LIKE '%APE%' AND f.F_Ubicacion NOT LIKE '%VACUNA%' AND f.F_CantSur > 0 AND F_FecEnt = CURDATE() GROUP BY f.F_ClaDoc , f.F_ClaCli , F_StsFact , f.F_Proyecto ORDER BY f.F_ClaDoc + 0) UNION \n" +
-"(SELECT f.F_ClaDoc, f.F_ClaCli, CONCAT(u.F_NomCli, ' - CERO') AS F_NomCli, F_StsFact, DATE_FORMAT(F_FecApl, '%d/%m/%Y') AS F_FecApl, DATE_FORMAT(F_FecEnt, '%d/%m/%Y') AS F_FecEnt,IF(SUM(f.F_CantReq)>0,'A','M') AS F_Req, u.F_Tipo, f.F_Proyecto, p.F_DesProy, ps.F_DesProy AS F_DesProyFact, '0' AS BAN,'CERO' AS ubi FROM tb_factura f INNER JOIN tb_uniatn u ON f.F_ClaCli = u.F_ClaCli LEFT JOIN tb_obserfact o ON f.F_ClaDoc = o.F_IdFact INNER JOIN tb_proyectos p ON f.F_Proyecto = p.F_Id INNER JOIN tb_proyectos ps ON f.F_Proyecto = ps.F_Id AND f.F_CantSur = 0 AND F_FecEnt = CURDATE() GROUP BY f.F_ClaDoc , f.F_ClaCli , F_StsFact , f.F_Proyecto ORDER BY f.F_ClaDoc + 0) UNION \n" +
-"(SELECT f.F_ClaDoc, f.F_ClaCli, CONCAT(u.F_NomCli, ' - APE') AS F_NomCli, F_StsFact, DATE_FORMAT(F_FecApl, '%d/%m/%Y') AS F_FecApl, DATE_FORMAT(F_FecEnt, '%d/%m/%Y') AS F_FecEnt,IF(SUM(f.F_CantReq)>0,'A','M') AS F_Req, u.F_Tipo, f.F_Proyecto, p.F_DesProy, ps.F_DesProy AS F_DesProyFact, '3' AS BAN,'APE' AS ubi FROM tb_factura f INNER JOIN tb_uniatn u ON f.F_ClaCli = u.F_ClaCli LEFT JOIN tb_obserfact o ON f.F_ClaDoc = o.F_IdFact INNER JOIN tb_proyectos p ON f.F_Proyecto = p.F_Id INNER JOIN tb_proyectos ps ON f.F_Proyecto = ps.F_Id WHERE f.F_Ubicacion LIKE '%APE%' AND f.F_CantSur > 0 AND F_FecEnt = CURDATE() GROUP BY f.F_ClaDoc , f.F_ClaCli , F_StsFact , f.F_Proyecto ORDER BY f.F_ClaDoc + 0) ORDER BY F_ClaDoc + 0";      
+//                Consulta = "(SELECT f.F_ClaDoc, f.F_ClaCli, CONCAT(u.F_NomCli, ' - CONTROLADO') AS F_NomCli, F_StsFact, DATE_FORMAT(F_FecApl, '%d/%m/%Y') AS F_FecApl, DATE_FORMAT(F_FecEnt, '%d/%m/%Y') AS F_FecEnt, IF(SUM(f.F_CantReq)>0,'A','M') AS F_Req, u.F_Tipo, f.F_Proyecto, p.F_DesProy, ps.F_DesProy AS F_DesProyFact, '4' AS BAN,'CONTROLADO' AS ubi FROM tb_factura f INNER JOIN tb_uniatn u ON f.F_ClaCli = u.F_ClaCli LEFT JOIN tb_obserfact o ON f.F_ClaDoc = o.F_IdFact INNER JOIN tb_proyectos p ON f.F_Proyecto = p.F_Id INNER JOIN tb_proyectos ps ON f.F_Proyecto = ps.F_Id WHERE f.F_Ubicacion RLIKE 'CONTROLADO|CTRL' and f.F_Ubicacion LIKE '%VACUNA%' AND f.F_CantSur > 0 AND F_FecEnt = CURDATE() GROUP BY f.F_ClaDoc , f.F_ClaCli , F_StsFact , f.F_Proyecto ORDER BY f.F_ClaDoc + 0) UNION \n" +
+//"(SELECT f.F_ClaDoc, f.F_ClaCli, CONCAT(u.F_NomCli, ' - REDFRIA') AS F_NomCli, F_StsFact, DATE_FORMAT(F_FecApl, '%d/%m/%Y') AS F_FecApl, DATE_FORMAT(F_FecEnt, '%d/%m/%Y') AS F_FecEnt,IF(SUM(f.F_CantReq)>0,'A','M') AS F_Req, u.F_Tipo, f.F_Proyecto, p.F_DesProy, ps.F_DesProy AS F_DesProyFact, '2' AS BAN,'REDFRIA' AS ubi FROM tb_factura f INNER JOIN tb_uniatn u ON f.F_ClaCli = u.F_ClaCli LEFT JOIN tb_obserfact o ON f.F_ClaDoc = o.F_IdFact INNER JOIN tb_proyectos p ON f.F_Proyecto = p.F_Id INNER JOIN tb_proyectos ps ON f.F_Proyecto = ps.F_Id WHERE f.F_Ubicacion RLIKE 'REDFRIA|RF' AND f.F_CantSur > 0 AND F_FecEnt = CURDATE() GROUP BY f.F_ClaDoc , f.F_ClaCli , F_StsFact , f.F_Proyecto ORDER BY f.F_ClaDoc + 0) UNION \n" +
+//"(SELECT f.F_ClaDoc, f.F_ClaCli, CONCAT(u.F_NomCli, ' - NORMAL') AS F_NomCli, F_StsFact, DATE_FORMAT(F_FecApl, '%d/%m/%Y') AS F_FecApl, DATE_FORMAT(F_FecEnt, '%d/%m/%Y') AS F_FecEnt,IF(SUM(f.F_CantReq)>0,'A','M') AS F_Req, u.F_Tipo, f.F_Proyecto, p.F_DesProy, ps.F_DesProy AS F_DesProyFact, '1' AS BAN,'NORMAL' AS ubi FROM tb_factura f INNER JOIN tb_uniatn u ON f.F_ClaCli = u.F_ClaCli LEFT JOIN tb_obserfact o ON f.F_ClaDoc = o.F_IdFact INNER JOIN tb_proyectos p ON f.F_Proyecto = p.F_Id INNER JOIN tb_proyectos ps ON f.F_Proyecto = ps.F_Id WHERE f.F_Ubicacion NOT RLIKE 'CONTROLADO|CTRL' AND f.F_Ubicacion NOT RLIKE 'REDFRIA|RF' AND f.F_Ubicacion NOT LIKE '%APE%' AND f.F_Ubicacion NOT LIKE '%VACUNA%' AND f.F_CantSur > 0 AND F_FecEnt = CURDATE() GROUP BY f.F_ClaDoc , f.F_ClaCli , F_StsFact , f.F_Proyecto ORDER BY f.F_ClaDoc + 0) UNION \n" +
+//"(SELECT f.F_ClaDoc, f.F_ClaCli, CONCAT(u.F_NomCli, ' - CERO') AS F_NomCli, F_StsFact, DATE_FORMAT(F_FecApl, '%d/%m/%Y') AS F_FecApl, DATE_FORMAT(F_FecEnt, '%d/%m/%Y') AS F_FecEnt,IF(SUM(f.F_CantReq)>0,'A','M') AS F_Req, u.F_Tipo, f.F_Proyecto, p.F_DesProy, ps.F_DesProy AS F_DesProyFact, '0' AS BAN,'CERO' AS ubi FROM tb_factura f INNER JOIN tb_uniatn u ON f.F_ClaCli = u.F_ClaCli LEFT JOIN tb_obserfact o ON f.F_ClaDoc = o.F_IdFact INNER JOIN tb_proyectos p ON f.F_Proyecto = p.F_Id INNER JOIN tb_proyectos ps ON f.F_Proyecto = ps.F_Id AND f.F_CantSur = 0 AND F_FecEnt = CURDATE() GROUP BY f.F_ClaDoc , f.F_ClaCli , F_StsFact , f.F_Proyecto ORDER BY f.F_ClaDoc + 0) UNION \n" +
+//"(SELECT f.F_ClaDoc, f.F_ClaCli, CONCAT(u.F_NomCli, ' - APE') AS F_NomCli, F_StsFact, DATE_FORMAT(F_FecApl, '%d/%m/%Y') AS F_FecApl, DATE_FORMAT(F_FecEnt, '%d/%m/%Y') AS F_FecEnt,IF(SUM(f.F_CantReq)>0,'A','M') AS F_Req, u.F_Tipo, f.F_Proyecto, p.F_DesProy, ps.F_DesProy AS F_DesProyFact, '3' AS BAN,'APE' AS ubi FROM tb_factura f INNER JOIN tb_uniatn u ON f.F_ClaCli = u.F_ClaCli LEFT JOIN tb_obserfact o ON f.F_ClaDoc = o.F_IdFact INNER JOIN tb_proyectos p ON f.F_Proyecto = p.F_Id INNER JOIN tb_proyectos ps ON f.F_Proyecto = ps.F_Id WHERE f.F_Ubicacion LIKE '%APE%' AND f.F_CantSur > 0 AND F_FecEnt = CURDATE() GROUP BY f.F_ClaDoc , f.F_ClaCli , F_StsFact , f.F_Proyecto ORDER BY f.F_ClaDoc + 0) ORDER BY F_ClaDoc + 0";      
+//                
                 
-                
-                ps = con.getConn().prepareStatement(Consulta);
-                rs = ps.executeQuery();
+//                ps = con.getConn().prepareStatement(Consulta);
+call0 = con.getConn().prepareCall("CALL AdminRemisiones()");
+               // rs = ps.executeQuery();
+               rs = call0.executeQuery();
                 while (rs.next()) {
                     remisiones = new Remisiones();
                     Sts = rs.getString(4);
@@ -152,19 +156,13 @@ public class AdministraRemisiones extends HttpServlet {
             if (Accion.equals("mostrar")) {
                 int ProyectoSelect = 0;
                 String AND = "";
+                String Proy = "", Fechapdf = "", foliopdf = "";
                 sesion.setAttribute("fecha_ini", FechaIni);
                 sesion.setAttribute("fecha_fin", FechaFin);
                 sesion.setAttribute("folio1", Folio1);
                 sesion.setAttribute("folio2", Folio2);
                 ProyectoSelect = Integer.parseInt(Proyecto);
-                sesion.setAttribute("proyecto", Proyecto);
-                String  Fechapdf = "", foliopdf = "";
-                sesion.setAttribute("fecha_ini", FechaIni);
-                sesion.setAttribute("fecha_fin", FechaFin);
-                sesion.setAttribute("folio1", Folio1);
-                sesion.setAttribute("folio2", Folio2);
-                ProyectoSelect = Integer.parseInt(Proyecto);
-                    
+            /*        
                      if (ProyectoSelect == 0) {
                     AND = " ";
                 } else {
@@ -302,7 +300,44 @@ public class AdministraRemisiones extends HttpServlet {
                     }
                     
 
-                    rs = ps.executeQuery();
+                    rs = ps.executeQuery();*/
+            
+             if ((FechaIni != "") && (FechaFin != "") && (Folio1 != "") && (Folio2 != "")) {
+                    System.out.println("Filtro Folios y fechas");
+                    call0 = con.getConn().prepareCall("CALL AdminRemiFolio(?,?,?,?,?,?)");
+
+                    call0.setString(1, Folio1);
+                    call0.setString(2, Folio2);
+                    call0.setString(3, FechaIni);
+                    call0.setString(4, FechaFin);
+                    call0.setInt(5, ProyectoSelect);
+                    call0.setInt(6, 3);
+
+                } else if ((FechaIni != "") && (FechaFin != "")) {
+
+                    System.out.println("Filtro Fechas");
+                    call0 = con.getConn().prepareCall("CALL AdminRemiFolio(?,?,?,?,?,?)");
+                    call0.setString(1, Folio1);
+                    call0.setString(2, Folio2);
+                    call0.setString(3, FechaIni);
+                    call0.setString(4, FechaFin);
+                    call0.setInt(5, ProyectoSelect);
+                    call0.setInt(6, 2);
+
+                } else if ((Folio1 != "") && (Folio2 != "")) {
+                    call0 = con.getConn().prepareCall("CALL AdminRemiFolio(?,?,?,?,?,?)");
+                    System.out.println("Filtro Folios");
+                    call0.setString(1, Folio1);
+                    call0.setString(2, Folio2);
+                    call0.setString(3, FechaIni);
+                    call0.setString(4, FechaFin);
+                    call0.setInt(5, ProyectoSelect);
+                    call0.setInt(6, 1);
+
+                }
+
+                System.out.println(call0);
+                rs = call0.executeQuery();
                     while (rs.next()) {
                         remisiones = new Remisiones();
                         Sts = rs.getString(4);
@@ -345,9 +380,10 @@ public class AdministraRemisiones extends HttpServlet {
                     }
                 
                 request.setAttribute("proyecto", ProyectoSelect);
+                System.out.println("proyecto: "+ ProyectoSelect);
                 request.setAttribute("listaRemision", Listaremisiones);
                 request.setAttribute("listaProyecto", Listaproyecto);
-                request.getRequestDispatcher("/reimp_remisiones.jsp").forward(request, response);
+                request.getRequestDispatcher("/reimp_remisiones.jsp?accion=mostrar&proyecto=" + ProyectoSelect + "").forward(request, response);
             }
 
             if (Accion.equals("exportar")) {

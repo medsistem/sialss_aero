@@ -46,9 +46,9 @@ public class ConectionDBTrans {
 
         this.usuario = "saa_sialss";
         this.clave = "C3n+05@2605@2022";
-        this.url = "jdbc:mariadb://127.0.0.1:3306/sialss_multi?autoReconnect=true";
-//      this.url = "jdbc:mariadb://189.194.249.162:3306/sialss_multi?autoReconnect=true";
-//      this.url = "jdbc:mariadb://10.22.1.13:3306/sialss_multi?autoReconnect=true"; 
+//        this.url = "jdbc:mariadb://127.0.0.1:3306/sialss_multi?autoReconnect=true";
+//      this.url = "jdbc:mariadb://192.168.0.180:3306/sialss_multi?autoReconnect=true";
+      this.url = "jdbc:mariadb://192.168.0.184:3306/sialss_multi?autoReconnect=true"; 
         this.driverClassName = "org.mariadb.jdbc.Driver";
 
 

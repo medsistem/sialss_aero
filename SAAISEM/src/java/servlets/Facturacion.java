@@ -84,11 +84,15 @@ public class Facturacion extends HttpServlet {
                         for (int i = 0; i < claveschk.length; i++) {
                             System.out.println("claveschk: " + claveschk[i]);
                             int posi = claveschk[i].indexOf('-');
+                            int posi2 = claveschk[i].indexOf('/');
                             String Folio = claveschk[i].substring(0, posi);
-                            String Proyecto = claveschk[i].substring(posi + 1, claveschk[i].length());
-                            con.actualizar("INSERT INTO tb_folioimp VALUES('" + Folio + "','" + Copy + "','" + sesion.getAttribute("nombre") + "','" + Proyecto + "',0);");
+                            String Proyecto = claveschk[i].substring(posi + 1, posi2);
+                            String Ban = claveschk[i].substring(posi2 + 1, claveschk[i].length());
+                           // con.actualizar("INSERT INTO tb_folioimp VALUES('" + Folio + "','" + Copy + "','" + sesion.getAttribute("nombre") + "','" + Proyecto + "',0);");
                             //out.println(" <script>window.open('reportes/multiplesRemis.jsp?remis=" + claveschk[i] + "&Impresora="+Impresora+"&Copy="+Copy+"', '', 'width=1200,height=800,left=50,top=50,toolbar=no'); </script>");
                             //out.println("<script>window.open('reportes/multiplesRemis.jsp?remis=" + claveschk[i] + "', '_blank')</script>");
+                            con.actualizar("INSERT INTO tb_folioimp VALUES('" + Folio + "','" + Copy + "','" + sesion.getAttribute("nombre") + "','" + Proyecto + "','" + Ban + "',0);");
+                            
                             if (i == (claveschk.length - 1)) {
                                 remisionesReImp = remisionesReImp + "" + claveschk[i] + "";
                                 out.println("remisionesReImp:" + remisionesReImp);
@@ -115,48 +119,49 @@ public class Facturacion extends HttpServlet {
             
             ////IMPRESION ENSERES//////
             ///////////////////////////////
-            if (request.getParameter("accion").equals("impRemisMultplesEnseres")) {
-                con.conectar();
-                String Impresora = request.getParameter("impresora");
-                String Copy = request.getParameter("Copy");
-                String[] claveschk = request.getParameterValues("checkRemis");
-                String remisionesReImp = "";
-                System.out.println("Impresora:" + Impresora);
-                //out.println("<script>alert('Impresora:"+Impresora+"')</script>");
-                if (!(Impresora.equals(""))) {
-                    if (!(Copy.equals(""))) {
-                        con.actualizar("DELETE FROM tb_folioimp WHERE F_User='" + sesion.getAttribute("nombre") + "';");
-                        for (int i = 0; i < claveschk.length; i++) {
-                            System.out.println("claveschk: " + claveschk);
-                            int posi = claveschk[i].indexOf('-');
-                            String Folio = claveschk[i].substring(0, posi);
-                            String Proyecto = claveschk[i].substring(posi + 1, claveschk[i].length());
-                            con.actualizar("INSERT INTO tb_folioimp VALUES('" + Folio + "','" + Copy + "','" + sesion.getAttribute("nombre") + "','" + Proyecto + "',0);");
-                            //out.println(" <script>window.open('reportes/multiplesRemis.jsp?remis=" + claveschk[i] + "&Impresora="+Impresora+"&Copy="+Copy+"', '', 'width=1200,height=800,left=50,top=50,toolbar=no'); </script>");
-                            //out.println("<script>window.open('reportes/multiplesRemis.jsp?remis=" + claveschk[i] + "', '_blank')</script>");
-                            if (i == (claveschk.length - 1)) {
-                                remisionesReImp = remisionesReImp + "" + claveschk[i] + "";
-                                out.println("remisionesReImp:" + remisionesReImp);
-                            } else {
-                                remisionesReImp = remisionesReImp + "" + claveschk[i] + ",";
-                                out.println("remisionesReImp:" + remisionesReImp);
-                            }
-                        }
-                        out.println(" <script>window.open('reportes/multiplesRemisEnseres.jsp?Impresora=" + Impresora + "&User=" + sesion.getAttribute("nombre") + "', '', 'width=1200,height=800,left=50,top=50,toolbar=no'); </script>");
-                        //out.println(" <script>window.open('ImprimeFolioMultiple?Impresora=" + Impresora + "&User=" + sesion.getAttribute("nombre") + "', '', 'width=1200,height=800,left=50,top=50,toolbar=no'); </script>");
-                        //out.println("<script>window.location='facturacion/cambioFechas.jsp'</script>");
-                        out.println("<script>window.history.back()</script>");
-                        out.println("remisionesReImp:" + remisionesReImp);
-                    } else {
-                        out.println("<script>alert('Favor de Seleccionar No Copias')</script>");
-                        out.println("<script>window.history.back()</script>");
-                    }
-                } else {
-                    out.println("<script>alert('Favor de Seleccionar Impresora')</script>");
-                    out.println("<script>window.history.back()</script>");
-                }
-                con.cierraConexion();
-            }
+//            if (request.getParameter("accion").equals("impRemisMultplesEnseres")) {
+//                con.conectar();
+//                String Impresora = request.getParameter("impresora");
+//                String Copy = request.getParameter("Copy");
+//                String[] claveschk = request.getParameterValues("checkRemis");
+//                String remisionesReImp = "";
+//                System.out.println("Impresora:" + Impresora);
+//                //out.println("<script>alert('Impresora:"+Impresora+"')</script>");
+//                if (!(Impresora.equals(""))) {
+//                    if (!(Copy.equals(""))) {
+//                        con.actualizar("DELETE FROM tb_folioimp WHERE F_User='" + sesion.getAttribute("nombre") + "';");
+//                        for (int i = 0; i < claveschk.length; i++) {
+//                            System.out.println("claveschk: " + claveschk);
+//                            int posi = claveschk[i].indexOf('-');
+//                            int posi2 = claveschk[i].indexOf('/');
+//                            String Folio = claveschk[i].substring(0, posi);
+//                            String Proyecto = claveschk[i].substring(posi + 1, posi2);
+//                            con.actualizar("INSERT INTO tb_folioimp VALUES('" + Folio + "','" + Copy + "','" + sesion.getAttribute("nombre") + "','" + Proyecto + "',0);");
+//                            //out.println(" <script>window.open('reportes/multiplesRemis.jsp?remis=" + claveschk[i] + "&Impresora="+Impresora+"&Copy="+Copy+"', '', 'width=1200,height=800,left=50,top=50,toolbar=no'); </script>");
+//                            //out.println("<script>window.open('reportes/multiplesRemis.jsp?remis=" + claveschk[i] + "', '_blank')</script>");
+//                            if (i == (claveschk.length - 1)) {
+//                                remisionesReImp = remisionesReImp + "" + claveschk[i] + "";
+//                                out.println("remisionesReImp:" + remisionesReImp);
+//                            } else {
+//                                remisionesReImp = remisionesReImp + "" + claveschk[i] + ",";
+//                                out.println("remisionesReImp:" + remisionesReImp);
+//                            }
+//                        }
+//                        out.println(" <script>window.open('reportes/multiplesRemisEnseres.jsp?Impresora=" + Impresora + "&User=" + sesion.getAttribute("nombre") + "', '', 'width=1200,height=800,left=50,top=50,toolbar=no'); </script>");
+//                        //out.println(" <script>window.open('ImprimeFolioMultiple?Impresora=" + Impresora + "&User=" + sesion.getAttribute("nombre") + "', '', 'width=1200,height=800,left=50,top=50,toolbar=no'); </script>");
+//                        //out.println("<script>window.location='facturacion/cambioFechas.jsp'</script>");
+//                        out.println("<script>window.history.back()</script>");
+//                        out.println("remisionesReImp:" + remisionesReImp);
+//                    } else {
+//                        out.println("<script>alert('Favor de Seleccionar No Copias')</script>");
+//                        out.println("<script>window.history.back()</script>");
+//                    }
+//                } else {
+//                    out.println("<script>alert('Favor de Seleccionar Impresora')</script>");
+//                    out.println("<script>window.history.back()</script>");
+//                }
+//                con.cierraConexion();
+//            }
             
             ////PARA IMPRIMIR  VARIOS FOLIOS A LA VEZ DE SURTIDO///
             if (request.getParameter("accion").equals("impRemisMultplesMich")) {
@@ -175,10 +180,14 @@ public class Facturacion extends HttpServlet {
                         for (int i = 0; i < claveschk.length; i++) {
                             System.out.println("claveschk: " + claveschk);
                             int posi = claveschk[i].indexOf('-');
+                            int posi2 = claveschk[i].indexOf('/');
                             String Folio = claveschk[i].substring(0, posi);
-                            String Proyecto = claveschk[i].substring(posi + 1, claveschk[i].length());
-                            con.actualizar("INSERT INTO tb_folioimp VALUES('" + Folio + "','" + Copy + "','" + sesion.getAttribute("nombre") + "','" + Proyecto + "',0);");
-                            if (i == (claveschk.length - 1)) {
+                            String Proyecto = claveschk[i].substring(posi + 1, posi2);
+                            String Ban = claveschk[i].substring(posi2 + 1, claveschk[i].length());
+                           // con.actualizar("INSERT INTO tb_folioimp VALUES('" + Folio + "','" + Copy + "','" + sesion.getAttribute("nombre") + "','" + Proyecto + "',0);");
+                            con.actualizar("INSERT INTO tb_folioimp VALUES('" + Folio + "','" + Copy + "','" + sesion.getAttribute("nombre") + "','" + Proyecto + "','" + Ban + "',0);");
+                            
+                                    if (i == (claveschk.length - 1)) {
                                 remisionesReImp = remisionesReImp + "" + claveschk[i] + "";
                                 out.println("remisionesReImp:" + remisionesReImp);
                             } else {
@@ -214,8 +223,9 @@ public class Facturacion extends HttpServlet {
 //                        for (int i = 0; i < claveschk.length; i++) {
 //                            System.out.println("claveschk: " + claveschk);
 //                            int posi = claveschk[i].indexOf('-');
-//                            String Folio = claveschk[i].substring(0, posi);
-//                            String Proyecto = claveschk[i].substring(posi + 1, claveschk[i].length());
+//                            int posi2 = claveschk[i].indexOf('/');
+                           // String Folio = claveschk[i].substring(0, posi);
+                           // String Proyecto = claveschk[i].substring(posi + 1, posi2);
 //
 //                            con.actualizar("INSERT INTO tb_folioimp VALUES('" + Folio + "','" + Copy + "','" + sesion.getAttribute("nombre") + "','" + Proyecto + "',0)");
 //                            //out.println(" <script>window.open('reportes/multiplesRemis.jsp?remis=" + claveschk[i] + "&Impresora="+Impresora+"&Copy="+Copy+"', '', 'width=1200,height=800,left=50,top=50,toolbar=no'); </script>");
@@ -326,8 +336,9 @@ public class Facturacion extends HttpServlet {
                     for (int i = 0; i < claveschk.length; i++) {
                             System.out.println("claveschk: " + claveschk);
                             int posi = claveschk[i].indexOf('-');
+                            int posi2 = claveschk[i].indexOf('/');
                             String Folio = claveschk[i].substring(0, posi);
-                            String Proyecto = claveschk[i].substring(posi + 1, claveschk[i].length());
+                            String Proyecto = claveschk[i].substring(posi + 1, posi2);
                             con.insertar("update tb_factura set F_FecEnt = '" + request.getParameter("F_FecEnt") + "' where F_ClaDoc ='" + Folio + "' AND F_Proyecto = '"+Proyecto+"';");
                             if (i == (claveschk.length - 1)) {
                                 remisionesReImp = remisionesReImp + "" + claveschk[i] + "";

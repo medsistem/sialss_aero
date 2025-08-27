@@ -12,8 +12,10 @@
 	<parameter name="F_Obs" class="java.lang.String"/>
 	<parameter name="Usuario" class="java.lang.String"/>
 	<parameter name="RedFria" class="java.lang.String"/>
+	<parameter name="Proyecto" class="java.lang.String"/>
+	<parameter name="TipoInsumo" class="java.lang.String"/>
 	<queryString>
-		<![CDATA[SELECT F_NomCli,F_Direc,F_ClaDoc,F_FecEnt,F_ClaPro,F_DesPro,F_ClaLot,F_FecCad,FORMAT(F_CantReq,0) AS F_CantReq,FORMAT(F_CantSur,0) AS F_CantSur,FORMAT(F_Costo,2) AS F_Costo,CASE WHEN LENGTH(F_Monto) > 7 THEN CONCAT( "$ ", REPLACE ( SUBSTR( F_Monto, 1, LENGTH(F_Monto) - 7 ), ",", "'" ), SUBSTR( F_Monto, LENGTH(F_Monto) - 6, LENGTH(F_Monto))) ELSE CONCAT("$ ", FORMAT(F_Monto, 2)) END AS F_Monto,F_Obs,F_Obs AS Observa,F_Elabo,F_Razon,F_Proyecto, F_Juris, F_Muni, F_RedF, F_Encabezado FROM tb_imprefolio WHERE F_ClaDoc=$P{Folfact} AND F_User=$P{Usuario}]]>
+		<![CDATA[CALL imprimefoliocero ($P{Folfact},$P{TipoInsumo},$P{Proyecto});]]>
 	</queryString>
 	<field name="F_NomCli" class="java.lang.String">
 		<fieldDescription><![CDATA[]]></fieldDescription>

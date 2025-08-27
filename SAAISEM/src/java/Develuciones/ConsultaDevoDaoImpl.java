@@ -104,7 +104,7 @@ public class ConsultaDevoDaoImpl implements ConsultaDevoDao {
             psInsertDevo = con.getConn().prepareStatement(InsertDevolucion);
             psActIndice = con.getConn().prepareStatement(ActualizaIndice);
 
-            if (Usuario.equals("EduardoS")) {
+            if (Usuario.equals("EduardoS") || Usuario.equals("Francisco") ) {
 
                 Concepto = "4";
                 DocAnt = "1";
@@ -993,7 +993,7 @@ public class ConsultaDevoDaoImpl implements ConsultaDevoDao {
         JSONArray jsonArray = new JSONArray();
         JSONObject jsonObj;
         System.out.println("aqui ando en getValidaDevolucion");
-        if ( Usuario.equals("EduardoS")) {
+        if ( Usuario.equals("EduardoS")  || Usuario.equals("Francisco") ) {
 
             Concepto = "4";
             DocAnt = "1";

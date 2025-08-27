@@ -99,7 +99,7 @@ java.util.Date fecha = new Date();
                                             con.conectar();
                                             try {
                                                 if ((FechaIni != "") && (FechaFin != "")) {
-                                                    ResultSet rset = con.consulta("SELECT c.F_ClaDoc, CONCAT( IFNULL(C.F_FolRemi, ''), IFNULL(C.F_FolFac, '')) as F_FolRemi, c.F_OrdCom, c.F_FecApl, c.F_User, p.F_NomPro FROM tb_compra c, tb_proveedor p, tb_proyectos pro where c.F_ProVee = p.F_ClaProve AND c.F_FecApl BETWEEN '" + FechaIni + "' AND '" + FechaFin + "' AND pro.F_Id=c.F_Proyecto AND pro.F_Id=7 GROUP BY F_OrdCom, F_FolRemi,c.F_FecApl,c.F_ClaDoc ORDER BY F_FolRemi ASC; ");
+                                                    ResultSet rset = con.consulta("SELECT c.F_ClaDoc, CONCAT( IFNULL(C.F_FolRemi, ''), IFNULL(C.F_FolFac, '')) as F_FolRemi, c.F_OrdCom, c.F_FecApl, c.F_User, p.F_NomPro FROM tb_compra c, tb_proveedor p, tb_proyectos pro where c.F_ProVee = p.F_ClaProve AND c.F_FecApl BETWEEN '" + FechaIni + "' AND '" + FechaFin + "' AND pro.F_Id=c.F_Proyecto  GROUP BY F_OrdCom, F_FolRemi,c.F_FecApl,c.F_ClaDoc ORDER BY F_FolRemi ASC; ");
                                                     while (rset.next()) {
                                     %>
                                     <tr>
@@ -114,7 +114,7 @@ java.util.Date fecha = new Date();
                                         <td><%=rset.getString(6)%></td>
                                         
                                         <td>
-                                            <a href="reimpReporteSeco.jsp?F_FolRemi=<%=rset.getString("F_FolRemi")%>&F_OrdCom=<%=rset.getString("F_OrdCom")%>&fol_gnkl=<%=rset.getString(1)%>&fecha=<%=rset.getString(4)%>" target="_blank" class="btn btn-block btn-primary">ACUSE MDF</a>
+                                            <a href="reimpReporteSeco.jsp?F_FolRemi=<%=rset.getString("F_FolRemi")%>&F_OrdCom=<%=rset.getString("F_OrdCom")%>&fol_gnkl=<%=rset.getString(1)%>&fecha=<%=rset.getString(4)%>" target="_blank" class="btn btn-block btn-primary">ACUSE GNKLB</a>
                                         </td>
                                        <!-- <td>
                                             <a href="reimpReporteInsabi.jsp?F_FolRemi=<%=rset.getString("F_FolRemi")%>&F_OrdCom=<%=rset.getString("F_OrdCom")%>&fol_gnkl=<%=rset.getString(1)%>&fecha=<%=rset.getString(4)%>" target="_blank" class="btn btn-block btn-info">ACUSE INSA</a>

@@ -35,7 +35,7 @@
         response.sendRedirect("index.jsp");
     }
     try {
-        proyecto = (String) sesion.getAttribute("proyecto");
+        proyecto = (String) request.getParameter("proyecto");
         attGlobal+=proyecto;
         Fecha1 = (String) sesion.getAttribute("fecha_ini");
         Fecha2 = (String) sesion.getAttribute("fecha_fin");
@@ -62,7 +62,7 @@
     if (Folio2 == null) {
         Folio2 = "";
     }
-
+System.out.println("Proyecto: "+proyecto);
 
 %>
 
@@ -73,11 +73,11 @@
         <!-- Estilos CSS -->
         <link href="css/bootstrap.css" rel="stylesheet">
         <link rel="stylesheet" href="css/cupertino/jquery-ui-1.10.3.custom.css" />
-        <link href="css/navbar-fixed-top.css" rel="stylesheet">
+        
         <link href="css/datepicker3.css" rel="stylesheet">
         <link rel="stylesheet" type="text/css" href="css/dataTables.bootstrap.css">
         <!---->
-        <title>SIE Sistema de Ingreso de Entradas</title>
+        <title>SIALSS MULTI</title>
         
     </head>
     <body>
@@ -294,7 +294,7 @@
                                         </div>
                                     </div>
                                     <div style="display: none;" class="text-center" id="Loader">
-                                        <img src="imagenes/ajax-loader-1.gif" height="150" />
+                                        <img src="Estilos/image/ajax-loader-1.gif" height="150" />
                                     </div>
                                     <div class="modal-footer">
                                         <button type="submit" class="btn btn-primary" id="<c:out value="${detalle.folio}" /><c:out value="${detalle.idproyecto}" />" disabled onclick="return validaCancel(this.id);" name="accion" value="CancelarFolio">CONFIMAR CANCELACION</button>

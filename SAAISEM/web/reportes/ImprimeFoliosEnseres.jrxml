@@ -2,7 +2,7 @@
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ImprimeFolios" language="groovy" pageWidth="612" pageHeight="792" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="b19965c8-ecdd-4725-89f7-729f51c18b03">
 	<property name="ireport.zoom" value="1.9965000000000017"/>
 	<property name="ireport.x" value="0"/>
-	<property name="ireport.y" value="388"/>
+	<property name="ireport.y" value="0"/>
 	<style name="table">
 		<box>
 			<pen lineWidth="1.0" lineColor="#000000"/>
@@ -99,77 +99,77 @@
 			<textField isStretchWithOverflow="true" pattern="00000">
 				<reportElement uuid="b02bb1b0-aed4-49c4-9bd2-651ce8ebfd63" x="67" y="26" width="98" height="11"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" size="8" isBold="true"/>
+					<font fontName="Arial" size="8" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{F_ClaDoc}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true">
 				<reportElement uuid="f19616d2-d486-4075-b541-bde04f77616d" x="165" y="26" width="304" height="16"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" size="8" isBold="true"/>
+					<font fontName="Arial" size="8" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{F_NomCli}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement uuid="2f044c95-15d4-4eda-b4b0-965a1fc5d1f2" x="165" y="42" width="304" height="20"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" size="7"/>
+					<font fontName="Arial" size="7" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{F_Direc}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement uuid="dfc4d60c-bc34-49ad-8e74-456452253399" x="70" y="37" width="95" height="12"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" size="8" isBold="true"/>
+					<font fontName="Arial" size="8" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{F_Elabo}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement uuid="8d398048-6342-46f1-82e9-d5b05950caff" x="104" y="62" width="364" height="13"/>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Arial" size="8"/>
+					<font fontName="Arial" size="8" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{F_Razon}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement uuid="48cd9c18-2474-4fb5-8d9a-1f3571e44789" x="105" y="75" width="233" height="13"/>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Arial" size="8"/>
+					<font fontName="Arial" size="8" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{F_Juris}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement uuid="f953a7f0-fed6-4e19-a8a8-216e132ea5e8" x="276" y="88" width="62" height="13"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" size="8" isBold="true"/>
+					<font fontName="Arial" size="8" isBold="false"/>
 				</textElement>
 				<text><![CDATA[CLUES:]]></text>
 			</staticText>
 			<textField>
 				<reportElement uuid="b2a994e5-6729-43cb-acb5-ac284ae3d830" x="105" y="88" width="171" height="13"/>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Arial" size="8"/>
+					<font fontName="Arial" size="8" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{F_Muni}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement uuid="185c39c0-11ca-49ba-8345-5374bd121c07" x="338" y="75" width="73" height="13"/>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Arial" size="8" isBold="true"/>
+					<font fontName="Arial" size="8" isBold="false"/>
 				</textElement>
 				<text><![CDATA[CLAVE INTERNA:]]></text>
 			</staticText>
 			<textField>
 				<reportElement uuid="555e331c-f1b3-46e0-b77f-889bc4489d5d" x="338" y="90" width="167" height="11"/>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Arial" size="8"/>
+					<font fontName="Arial" size="8" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{F_Clues}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement uuid="cf9f6439-674b-4990-bed0-859736d9eb10" x="411" y="77" width="94" height="11"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" size="8"/>
+					<font fontName="Arial" size="8" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{F_ClaCli}]]></textFieldExpression>
 			</textField>
@@ -183,7 +183,7 @@
 			<staticText>
 				<reportElement uuid="6e4ef961-82d3-4098-a0a3-e7b200682ba3" mode="Opaque" x="3" y="26" width="35" height="11" forecolor="#000000" backcolor="#FFFFFF"/>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Arial" size="8" isBold="true"/>
+					<font fontName="Arial" size="8" isBold="false"/>
 					<paragraph leftIndent="1"/>
 				</textElement>
 				<text><![CDATA[FOLIO:]]></text>
@@ -191,7 +191,7 @@
 			<staticText>
 				<reportElement uuid="9ae98375-69b1-4683-aa3f-2b775d000a0b" x="3" y="37" width="35" height="12"/>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Arial" size="8" isBold="true"/>
+					<font fontName="Arial" size="8" isBold="false"/>
 					<paragraph leftIndent="1"/>
 				</textElement>
 				<text><![CDATA[FECHA:]]></text>
@@ -199,27 +199,29 @@
 			<staticText>
 				<reportElement uuid="76dc5f84-3704-4d9e-b13f-970caf7efe3d" x="3" y="62" width="72" height="13"/>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Arial" size="8" isBold="true"/>
+					<font fontName="Arial" size="8" isBold="false"/>
 				</textElement>
 				<text><![CDATA[RAZÓN SOCIAL:]]></text>
 			</staticText>
 			<staticText>
 				<reportElement uuid="437e59b9-f5f0-4d3f-a6b8-5d8f1e6d4420" x="5" y="75" width="71" height="13"/>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Arial" size="8" isBold="true"/>
+					<font fontName="Arial" size="8" isBold="false"/>
 				</textElement>
 				<text><![CDATA[JURISDICCIÓN:]]></text>
 			</staticText>
 			<staticText>
 				<reportElement uuid="7cdbcbf8-0978-48b9-8322-c45410796b34" x="6" y="88" width="69" height="13"/>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Arial" size="8" isBold="true"/>
+					<font fontName="Arial" size="8" isBold="false"/>
 				</textElement>
 				<text><![CDATA[MUNICIPIO:]]></text>
 			</staticText>
 			<textField>
 				<reportElement uuid="0891c842-aa58-4c13-96b8-b2586c32ae73" x="474" y="42" width="98" height="13"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="false"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$F{F_DesProy}]]></textFieldExpression>
 			</textField>
 			<line>
@@ -235,14 +237,14 @@
 			<staticText>
 				<reportElement uuid="016474f9-e225-4473-b651-d344b7eae196" mode="Opaque" x="422" y="1" width="100" height="7" forecolor="#000000" backcolor="#FFFFFF"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" size="6" isBold="true"/>
+					<font fontName="Arial" size="6" isBold="false"/>
 				</textElement>
 				<text><![CDATA[ENTREGADO]]></text>
 			</staticText>
 			<staticText>
 				<reportElement uuid="c06f8457-1c53-40f3-86a0-0aa148947854" mode="Opaque" x="88" y="1" width="87" height="7" forecolor="#000000" backcolor="#FFFFFF"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" size="6" isBold="true"/>
+					<font fontName="Arial" size="6" isBold="false"/>
 				</textElement>
 				<text><![CDATA[DESCRIPCIÓN]]></text>
 			</staticText>
@@ -255,14 +257,14 @@
 			<staticText>
 				<reportElement uuid="6736d616-9b4d-4f83-ac52-e5b175791b25" mode="Opaque" x="280" y="1" width="87" height="7" forecolor="#000000" backcolor="#FFFFFF"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" size="6" isBold="true"/>
+					<font fontName="Arial" size="6" isBold="false"/>
 				</textElement>
 				<text><![CDATA[UM]]></text>
 			</staticText>
 			<staticText>
 				<reportElement uuid="affd1c8b-928c-43ef-bb11-181b177d63f0" mode="Opaque" x="1" y="1" width="71" height="7" forecolor="#000000" backcolor="#FFFFFF"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" size="6" isBold="true"/>
+					<font fontName="Arial" size="6" isBold="false"/>
 				</textElement>
 				<text><![CDATA[CLAVE]]></text>
 			</staticText>
@@ -273,7 +275,7 @@
 			<textField isStretchWithOverflow="true">
 				<reportElement uuid="469d0e6c-4708-4cfb-b712-f29be5d3f4e7" stretchType="RelativeToBandHeight" x="71" y="0" width="210" height="11"/>
 				<textElement verticalAlignment="Middle">
-					<font fontName="SansSerif" size="6"/>
+					<font fontName="SansSerif" size="6" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{F_DesPro}]]></textFieldExpression>
 			</textField>
@@ -286,21 +288,21 @@
 			<textField>
 				<reportElement uuid="e0121227-2542-48bf-9af8-8c42d2b69ea0" x="281" y="0" width="87" height="11"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="6"/>
+					<font size="6" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{F_UM}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement uuid="4bb4077f-5992-415b-ac62-735611e380e3" x="422" y="0" width="100" height="11"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="6"/>
+					<font size="6" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{F_Cantidad}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement uuid="eeceb024-b277-4477-8679-dfe7fc623d86" x="5" y="0" width="66" height="10"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="6"/>
+					<font size="6" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{F_ClaEnseres}]]></textFieldExpression>
 			</textField>
@@ -311,14 +313,14 @@
 			<staticText>
 				<reportElement uuid="60f156f9-2004-49d3-9c7a-4338adc82e1d" x="387" y="0" width="40" height="11"/>
 				<textElement>
-					<font size="7"/>
+					<font size="7" isBold="false"/>
 				</textElement>
 				<text><![CDATA[Total]]></text>
 			</staticText>
 			<textField>
 				<reportElement uuid="f0cf3753-09c2-46c4-a2a0-fd0d0de1b6bb" x="421" y="0" width="100" height="11"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="7"/>
+					<font size="7" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$V{F_Cantidad_1}]]></textFieldExpression>
 			</textField>
@@ -439,7 +441,7 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial Black" size="8" isBold="false"/>
 				</textElement>
-				<text><![CDATA[INF-DT-F01]]></text>
+				<text><![CDATA[INF-DT-F04]]></text>
 			</staticText>
 			<staticText>
 				<reportElement uuid="ffb95f3d-1b70-4fa7-b8c5-01aa5c4162bb" style="table" x="519" y="48" width="50" height="20"/>
@@ -517,7 +519,7 @@
 			<textField>
 				<reportElement uuid="33c6a452-719e-459a-af3d-7f3d9dcb632e" x="1" y="1" width="500" height="12"/>
 				<textElement verticalAlignment="Middle">
-					<font size="8"/>
+					<font size="8" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{F_Obs}]]></textFieldExpression>
 			</textField>
