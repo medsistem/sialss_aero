@@ -20,9 +20,9 @@ public interface InterfaceSenderoDao {
 
     public boolean Actualizarlerma(String ordenCompra, String remision, String usuarioIngreso, String UbicaN);
 
-    public boolean IngresarExtra(String IdUsu, String usuarioIngreso);
+//    public boolean IngresarExtra(String IdUsu, String usuarioIngreso);
 
-    public boolean ActualizarlermaCross(String ordenCompra, String remision, String usuarioIngreso);
+//    public boolean ActualizarlermaCross(String ordenCompra, String remision, String usuarioIngreso);
 
     public boolean insertSendero(String ordenCompra, String remision);
 

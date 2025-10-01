@@ -194,11 +194,11 @@ public class LeeExcelRecibo {
                     int NoProyecto = Consulta.getInt(7);
 
                     if ((NoReg == NoClave) && (NoReg == NoProvee) && (NoReg == NoProyecto)) {
-                        con.actualizar("DELETE FROM tb_pedidoisem2017 WHERE F_NoCompra='" + Consulta.getString(1) + "' AND F_Provee='" + Consulta.getString(3) + "' AND F_Proyecto='" + Consulta.getString(8) + "';");
+                        con.actualizar("DELETE FROM tb_pedido_sialss WHERE F_NoCompra='" + Consulta.getString(1) + "' AND F_Provee='" + Consulta.getString(3) + "' AND F_Proyecto='" + Consulta.getString(8) + "';");
 
                         ResultSet Claves = con.consulta("SELECT F_NoOc, P.F_ClaProve, F_Clave, F_Clavess, SUM(F_Cant) AS F_Cant,F_Proyecto FROM tb_cargaoc O INNER JOIN tb_proveedor P ON O.F_Proveedor = P.F_ClaProve INNER JOIN tb_proyectos PR ON O.F_Proyecto=PR.F_Id WHERE F_Usu = '" + User + "' AND F_NoOc ='" + Consulta.getString(1) + "' AND P.F_ClaProve = '" + Consulta.getString(3) + "' AND F_Proyecto='" + Consulta.getString(8) + "' GROUP BY F_NoOc, P.F_ClaProve, F_Clave, F_Clavess,F_Proyecto;");
                         while (Claves.next()) {
-                            con.insertar("INSERT INTO tb_pedidoisem2017 VALUES(0,'" + Claves.getString(1) + "','" + Claves.getString(2) + "','" + Claves.getString(3) + "','" + Claves.getString(4) + "','-','-','-',CURDATE(),'" + Claves.getString(5) + "','-',NOW(),CURDATE(),CURTIME(),'" + User + "',1,0,'" + Claves.getString(6) + "',DATE_ADD(CURDATE(),INTERVAL 30 DAY),0,0,'',0,0,0,0)");
+                            con.insertar("INSERT INTO tb_pedido_sialss VALUES(0,'" + Claves.getString(1) + "','" + Claves.getString(2) + "','" + Claves.getString(3) + "','" + Claves.getString(4) + "','-','-','-',CURDATE(),'" + Claves.getString(5) + "','-',NOW(),CURDATE(),CURTIME(),'" + User + "',1,0,'" + Claves.getString(6) + "',DATE_ADD(CURDATE(),INTERVAL 30 DAY),0,0,'',0,0,0,0)");
                         }
                         con.actualizar("DELETE FROM tb_cargaoc WHERE F_Usu='" + User + "';");
                     } else {

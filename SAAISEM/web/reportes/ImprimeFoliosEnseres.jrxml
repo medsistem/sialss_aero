@@ -2,7 +2,7 @@
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ImprimeFolios" language="groovy" pageWidth="612" pageHeight="792" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="b19965c8-ecdd-4725-89f7-729f51c18b03">
 	<property name="ireport.zoom" value="1.9965000000000017"/>
 	<property name="ireport.x" value="0"/>
-	<property name="ireport.y" value="0"/>
+	<property name="ireport.y" value="127"/>
 	<style name="table">
 		<box>
 			<pen lineWidth="1.0" lineColor="#000000"/>
@@ -437,11 +437,11 @@
 				<text><![CDATA[]]></text>
 			</staticText>
 			<staticText>
-				<reportElement uuid="3824d0ed-c9e5-4ef6-8850-4a8f059e01bb" mode="Opaque" x="506" y="108" width="58" height="16" forecolor="#000000" backcolor="#FFFFFF"/>
+				<reportElement uuid="3824d0ed-c9e5-4ef6-8850-4a8f059e01bb" mode="Opaque" x="512" y="114" width="58" height="16" forecolor="#000000" backcolor="#FFFFFF"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial Black" size="8" isBold="false"/>
 				</textElement>
-				<text><![CDATA[INF-DT-F04]]></text>
+				<text><![CDATA[INF-DT-F01]]></text>
 			</staticText>
 			<staticText>
 				<reportElement uuid="ffb95f3d-1b70-4fa7-b8c5-01aa5c4162bb" style="table" x="519" y="48" width="50" height="20"/>

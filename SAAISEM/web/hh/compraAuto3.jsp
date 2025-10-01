@@ -205,7 +205,7 @@
                                     con.conectar();
                                     ResultSet rset = null;
 
-                                    rset = con.consulta("SELECT p.F_ClaProve, p.F_NomPro FROM tb_proveedor p INNER JOIN tb_pedidoisem2017 pv ON p.F_ClaProve = pv.F_Provee WHERE F_StsPed = '1' AND F_Recibido = '0' AND pv.F_Proyecto != 2 GROUP BY pv.F_Provee ORDER BY p.F_NomPro;");
+                                    rset = con.consulta("SELECT p.F_ClaProve, p.F_NomPro FROM tb_proveedor p INNER JOIN tb_pedido_sialss pv ON p.F_ClaProve = pv.F_Provee WHERE F_StsPed = '1' AND F_Recibido = '0' AND pv.F_Proyecto != 2 GROUP BY pv.F_Provee ORDER BY p.F_NomPro;");
 
                                     while (rset.next()) {
                             %>
@@ -257,10 +257,10 @@
                                     con.conectar();
                                     ResultSet rset = null, rsetcerraroc = null;
 
-                                    rsetcerraroc = con.consulta("UPDATE tb_pedidoisem2017 as p1 INNER JOIN(SELECT p.F_IdIsem,p.F_NoCompra,p.F_Clave,p.F_Cant AS CantPed, p.F_Recibido,p.F_Proyecto,c.F_OrdCom,c.F_ClaPro,Sum(c.F_CanCom) AS CantCom,c.F_Proyecto AS ProyCom,if(p.F_Cant <= Sum(c.F_CanCom) ,1,0) AS recibo FROM tb_pedidoisem2017 AS p INNER JOIN tb_compra AS c ON p.F_NoCompra = c.F_OrdCom AND c.F_ClaPro = p.F_Clave AND c.F_Proyecto = p.F_Proyecto GROUP BY  p.F_NoCompra,p.F_Clave,c.F_OrdCom,c.F_ClaPro ORDER BY p.F_NoCompra ASC, p.F_Clave ASC,c.F_OrdCom ASC,c.F_ClaPro ASC) as k On k.F_Clave = k.F_ClaPro set p1.F_Recibido = k.recibo WHERE p1.F_IdIsem = k.F_IdIsem");
+                                    rsetcerraroc = con.consulta("UPDATE tb_pedido_sialss as p1 INNER JOIN(SELECT p.F_IdIsem,p.F_NoCompra,p.F_Clave,p.F_Cant AS CantPed, p.F_Recibido,p.F_Proyecto,c.F_OrdCom,c.F_ClaPro,Sum(c.F_CanCom) AS CantCom,c.F_Proyecto AS ProyCom,if(p.F_Cant <= Sum(c.F_CanCom) ,1,0) AS recibo FROM tb_pedido_sialss AS p INNER JOIN tb_compra AS c ON p.F_NoCompra = c.F_OrdCom AND c.F_ClaPro = p.F_Clave AND c.F_Proyecto = p.F_Proyecto GROUP BY  p.F_NoCompra,p.F_Clave,c.F_OrdCom,c.F_ClaPro ORDER BY p.F_NoCompra ASC, p.F_Clave ASC,c.F_OrdCom ASC,c.F_ClaPro ASC) as k On k.F_Clave = k.F_ClaPro set p1.F_Recibido = k.recibo WHERE p1.F_IdIsem = k.F_IdIsem");
                                     rsetcerraroc.next();
 
-                                    rset = con.consulta("SELECT o.F_NoCompra, p.F_NomPro FROM tb_pedidoisem2017 o INNER JOIN tb_proveedor p ON o.F_Provee = p.F_ClaProve WHERE o.F_FecSur LIKE '%" + fecha + "%' AND o.F_Provee LIKE '%" + request.getParameter("Proveedor") + "' AND F_StsPed != '2' AND F_Recibido = 0 AND o.F_Proyecto != 2 GROUP BY o.F_NoCompra;");
+                                    rset = con.consulta("SELECT o.F_NoCompra, p.F_NomPro FROM tb_pedido_sialss o INNER JOIN tb_proveedor p ON o.F_Provee = p.F_ClaProve WHERE o.F_FecSur LIKE '%" + fecha + "%' AND o.F_Provee LIKE '%" + request.getParameter("Proveedor") + "' AND F_StsPed != '2' AND F_Recibido = 0 AND o.F_Proyecto != 2 GROUP BY o.F_NoCompra;");
 
                                     while (rset.next()) {
                             %>
@@ -291,7 +291,7 @@
                     try {
                         int fechaActualVen = 0;
                         con.conectar();
-                        ResultSet rset = con.consulta("select i.F_NoCompra, i.F_FecSur, i.F_HorSur, p.F_NomPro, p.F_ClaProve, i.F_Proyecto,i.Fecha_Vencimiento from tb_pedidoisem2017 i, tb_proveedor p where i.F_Provee = p.F_ClaProve and F_StsPed = '1' and F_NoCompra = '" + noCompra + "' and F_recibido='0' group by F_NoCompra;");
+                        ResultSet rset = con.consulta("select i.F_NoCompra, i.F_FecSur, i.F_HorSur, p.F_NomPro, p.F_ClaProve, i.F_Proyecto,i.Fecha_Vencimiento from tb_pedido_sialss i, tb_proveedor p where i.F_Provee = p.F_ClaProve and F_StsPed = '1' and F_NoCompra = '" + noCompra + "' and F_recibido='0' group by F_NoCompra;");
                         while (rset.next()) {
                             Date date = new Date();
                             DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
@@ -338,7 +338,7 @@
                                             System.out.println("try formulario1 2");
                                             try {
                                                 con.conectar();
-                                                ResultSet rset2 = con.consulta("SELECT F_IdIsem, F_Clave, CONCAT(F_Clave, ' - ', F_ClaveSS) AS F_ClaveSS FROM tb_pedidoisem2017 WHERE F_NoCompra = '" + noCompra + "' AND F_Recibido = '0' group by F_Clave;");
+                                                ResultSet rset2 = con.consulta("SELECT F_IdIsem, F_Clave, CONCAT(F_Clave, ' - ', F_ClaveSS) AS F_ClaveSS FROM tb_pedido_sialss WHERE F_NoCompra = '" + noCompra + "' AND F_Recibido = '0' group by F_Clave;");
                                                 while (rset2.next()) {
                                         %>
                                         <option value="<%=rset2.getString(1)%>"><%=rset2.getString(3)%></option>
@@ -360,13 +360,13 @@
                                         System.out.println("try formulario1 3");
                                         try {
                                             con.conectar();
-                                            ResultSet rset5 = con.consulta("SELECT IF((Sum(c.F_CanCom) - pi.F_Cant) = 0,1,0) as claves FROM tb_compra AS c INNER JOIN tb_pedidoisem2017 AS pi ON c.F_ClaPro = pi.F_Clave AND c.F_OrdCom = pi.F_NoCompra WHERE pi.F_NoCompra = '" + noCompra + "' GROUP BY pi.F_Clave");
+                                            ResultSet rset5 = con.consulta("SELECT IF((Sum(c.F_CanCom) - pi.F_Cant) = 0,1,0) as claves FROM tb_compra AS c INNER JOIN tb_pedido_sialss AS pi ON c.F_ClaPro = pi.F_Clave AND c.F_OrdCom = pi.F_NoCompra WHERE pi.F_NoCompra = '" + noCompra + "' GROUP BY pi.F_Clave");
                                             while (rset5.next()) {
                                                 if (rset5.getInt(1) == 1) {
                                                     clavesCapturadas++;
                                                 }
                                             }
-                                            ResultSet rset6 = con.consulta("SELECT  count(*) FROM tb_pedidoisem2017 pi WHERE pi.F_NoCompra = '" + noCompra + "'");
+                                            ResultSet rset6 = con.consulta("SELECT  count(*) FROM tb_pedido_sialss pi WHERE pi.F_NoCompra = '" + noCompra + "'");
                                             while (rset6.next()) {
                                                 totalClaves = rset6.getInt(1);
                                             }
@@ -394,11 +394,11 @@
                                 System.out.println("try formulario1 4");
                                 try {
                                     con.conectar();
-                                    ResultSet rset2 = con.consulta("select s.F_Clave, m.F_DesPro, s.F_Lote, DATE_FORMAT(F_Cadu, '%d/%m/%Y'), s.F_Cant, F_IdIsem, F_Obser from tb_pedidoisem2017 s, tb_medica m where s.F_Clave = m.F_ClaPro and F_NoCompra = '" + rset.getString(1) + "' and F_StsPed = '1'");
+                                    ResultSet rset2 = con.consulta("select s.F_Clave, m.F_DesPro, s.F_Lote, DATE_FORMAT(F_Cadu, '%d/%m/%Y'), s.F_Cant, F_IdIsem, F_Obser from tb_pedido_sialss s, tb_medica m where s.F_Clave = m.F_ClaPro and F_NoCompra = '" + rset.getString(1) + "' and F_StsPed = '1'");
                                     while (rset2.next()) {
                                         rset2.last();
                                     }
-                                    rset2 = con.consulta("SELECT s.F_Clave, s.F_ClaveSS, m.F_DesPro, s.F_Lote, DATE_FORMAT(F_Cadu, '%d/%m/%Y'), s.F_Cant, F_IdIsem, F_Obser, F_Proyecto, F_Precio , M.F_PrePro FROM tb_pedidoisem2017 s, tb_medica m WHERE s.F_Clave = m.F_ClaPro and F_NoCompra = '" + rset.getString(1) + "' AND s.F_Proyecto='" + rset.getString(6) + "' and s.F_IdIsem = '" + sesion.getAttribute("claveSeleccionada") + "' ");
+                                    rset2 = con.consulta("SELECT s.F_Clave, s.F_ClaveSS, m.F_DesPro, s.F_Lote, DATE_FORMAT(F_Cadu, '%d/%m/%Y'), s.F_Cant, F_IdIsem, F_Obser, F_Proyecto, F_Precio , M.F_PrePro FROM tb_pedido_sialss s, tb_medica m WHERE s.F_Clave = m.F_ClaPro and F_NoCompra = '" + rset.getString(1) + "' AND s.F_Proyecto='" + rset.getString(6) + "' and s.F_IdIsem = '" + sesion.getAttribute("claveSeleccionada") + "' ");
                                     while (rset2.next()) {
                                         claveProducto = rset2.getString(1);
                                         claveProductoSS = rset2.getString(2);
@@ -1348,7 +1348,7 @@
 
                                                 try {
                                                     con.conectar();
-                                                    ResultSet rset = con.consulta("select i.F_NoCompra, i.F_FecSur, i.F_HorSur, p.F_NomPro, p.F_ClaProve from tb_pedidoisem2017 i, tb_proveedor p where i.F_Provee = p.F_ClaProve and F_StsPed = '1' and F_NoCompra = '" + noCompra + "' and F_recibido='0' group by F_NoCompra");
+                                                    ResultSet rset = con.consulta("select i.F_NoCompra, i.F_FecSur, i.F_HorSur, p.F_NomPro, p.F_ClaProve from tb_pedido_sialss i, tb_proveedor p where i.F_Provee = p.F_ClaProve and F_StsPed = '1' and F_NoCompra = '" + noCompra + "' and F_recibido='0' group by F_NoCompra");
                                                     while (rset.next()) {
                                             %>
                                             <div class="col-sm-12">
@@ -1432,7 +1432,7 @@
                                                 <%
                                                     try {
                                                         con.conectar();
-                                                        ResultSet rset = con.consulta("select F_Clave from tb_pedidoisem2017 where F_NoCompra = '" + noCompra + "' ");
+                                                        ResultSet rset = con.consulta("select F_Clave from tb_pedido_sialss where F_NoCompra = '" + noCompra + "' ");
                                                         int columna = 1;
                                                         while (rset.next()) {
                                                             if (columna == 1) {

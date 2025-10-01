@@ -42,11 +42,10 @@ import org.json.simple.JSONObject;
 public class FacturacionTranDaoImpl implements FacturacionTranDao {
 
     //   public static String BUSCA_LOTE = "SELECT F_IdLote,F_ExiLot FROM tb_lote WHERE F_IdLote = ? AND F_ExiLot !=0 ORDER BY F_Origen, F_FecCad ASC;";
-   // public static String BUSCA_LOTE = "SELECT F_IdLote,disponible FROM v_existencias WHERE F_IdLote = ? AND disponible !=0 ORDER BY F_Origen, F_FecCad ASC;";
-
+    // public static String BUSCA_LOTE = "SELECT F_IdLote,disponible FROM v_existencias WHERE F_IdLote = ? AND disponible !=0 ORDER BY F_Origen, F_FecCad ASC;";
     //public static String BUSCA_LOTE = "SELECT F_IdLote,CASE WHEN F_Origen = 19 THEN (gc.Cant_Total - v.apartado) ELSE disponible END AS disponible, F_Origen FROM v_existencias AS v LEFT JOIN tb_gasto_catastrofico AS gc ON v.F_ClaPro = gc.ClaPro COLLATE utf8_unicode_ci AND v.F_FolLot = gc.Id_Lote AND gc.No_ClaCli = ? WHERE F_IdLote = ? AND disponible !=0 ORDER BY F_Origen, F_FecCad ASC;";
     public static String BUSCA_LOTE = "SELECT F_IdLote,CASE WHEN F_Origen = 19 THEN (gc.Cant_Total - IFNULL(fol.F_Cant,0)) ELSE disponible END AS disponible, F_Origen FROM v_existencias AS v LEFT JOIN tb_gasto_catastrofico AS gc ON v.F_ClaPro = gc.ClaPro COLLATE utf8_unicode_ci AND v.F_FolLot = gc.Id_Lote AND gc.No_ClaCli = ?  LEFT JOIN (SELECT IFNULL(a.F_Cant,0) as F_Cant, f.F_Lote,f.F_ClaCli FROM tb_apartado AS a INNER JOIN tb_factura AS f ON f.F_ClaDoc = a.F_ClaDoc WHERE  a.F_Status = 1 GROUP BY a.F_Id) fol On fol.F_Lote = v.F_IdLote and fol.F_ClaCli = ? WHERE F_IdLote = ? AND disponible !=0 ORDER BY F_Origen, F_FecCad ASC;";
-        
+
     public static final String INSERTAR_FACTTEM = "INSERT INTO tb_facttemp VALUES(?,?,?,?,?,3,0,?,?,0);";
     public static String BUSCA_FACTEMPID = "SELECT COUNT(*) AS IDLOTE FROM tb_facttemp WHERE F_StsFact=3 AND F_IdLot = ? GROUP BY F_IdFact;";
     public static String BUSCA_FACTEMP = "SELECT tem.F_Id, tem.F_IdFact, tem.F_ClaCli,tem.F_FecEnt, u.F_Nivel, u.F_Tipo FROM tb_facttemp AS tem LEFT JOIN tb_uniatn AS u ON tem.F_ClaCli = u.F_ClaCli WHERE tem.F_StsFact = 3 AND tem.F_User = ? GROUP BY tem.F_IdFact;";
@@ -65,13 +64,10 @@ public class FacturacionTranDaoImpl implements FacturacionTranDao {
     public static final String INSERTA_FACTURATEMP = "INSERT INTO tb_facturatemp VALUES(0,?,?,'A',curdate(),?,?,?,?,?,?,?,?,curtime(),?,?,?,0,?,?,?,?);";
     public static final String ACTUALIZA_FACTTEM = "UPDATE tb_facttemp SET F_StsFact='5' WHERE F_Id=?;";
 
-/*GASTOS CATASTROFICOS*/
+    /*GASTOS CATASTROFICOS*/
+    public static final String ACTUALIZA_GASTOS = "UPDATE tb_gasto_catastrofico SET Cant_Total = ? , Cant_Remi = ? WHERE  Id_Gastos = ? ;";
 
-public static final String ACTUALIZA_GASTOS= "UPDATE tb_gasto_catastrofico SET Cant_Total = ? , Cant_Remi = ? WHERE  Id_Gastos = ? ;";
-
-public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Remi FROM tb_gasto_catastrofico WHERE Id_Lote = ? and No_clacli=?;";
-
-
+    public static final String BUSCA_GASTOS = "SELECT Id_Gastos, Cant_Total, Cant_Remi FROM tb_gasto_catastrofico WHERE Id_Lote = ? and No_clacli=?;";
 
     /* BUSCA_OBSERVACIONES */
     public static final String INSERTA_OBSFACTURA = "INSERT INTO tb_obserfact VALUES (?, ?, 0, 'M', ?, ?);";
@@ -93,7 +89,6 @@ public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Rem
 
     public static String BUSCA_DATOSporFACTURARMDRF = "SELECT U.F_ClaUni,U.F_ClaPro, F_PiezasReq as piezas, F_IdReq,F_Solicitado as F_Solicitado,IFNULL(LOTE.F_ExiLot,0),IFNULL(LOTE.F_ExiLot,0) AS EXISTENCIAS,LOTE.F_FolLot,LOTE.F_Ubica,U.F_Obs FROM %s U INNER JOIN tb_medica M ON U.F_ClaPro=M.F_ClaPro LEFT JOIN (SELECT F_ClaPro,SUM(F_ExiLot) AS F_ExiLot,F_FolLot,F_Ubica FROM tb_lote %s AND F_Proyecto = ? GROUP BY F_ClaPro) AS LOTE ON U.F_ClaPro=LOTE.F_ClaPro left join tb_medicaunidad MU on MU.F_ClaUni = U.F_ClaUni AND MU.F_ClaPro = U.F_ClaPro WHERE U.F_ClaUni IN (%s) and F_Status='0' and F_Solicitado!=0 AND M.F_StsPro='A' AND F_N%d ='1'  order by U.F_ClaUni ASC,U.F_ClaPro+0;";
 
-    
     public static String BUSCA_DATOSporFACTURARCAD = "SELECT U.F_ClaUni,U.F_ClaPro, F_PiezasReq as piezas, F_IdReq,F_Solicitado as F_Solicitado,IFNULL(LOTE.F_ExiLot,0),IFNULL(LOTE.F_ExiLot,0) AS EXISTENCIAS,LOTE.F_FolLot,LOTE.F_Ubica,U.F_Obs FROM %s U INNER JOIN tb_medica M ON U.F_ClaPro=M.F_ClaPro LEFT JOIN (SELECT F_ClaPro,SUM(F_ExiLot) AS F_ExiLot,F_FolLot,F_Ubica FROM tb_lote %s AND F_Proyecto = ?  AND F_FecCad < CURDATE() GROUP BY F_ClaPro) AS LOTE ON U.F_ClaPro=LOTE.F_ClaPro  WHERE U.F_ClaUni IN (%s) and F_Status='0' and F_Solicitado!=0 AND M.F_StsPro='A' AND F_N%d ='1'  order by U.F_ClaUni ASC,U.F_ClaPro+0;";
 
     public static String BUSCA_DATOSporFACTURARN1 = "SELECT U.F_ClaUni,U.F_ClaPro, F_PiezasReq as piezas, F_IdReq,F_Solicitado as F_Solicitado,IFNULL(LOTE.F_ExiLot,0),IFNULL(LOTE.F_ExiLot,0) AS EXISTENCIAS,LOTE.F_FolLot,LOTE.F_Ubica,U.F_Obs FROM %s U INNER JOIN tb_medica M ON U.F_ClaPro=M.F_ClaPro LEFT JOIN (SELECT F_ClaPro,SUM(F_ExiLot) AS F_ExiLot,F_FolLot,F_Ubica FROM tb_lote %s AND F_Proyecto = ? %s GROUP BY F_ClaPro) AS LOTE ON U.F_ClaPro=LOTE.F_ClaPro %s tb_medicaunidad MU on MU.F_ClaUni = U.F_ClaUni AND MU.F_ClaPro = U.F_ClaPro WHERE U.F_ClaUni IN (%s) and F_Status='0' and F_Solicitado!=0 AND M.F_StsPro='A' AND F_N%d ='1'  order by U.F_ClaUni ASC,U.F_ClaPro+0;";
@@ -218,12 +213,11 @@ public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Rem
 
     public static String LOTES_DISPONIBLESMDRF = "SELECT L.F_IdLote,L.F_ExiLot,L.F_FolLot,M.F_TipMed,M.F_Costo,L.F_Ubica,disponible AS EXILOT,LO.F_ClaPrv  FROM (select L.*, (F_ExiLot)- SUM(ifnull(apartado,0)) as disponible  from tb_lote L left join apartado_concentrado c on c.F_IdLote = L.F_IdLote %s AND F_ClaPro = ? AND F_Proyecto = ? group by F_IdLote) L inner join tb_lote LO on LO.F_IdLote = L.F_IdLote INNER JOIN tb_medica M ON L.F_ClaPro=M.F_ClaPro %s AND L.F_ExiLot>0 AND L.F_Proyecto = ? AND M.F_N%d='1' AND M.F_StsPro='A' AND L.F_ClaPro=?  HAVING EXILOT>0 ORDER BY L.F_FecCad,L.F_ClaLot ASC;";
 
-    
     public static String LOTES_DISPONIBLESN1 = "SELECT L.F_IdLote,L.F_ExiLot,L.F_FolLot,M.F_TipMed,M.F_Costo,L.F_Ubica,disponible AS EXILOT,LO.F_ClaPrv  FROM (select L.*, (F_ExiLot)- SUM(ifnull(apartado,0)) as disponible  from tb_lote L left join apartado_concentrado c on c.F_IdLote = L.F_IdLote %s AND F_ClaPro = ? AND F_Proyecto = ? group by F_IdLote) L inner join tb_lote LO on LO.F_IdLote = L.F_IdLote INNER JOIN tb_medica M ON L.F_ClaPro=M.F_ClaPro %s AND L.F_ExiLot>0 AND L.F_Proyecto = ? AND M.F_N%d='1' AND M.F_StsPro='A' AND L.F_ClaPro=?  %s  HAVING EXILOT>0 ORDER BY L.F_FecCad,L.F_ClaLot ASC;";
 
     public static String LOTES_DISPONIBLESCAD = "SELECT L.F_IdLote,L.F_ExiLot,L.F_FolLot,M.F_TipMed,M.F_Costo,L.F_Ubica,disponible AS EXILOT,LO.F_ClaPrv  FROM (select L.*, (F_ExiLot)- SUM(ifnull(apartado,0)) as disponible  from tb_lote L left join apartado_concentrado c on c.F_IdLote = L.F_IdLote %s AND F_ClaPro = ? AND F_Proyecto = ? group by F_IdLote) L inner join tb_lote LO on LO.F_IdLote = L.F_IdLote INNER JOIN tb_medica M ON L.F_ClaPro=M.F_ClaPro %s AND L.F_ExiLot>0 AND L.F_Proyecto = ? AND M.F_N%d='1' AND M.F_StsPro='A' AND L.F_ClaPro=? AND L.F_FecCad < CURDATE() HAVING EXILOT>0 ORDER BY L.F_FecCad,L.F_ClaLot ASC;";
 
-   // public static String LOTES_DISPONIBLESGC = "SELECT L.F_IdLote,L.F_ExiLot,L.F_FolLot,M.F_TipMed,M.F_Costo,L.F_Ubica,disponible AS EXILOT,LO.F_ClaPrv FROM ( SELECT L.*, (gc.Cant_Total)- SUM(ifnull(apartado,0)) as disponible, gc.Id_Lote,Sum(gc.Cant_Total) AS Cant_Total, Sum(gc.Cant_Asig) AS Cant_Asig FROM tb_lote AS l INNER JOIN tb_gasto_catastrofico AS gc ON gc.ClaPro = l.F_ClaPro COLLATE utf8_unicode_ci AND gc.Lote = l.F_ClaLot COLLATE utf8_unicode_ci  AND  gc.Id_Lote = l.F_FolLot  INNER JOIN tb_unidgastoscata AS ugc ON gc.No_ClaCli = ugc.Clacli left join apartado_concentrado c on c.F_IdLote = L.F_IdLote	 %s AND l.F_Proyecto = ? %s AND ugc.ClaCli = ?  and gc.Cant_Total > 0 GROUP BY l.F_ClaPro , l.F_FolLot ) L INNER JOIN tb_lote LO on LO.F_IdLote = L.F_IdLote  INNER JOIN tb_medica M ON L.F_ClaPro=M.F_ClaPro %s  AND L.F_ExiLot>0 AND L.F_Proyecto = ? AND M.F_N%d='1' AND M.F_StsPro='A' AND L.F_ClaPro= ? %s HAVING EXILOT > 0 ORDER BY L.F_FecCad,L.F_ClaLot ASC;";
+    // public static String LOTES_DISPONIBLESGC = "SELECT L.F_IdLote,L.F_ExiLot,L.F_FolLot,M.F_TipMed,M.F_Costo,L.F_Ubica,disponible AS EXILOT,LO.F_ClaPrv FROM ( SELECT L.*, (gc.Cant_Total)- SUM(ifnull(apartado,0)) as disponible, gc.Id_Lote,Sum(gc.Cant_Total) AS Cant_Total, Sum(gc.Cant_Asig) AS Cant_Asig FROM tb_lote AS l INNER JOIN tb_gasto_catastrofico AS gc ON gc.ClaPro = l.F_ClaPro COLLATE utf8_unicode_ci AND gc.Lote = l.F_ClaLot COLLATE utf8_unicode_ci  AND  gc.Id_Lote = l.F_FolLot  INNER JOIN tb_unidgastoscata AS ugc ON gc.No_ClaCli = ugc.Clacli left join apartado_concentrado c on c.F_IdLote = L.F_IdLote	 %s AND l.F_Proyecto = ? %s AND ugc.ClaCli = ?  and gc.Cant_Total > 0 GROUP BY l.F_ClaPro , l.F_FolLot ) L INNER JOIN tb_lote LO on LO.F_IdLote = L.F_IdLote  INNER JOIN tb_medica M ON L.F_ClaPro=M.F_ClaPro %s  AND L.F_ExiLot>0 AND L.F_Proyecto = ? AND M.F_N%d='1' AND M.F_StsPro='A' AND L.F_ClaPro= ? %s HAVING EXILOT > 0 ORDER BY L.F_FecCad,L.F_ClaLot ASC;";
     public static String LOTES_DISPONIBLESGC = "SELECT L.F_IdLote,L.F_ExiLot,L.F_FolLot,M.F_TipMed,M.F_Costo,L.F_Ubica,disponible AS EXILOT,LO.F_ClaPrv FROM ( SELECT L.*, CASE WHEN (gc.Cant_Remi != SUM( ifnull(apartado,0))) THEN gc.Cant_Total ELSE gc.Cant_Total END as disponible, gc.Id_Lote,Sum(gc.Cant_Total) AS Cant_Total, Sum(gc.Cant_Asig) AS Cant_Asig FROM tb_lote AS l INNER JOIN tb_gasto_catastrofico AS gc ON gc.ClaPro = l.F_ClaPro COLLATE utf8_unicode_ci AND gc.Lote = l.F_ClaLot COLLATE utf8_unicode_ci  AND  gc.Id_Lote = l.F_FolLot  INNER JOIN tb_unidgastoscata AS ugc ON gc.No_ClaCli = ugc.Clacli left join apartado_concentrado c on c.F_IdLote = L.F_IdLote	 %s AND l.F_Proyecto = ? %s AND ugc.ClaCli = ?  and gc.Cant_Total > 0 GROUP BY l.F_ClaPro , l.F_FolLot ) L INNER JOIN tb_lote LO on LO.F_IdLote = L.F_IdLote  INNER JOIN tb_medica M ON L.F_ClaPro=M.F_ClaPro %s  AND L.F_ExiLot>0 AND L.F_Proyecto = ? AND M.F_N%d='1' AND M.F_StsPro='A' AND L.F_ClaPro= ? %s HAVING EXILOT > 0 ORDER BY L.F_FecCad,L.F_ClaLot ASC;";
 
     public static String LOTES_DISPONIBLES_MES = "SELECT L.F_IdLote,L.F_ExiLot,L.F_FolLot,M.F_TipMed,M.F_Costo,L.F_Ubica,disponible AS EXILOT,LO.F_ClaPrv  FROM (select L.*, (F_ExiLot)- SUM(ifnull(apartado,0)) as disponible  from tb_lote L left join apartado_concentrado c on c.F_IdLote = L.F_IdLote %s AND F_ClaPro = ? AND F_Proyecto = ? group by F_IdLote) L inner join tb_lote LO on LO.F_IdLote = L.F_IdLote INNER JOIN tb_medica M ON L.F_ClaPro=M.F_ClaPro %s AND L.F_ExiLot>0 AND L.F_Proyecto = ? AND M.F_N%d='1' AND M.F_StsPro='A' AND L.F_ClaPro=? AND L.F_FecCad BETWEEN ? AND ? HAVING EXILOT>0 ORDER BY L.F_FecCad,L.F_ClaLot ASC;";
@@ -297,7 +291,6 @@ public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Rem
     private PreparedStatement psActualiza;
 
     /*Metodos*/
-
 //factura manual
     @Override
     public JSONArray getRegistro(String ClaPro, String GCUnidad) {
@@ -308,12 +301,12 @@ public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Rem
             con.conectar();
             ResultSet rs, rs2;
             PreparedStatement ps, ps2;
-            int contar = 0,exi = 0, exi2 = 0;
+            int contar = 0, exi = 0, exi2 = 0;
             String query2 = "SELECT COUNT(*) FROM tb_gasto_catastrofico AS gc WHERE gc.No_ClaCli = ?;";
             con.conectar();
             ps2 = con.getConn().prepareStatement(query2);
             ps2.setString(1, GCUnidad);
-            System.out.println("cliente Unidad de Gastos: "+GCUnidad);
+            System.out.println("cliente Unidad de Gastos: " + GCUnidad);
             rs2 = ps2.executeQuery();
             while (rs2.next()) {
                 contar = rs2.getInt(1);
@@ -322,7 +315,7 @@ public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Rem
             if (contar > 0) {
 
                 String query = "SELECT v.F_IdLote, IFNULL(( gc.Cant_Total - IFNULL(fol.F_Cant,0) ),0)  AS disponible, disponible AS disubica, F_Origen FROM v_existencias AS v LEFT JOIN tb_gasto_catastrofico AS gc ON v.F_ClaPro = gc.ClaPro COLLATE utf8_unicode_ci AND v.F_FolLot = gc.Id_Lote AND gc.No_Clacli = ?  LEFT JOIN (SELECT IFNULL(a.F_Cant,0) as F_Cant, f.F_Lote,f.F_ClaCli FROM tb_apartado AS a INNER JOIN tb_factura AS f ON f.F_ClaDoc = a.F_ClaDoc WHERE  a.F_Status = 1 GROUP BY a.F_Id) fol On fol.F_Lote = v.F_IdLote   WHERE v.F_ClaPro = ? AND disponible !=0 ORDER BY v.F_Origen ASC,v.F_FecCad ASC;";
-/*=======
+                /*=======
                 String query = "SELECT v.F_IdLote, IFNULL(( gc.Cant_Total - v.apartado ),0)  AS disponible, disponible AS disubica, F_Origen FROM v_existencias AS v LEFT JOIN tb_gasto_catastrofico AS gc ON v.F_ClaPro = gc.ClaPro COLLATE utf8_unicode_ci AND v.F_FolLot = gc.Id_Lote AND gc.No_Clacli = ? WHERE v.F_ClaPro = ? AND v.disponible != 0   ORDER BY v.F_Origen ASC,v.F_FecCad ASC;";
 >>>>>>> d437ae617a606f1924d3eb689d63f9c3590e2585*/
                 ps = con.getConn().prepareStatement(query);
@@ -332,12 +325,12 @@ public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Rem
                 while (rs.next()) {
                     jsonObj = new JSONObject();
                     jsonObj.put("IdReg", rs.getString(1));
-                    if (rs.getString(4).equals("19")) {
-                         jsonObj.put("Existencia", rs.getString(2));
-                    }else{
+//                    if (rs.getString(4).equals("19")) {
+//                         jsonObj.put("Existencia", rs.getString(2));
+//                    }else{
                     jsonObj.put("Existencia", rs.getString(3));
-                    }
-                    
+//                    }
+
                     jsonObj.put("Existencia2", rs.getString(3));
                     jsonObj.put("Origen", rs.getString(4));
 
@@ -348,13 +341,12 @@ public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Rem
                 String query = "SELECT v.F_IdLote, CASE WHEN F_Origen = 19 THEN IFNULL(( gc.Cant_Total - v.apartado ),0) ELSE IFNULL(disponible,0) END AS disponible, disponible AS disubica, F_Origen FROM v_existencias AS v LEFT JOIN tb_gasto_catastrofico AS gc ON v.F_ClaPro = gc.ClaPro COLLATE utf8_unicode_ci AND v.F_FolLot = gc.Id_Lote WHERE v.F_ClaPro = ? AND v.disponible != 0 ORDER BY v.F_Origen ASC,v.F_FecCad ASC;";
                 ps = con.getConn().prepareStatement(query);
                 ps.setString(1, ClaPro);
-                rs = ps.executeQuery(); 
+                rs = ps.executeQuery();
 //                rs = ps.executeQuery();
-         
+
                 while (rs.next()) {
                     System.out.println("realizo el recorrido");
                     jsonObj = new JSONObject();
-
 
                     jsonObj.put("IdReg", rs.getString(1));
                     jsonObj.put("Existencia", rs.getString(2));
@@ -362,18 +354,15 @@ public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Rem
                     jsonArray.add(jsonObj);
                 }
             }
-        //String query = "SELECT F_IdLote,disponible FROM v_existencias WHERE F_ClaPro = ? AND disponible !=0 ORDER BY F_Origen, F_FecCad ASC;";
-        //PreparedStatement ps;
+            //String query = "SELECT F_IdLote,disponible FROM v_existencias WHERE F_ClaPro = ? AND disponible !=0 ORDER BY F_Origen, F_FecCad ASC;";
+            //PreparedStatement ps;
 //            ps = con.getConn().prepareStatement(query);
 //            ps.setString(1, ClaPro);
-           
+
 //ResultSet rs;
 //        try {
-            
 //            ps = con.getConn().prepareStatement(query);
 //            ps.setString(1, ClaPro);
-          
-
             con.cierraConexion();
         } catch (SQLException ex) {
             Logger.getLogger(FacturacionTranDaoImpl.class.getName()).log(Level.SEVERE, null, ex);
@@ -477,8 +466,8 @@ public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Rem
             psBuscaFacTemp.close();
             rs.close();
 
-            System.out.println("numero en factemp: " + NoId +"  EXISTENCIA: "+ ExiLot);
-            if (NoId == 0 ) {
+            System.out.println("numero en factemp: " + NoId + "  EXISTENCIA: " + ExiLot);
+            if (NoId == 0) {
                 if (ExiLot <= 0) {
                     System.out.println("No hay existencia");
                     save = false;
@@ -543,7 +532,7 @@ public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Rem
     @Override
     public boolean ConfirmarFactTemp(String Usuario, String Observaciones, String Tipo, int Proyecto, String OC) {
         boolean save = false;
-        int ExiLot = 0, FolFact = 0, FolioFactura = 0, FolioMovi = 0, FolMov = 0, TipoMed = 0, Proyectossm=0;
+        int ExiLot = 0, FolFact = 0, FolioFactura = 0, FolioMovi = 0, FolMov = 0, TipoMed = 0, Proyectossm = 0;
         int existencia = 0, cantidad = 0, nivel = 0, nivelNR = 0;
         double Costo = 0.0, IVA = 0.0, Monto = 0.0, IVAPro = 0.0, MontoIva = 0.0;
         String IdFact = "", ClaCli = "", FechaE = "", Contrato = "", Origen = "";
@@ -552,7 +541,7 @@ public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Rem
         try {
             con.conectar();
             con.getConn().setAutoCommit(false);
-            System.out.println("Proyecto: "+Proyecto);
+            System.out.println("Proyecto: " + Proyecto);
 
             psBuscaContrato = con.getConn().prepareStatement(BuscaContrato);
             psBuscaContrato.setInt(1, Proyecto);
@@ -601,7 +590,6 @@ public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Rem
             psBuscaTemp.close();
             rsTemp.close();
 
-         
             System.out.println("FolFact: " + FolFact);
             if (ClaCli.equals("10981")) {
                 System.out.println("cambiando indice al de secretaria");
@@ -615,9 +603,8 @@ public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Rem
             if (rsIndice.next()) {
                 FolioFactura = rsIndice.getInt(1);
             }
-          
 
-                FolFact = FolioFactura + 1;
+            FolFact = FolioFactura + 1;
             psActualizaIndice = con.getConn().prepareStatement(String.format(ACTUALIZA_INDICEFACT, Proyectossm));
             psActualizaIndice.setInt(1, FolFact);
             psActualizaIndice.execute();
@@ -644,32 +631,32 @@ public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Rem
                     Costo = 0.0;
                 }
 
-                int Diferencia2 = 0,Diferencia = 0;
-                if (Origen.equals("19")) {
-                    Diferencia = cantidad;
-                } else {
-                    Diferencia = existencia - cantidad;
-                }
-                Diferencia2 = existencia - cantidad;
+                int Diferencia2 = 0, Diferencia = 0;
+//                if (Origen.equals("19")) {
+//                    Diferencia = cantidad;
+//                } else {
+                Diferencia = existencia - cantidad;
+//                }
+//                Diferencia2 = existencia - cantidad;
 
                 if (Diferencia >= 0) {
                     boolean picking = false;
                     // boolean picking = f.getUbica().trim().equals("AF") && Proyecto == 2;
                     if ((f.getUbica().trim().equals("AF") && Proyecto == 2) || (f.getUbica().trim().equals("AF1N") && Proyecto == 2) || (f.getUbica().trim().equals("AFGC") && Proyecto == 2)) {
                         picking = true;
-                  
-                    Apartado apartado = new Apartado();
-                    apartado.setId(0);
-                    apartado.setIdLote(Integer.parseInt(f.getIdLote()));
-                    apartado.setCant(cantidad);
-                    apartado.setStatus(picking ? 1 : 2);
-                    apartado.setClaDoc(FolioFactura + "");
-                    apartado.setProyecto(Proyecto);
-                    apartadoDAO.guardar(apartado);
 
-                    IVAPro = (cantidad * Costo) * IVA;
-                    Monto = cantidad * Costo;
-                    MontoIva = Monto + IVAPro;
+                        Apartado apartado = new Apartado();
+                        apartado.setId(0);
+                        apartado.setIdLote(Integer.parseInt(f.getIdLote()));
+                        apartado.setCant(cantidad);
+                        apartado.setStatus(picking ? 1 : 2);
+                        apartado.setClaDoc(FolioFactura + "");
+                        apartado.setProyecto(Proyecto);
+                        apartadoDAO.guardar(apartado);
+
+                        IVAPro = (cantidad * Costo) * IVA;
+                        Monto = cantidad * Costo;
+                        MontoIva = Monto + IVAPro;
                     }
 
                     //PICKING ES FALSO
@@ -681,7 +668,6 @@ public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Rem
                         psActualizaLote.execute();
                         psActualizaLote.clearParameters();
                         psActualizaLote.close();
-
 
                         psBuscaIndice = con.getConn().prepareStatement(BUSCA_INDICEMOV);
                         rsIndice = psBuscaIndice.executeQuery();
@@ -730,7 +716,7 @@ public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Rem
                             totalGastos = rsetGastos.getInt(2);
                             remiGastos = rsetGastos.getInt(3);
                         }
-/*
+                        /*
                         System.out.println(" psAbastoInsert psActualizaGastos: " + psActualizaGastos);
                         psActualizaGastos.execute();
                         psActualizaGastos.clearParameters();
@@ -745,10 +731,10 @@ public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Rem
                         System.out.println(" psAbastoInsert ActualizaGastos: " + psActualizaGastos);
                         psActualizaGastos.clearParameters();
                         psActualizaGastos.close();
-*/
+                         */
                     }
                     System.out.println("fuera de picking: ");
-/*si picking es verdadero*/
+                    /*si picking es verdadero*/
                     psInsertarFact = con.getConn().prepareStatement(INSERTA_FACTURA);
                     psInsertarFact.setInt(1, FolioFactura);
                     psInsertarFact.setString(2, f.getClaCli());
@@ -776,36 +762,34 @@ public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Rem
                     psActualizaTemp.clearParameters();
                     psActualizaTemp.close();
 
-                    if (Origen.equals("19")) {
-                    //ACTUALIZA GASTOS CATASTROFICOS FACTURACION MANUAL AF
-                        psActualizaGastos = con.getConn().prepareStatement(BUSCA_GASTOS);
-                        psActualizaGastos.setString(1, f.getFolLot());
-                        psActualizaGastos.setString(2, f.getClaCli());
-                        Integer idGastos = 0, totalGastos = 0, remiGastos = 0;
-
-                        ResultSet rsetGastos = psActualizaGastos.executeQuery();
-                        while (rsetGastos.next()) {
-                            idGastos = rsetGastos.getInt(1);
-                            totalGastos = rsetGastos.getInt(2);
-                            remiGastos = rsetGastos.getInt(3);
-                        }
-                        System.out.println(" psAbastoInsert psActualizaGastos: " + psActualizaGastos);
-                        psActualizaGastos.execute();
-                        psActualizaGastos.clearParameters();
-                        psActualizaGastos.close();
-
-                        psActualizaGastos = con.getConn().prepareStatement(ACTUALIZA_GASTOS);
-
-                        psActualizaGastos.setInt(1, (totalGastos - cantidad));
-                        psActualizaGastos.setInt(2, (cantidad + remiGastos));
-                        psActualizaGastos.setInt(3, idGastos);
-                        psActualizaGastos.execute();
-                        System.out.println(" psAbastoInsert ActualizaGastos: " + psActualizaGastos);
-                        psActualizaGastos.clearParameters();
-                        psActualizaGastos.close();
-                        }
-                  
-
+//                    if (Origen.equals("19")) {
+//                    //ACTUALIZA GASTOS CATASTROFICOS FACTURACION MANUAL AF
+//                        psActualizaGastos = con.getConn().prepareStatement(BUSCA_GASTOS);
+//                        psActualizaGastos.setString(1, f.getFolLot());
+//                        psActualizaGastos.setString(2, f.getClaCli());
+//                        Integer idGastos = 0, totalGastos = 0, remiGastos = 0;
+//
+//                        ResultSet rsetGastos = psActualizaGastos.executeQuery();
+//                        while (rsetGastos.next()) {
+//                            idGastos = rsetGastos.getInt(1);
+//                            totalGastos = rsetGastos.getInt(2);
+//                            remiGastos = rsetGastos.getInt(3);
+//                        }
+//                        System.out.println(" psAbastoInsert psActualizaGastos: " + psActualizaGastos);
+//                        psActualizaGastos.execute();
+//                        psActualizaGastos.clearParameters();
+//                        psActualizaGastos.close();
+//
+//                        psActualizaGastos = con.getConn().prepareStatement(ACTUALIZA_GASTOS);
+//
+//                        psActualizaGastos.setInt(1, (totalGastos - cantidad));
+//                        psActualizaGastos.setInt(2, (cantidad + remiGastos));
+//                        psActualizaGastos.setInt(3, idGastos);
+//                        psActualizaGastos.execute();
+//                        System.out.println(" psAbastoInsert ActualizaGastos: " + psActualizaGastos);
+//                        psActualizaGastos.clearParameters();
+//                        psActualizaGastos.close();
+//                        }
                 } else {
                     save = false;
                     con.getConn().rollback();
@@ -855,8 +839,6 @@ public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Rem
                 psAbastoInsert.addBatch();
             }
 
-
-
             psAbastoInsert.executeBatch();
             save = true;
             con.getConn().commit();
@@ -893,7 +875,7 @@ public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Rem
 
     }
 
-/*facturacion automatica segundo paso actualiza a cero unireq*/
+    /*facturacion automatica segundo paso actualiza a cero unireq*/
     @Override
     public boolean ActualizaREQ(String ClaUni, String ClaPro, int Cantidad, int Catalogo, int Idreg, String Obs, int CantidadReq, String tablaUnireq) {
         System.out.println("ClaUni=" + ClaUni + " ClaPro=" + ClaPro + " Cantidad=" + Cantidad + " Catalogo=" + Catalogo);
@@ -940,7 +922,8 @@ public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Rem
         return save;
 
     }
-/*Factura automatica paso 1*/
+
+    /*cion paso 1*/
     @Override
     public JSONArray getRegistroFactAuto(String ClaUni, String Catalogo, String tablaUnireq) {
         JSONArray jsonArray = new JSONArray();
@@ -1578,9 +1561,6 @@ public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Rem
                 }
             }
 
-          
-
- 
             if (disponible) {
                 System.out.println("Creando Folio con ");
 
@@ -2077,7 +2057,6 @@ public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Rem
                 UbicacionesTemp = "," + rsUbicaTemp.getString(1);
             }
 
-
             if (Catalogo > 0) {
                 psConsulta = con.getConn().prepareStatement(BUSCA_PARAMETRO);
                 psConsulta.setString(1, Usuario);
@@ -2092,11 +2071,9 @@ public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Rem
 
             }
 
-
 //            if (ClaUnidad.equals("10981")) {
 //                Proyecto = 3 ;
 //            }
-
             psActualizaIndice = con.getConn().prepareStatement(String.format(ACTUALIZA_INDICEFACT, Proyecto));
             psActualizaLote = con.getConn().prepareStatement(ACTUALIZA_EXILOTE);
             psInsertarMov = con.getConn().prepareStatement(INSERTA_MOVIMIENTO);
@@ -2186,11 +2163,11 @@ public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Rem
 
                         break;
                     case 11:
-/*GASTOS CATASTROFICOS*/
+                        /*GASTOS CATASTROFICOS*/
                         if (Nivel != 1) {
                             filtroOrigen = "INNER JOIN";
                             filtroRural = " AND F_FecCad >= DATE_ADD(CURDATE(),INTERVAL 7 DAY) AND F_Origen = 19 ";
-                            psBuscaDatosFact = con.getConn().prepareStatement(String.format(BUSCA_DATOSporFACTURARGC, tablaUnireq, UbicaDesc, filtroRural, Unidad, filtroOrigen,  Unidad, Catalogo));
+                            psBuscaDatosFact = con.getConn().prepareStatement(String.format(BUSCA_DATOSporFACTURARGC, tablaUnireq, UbicaDesc, filtroRural, Unidad, filtroOrigen, Unidad, Catalogo));
                             psBuscaDatosFact.setInt(1, Proyecto);
 
                         } else {
@@ -2201,13 +2178,11 @@ public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Rem
 
                         break;
                     case 12:
-                     
-                            filtroOrigen = "LEFT JOIN";
-                            filtroRural = " AND F_FecCad > CURDATE() ";
-                            psBuscaDatosFact = con.getConn().prepareStatement(String.format(BUSCA_DATOSporFACTURARN1, tablaUnireq, UbicaDesc, filtroRural, filtroOrigen, Unidad, Catalogo));
-                            psBuscaDatosFact.setInt(1, Proyecto);
 
-                       
+                        filtroOrigen = "LEFT JOIN";
+                        filtroRural = " AND F_FecCad > CURDATE() ";
+                        psBuscaDatosFact = con.getConn().prepareStatement(String.format(BUSCA_DATOSporFACTURARN1, tablaUnireq, UbicaDesc, filtroRural, filtroOrigen, Unidad, Catalogo));
+                        psBuscaDatosFact.setInt(1, Proyecto);
 
                         break;
                     case 34:
@@ -2215,15 +2190,15 @@ public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Rem
                     case 36:
                     case 37:
                     case 38:
-                        
-                          psBuscaDatosFact = con.getConn().prepareStatement(String.format(BUSCA_DATOSporFACTURARCAD, tablaUnireq, UbicaDesc, Unidad, Catalogo));
-                            psBuscaDatosFact.setInt(1, Proyecto);
-                        
+
+                        psBuscaDatosFact = con.getConn().prepareStatement(String.format(BUSCA_DATOSporFACTURARCAD, tablaUnireq, UbicaDesc, Unidad, Catalogo));
+                        psBuscaDatosFact.setInt(1, Proyecto);
+
                         break;
                     case 39:
                         psBuscaDatosFact = con.getConn().prepareStatement(String.format(BUSCA_DATOSporFACTURARMDRF, tablaUnireq, UbicaDesc, Unidad, Catalogo));
-                            psBuscaDatosFact.setInt(1, Proyecto);
-                       break;
+                        psBuscaDatosFact.setInt(1, Proyecto);
+                        break;
                     default:
                         if (Nivel != 1) {
                             psBuscaDatosFact = con.getConn().prepareStatement(String.format(BUSCA_DATOSporFACTURAR, tablaUnireq, UbicaDesc, Unidad, Catalogo));
@@ -2235,14 +2210,14 @@ public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Rem
                         }
                 }
 
-
-                System.out.println("DATOS POR FACTURAR: "+psBuscaDatosFact);
+                System.out.println("DATOS POR FACTURAR: " + psBuscaDatosFact);
                 rsBuscaDatosFact = psBuscaDatosFact.executeQuery();
 
                 List<DetalleFactura> folioAF = new ArrayList<DetalleFactura>();
-                List<DetalleFactura> folioControlado = new ArrayList<DetalleFactura>();
                 List<DetalleFactura> folioRedFria = new ArrayList<DetalleFactura>();
+                List<DetalleFactura> folioAPE = new ArrayList<DetalleFactura>();
                 List<DetalleFactura> folioOtro = new ArrayList<DetalleFactura>();
+                List<DetalleFactura> folioControlado = new ArrayList<DetalleFactura>();
 
                 while (rsBuscaDatosFact.next()) {
                     Clave = rsBuscaDatosFact.getString(2);
@@ -2254,8 +2229,8 @@ public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Rem
                     Observaciones = rsBuscaDatosFact.getString(10);
                     Existencia = this.getExistenciaByClave(Clave, Proyecto, UbicaDesc);
                     DetalleFactura detalle = new DetalleFactura(rsBuscaDatosFact);
-                    System.out.println("rsBuscaDatosFact: "+rsBuscaDatosFact);
-                    System.out.println("piezas: "+piezas+"Existencia: "+Existencia);
+                    System.out.println("rsBuscaDatosFact: " + rsBuscaDatosFact);
+                    System.out.println("piezas: " + piezas + "Existencia: " + Existencia);
                     if ((piezas > 0) && (Existencia > 0)) {
 
                         int F_IdLote = 0, F_FolLot = 0, Tipo = 0, F_ExiLot = 0, diferencia = 0, CanSur = 0, ClaProve = 0;
@@ -2326,11 +2301,11 @@ public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Rem
                                     p.setString(4, Clave);
                                 }
                                 break;
-/*LOTES PARA GASTOS*/
+                            /*LOTES PARA GASTOS*/
                             case 11:
                                 if (Nivel != 1) {
                                     filtroRural = " AND L.F_FecCad >= DATE_ADD(CURDATE(),INTERVAL 7 DAY) AND L.F_Origen = 19 ";
-                                    c = String.format(LOTES_DISPONIBLESGC, UbicaDesc.replace("WHERE F_Ubica", "WHERE L.F_Ubica"),filtroRural, UbicaDesc.replace("WHERE F_Ubica", "WHERE L.F_Ubica"), Catalogo, filtroRural);
+                                    c = String.format(LOTES_DISPONIBLESGC, UbicaDesc.replace("WHERE F_Ubica", "WHERE L.F_Ubica"), filtroRural, UbicaDesc.replace("WHERE F_Ubica", "WHERE L.F_Ubica"), Catalogo, filtroRural);
 //                                    System.out.println(c);
                                     p = con.getConn().prepareStatement(c);
                                     p.setInt(1, Proyecto);
@@ -2340,40 +2315,39 @@ public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Rem
                                 }
                                 break;
                             case 12:
-                                
-                                    filtroRural = " AND L.F_FecCad > CURDATE() ";
-                                    c = String.format(LOTES_DISPONIBLESN1, UbicaDesc.replace("WHERE F_Ubica", "WHERE L.F_Ubica"), UbicaDesc.replace("WHERE F_Ubica", "WHERE L.F_Ubica"), Catalogo, filtroRural);
-                                    System.out.println(c);
-                                    p = con.getConn().prepareStatement(c);
-                                    p.setString(1, Clave);
-                                    p.setInt(2, Proyecto);
-                                    p.setInt(3, Proyecto);
-                                    p.setString(4, Clave);
-                                
+
+                                filtroRural = " AND L.F_FecCad > CURDATE() ";
+                                c = String.format(LOTES_DISPONIBLESN1, UbicaDesc.replace("WHERE F_Ubica", "WHERE L.F_Ubica"), UbicaDesc.replace("WHERE F_Ubica", "WHERE L.F_Ubica"), Catalogo, filtroRural);
+                                System.out.println(c);
+                                p = con.getConn().prepareStatement(c);
+                                p.setString(1, Clave);
+                                p.setInt(2, Proyecto);
+                                p.setInt(3, Proyecto);
+                                p.setString(4, Clave);
+
                                 break;
                             case 34:
                             case 35:
                             case 36:
                             case 37:
-                            case 38:    
-                                  c = String.format(LOTES_DISPONIBLESCAD, UbicaDesc.replace("WHERE F_Ubica", "WHERE L.F_Ubica"), UbicaDesc.replace("WHERE F_Ubica", "WHERE L.F_Ubica"), Catalogo);
-                                    System.out.println(c);
-                                    p = con.getConn().prepareStatement(c);
-                                    p.setString(1, Clave);
-                                    p.setInt(2, Proyecto);
-                                    p.setInt(3, Proyecto);
-                                    p.setString(4, Clave);
-                            
-                            
-                            break;
+                            case 38:
+                                c = String.format(LOTES_DISPONIBLESCAD, UbicaDesc.replace("WHERE F_Ubica", "WHERE L.F_Ubica"), UbicaDesc.replace("WHERE F_Ubica", "WHERE L.F_Ubica"), Catalogo);
+                                System.out.println(c);
+                                p = con.getConn().prepareStatement(c);
+                                p.setString(1, Clave);
+                                p.setInt(2, Proyecto);
+                                p.setInt(3, Proyecto);
+                                p.setString(4, Clave);
+
+                                break;
                             case 39:
-                             c = String.format(LOTES_DISPONIBLESMDRF, UbicaDesc.replace("WHERE F_Ubica", "WHERE L.F_Ubica"), UbicaDesc.replace("WHERE F_Ubica", "WHERE L.F_Ubica"), Catalogo);
-                                    System.out.println(c);
-                                    p = con.getConn().prepareStatement(c);
-                                    p.setString(1, Clave);
-                                    p.setInt(2, Proyecto);
-                                    p.setInt(3, Proyecto);
-                                    p.setString(4, Clave);
+                                c = String.format(LOTES_DISPONIBLESMDRF, UbicaDesc.replace("WHERE F_Ubica", "WHERE L.F_Ubica"), UbicaDesc.replace("WHERE F_Ubica", "WHERE L.F_Ubica"), Catalogo);
+                                System.out.println(c);
+                                p = con.getConn().prepareStatement(c);
+                                p.setString(1, Clave);
+                                p.setInt(2, Proyecto);
+                                p.setInt(3, Proyecto);
+                                p.setString(4, Clave);
                                 break;
                             default:
                                 if (Nivel != 1) {
@@ -2387,7 +2361,7 @@ public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Rem
                                 }
                         }//fin del switch
 
-                        System.out.println("Query de lotes"+p);
+                        System.out.println("Query de lotes" + p);
                         rsBuscaExiFol = p.executeQuery();
 
                         if (rsBuscaExiFol.last()) {
@@ -2395,7 +2369,7 @@ public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Rem
                             Contar = rsBuscaExiFol.getRow();
                             rsBuscaExiFol.beforeFirst();
                         }
-                        System.out.println("Contar: "+Contar);
+                        System.out.println("Contar: " + Contar);
 //                        System.out.println(" rsBuscaExiFol: "+ rsBuscaExiFol);
 
                         while (rsBuscaExiFol.next()) {
@@ -2424,26 +2398,24 @@ public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Rem
                             detalle.setContar(Contar);
                             System.out.println(Ubicacion);
                             switch (Ubicacion) {
-                                case "CONTROLADO":
-                                case "CONTROLADO1N":
-                                case "GNKCONTROLADO":    
+                                case "LOGISTICA_CTRL":
+                                case "GNKCONTROLADO":
                                 case "MERE-CTRL":
-                                case "APE":
-                                case "APE1N":
-                                case "APEGC":
                                     folioControlado.add(detalle);
                                     break;
-                                case "AF1N":
-                                case "AFGC":
-                                case "AF":
-                                    folioAF.add(detalle);
-                                    break;
+
                                 case "REDFRIA":
-                                case "REDFRIA1N":
-                                case "GNKREDFRIA":
-                                case "REDFRIAGC":
-                                case "SSMREDFRIA":
+                                case "MER-RF":
+                                case "BITHEMO-RF":
+                                case "BITANE-RF":
+                                case "MERE-RF":
                                     folioRedFria.add(detalle);
+                                    break;
+                                case "MER-APE":
+                                case "BITHEMO-APE":
+                                case "BITANE-APE":
+                                case "MERE-APE":
+                                    folioAPE.add(detalle);
                                     break;
                                 default:
                                     folioOtro.add(detalle);
@@ -2474,14 +2446,14 @@ public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Rem
                                 psInsertarFactTemp.setString(16, OC);
                                 psInsertarFactTemp.setInt(17, 0);
                                 psInsertarFactTemp.addBatch();
-                                System.out.println("INSERTA factura tem: "+psInsertarFactTemp);
+                                System.out.println("INSERTA factura tem: " + psInsertarFactTemp);
 
                                 piezas = 0;
                                 F_Solicitado = 0;
                                 break;
 
                             } else if ((piezas > 0) && (F_ExiLot > 0)) {
-                                
+
                                 diferencia = piezas - F_ExiLot;
                                 CanSur = F_ExiLot;
                                 if (F_ExiLot >= F_Solicitado) {
@@ -2495,7 +2467,7 @@ public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Rem
                                 IVAPro = (CanSur * Costo) * IVA;
                                 Monto = CanSur * Costo;
                                 MontoIva = Monto + IVAPro;
-                                
+
                                 psInsertarFactTemp.setInt(1, FolioFactura);
                                 psInsertarFactTemp.setString(2, Unidad2);
                                 psInsertarFactTemp.setString(3, Clave);
@@ -2520,7 +2492,7 @@ public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Rem
                                 piezas = piezas - CanSur;
                                 F_ExiLot = 0;
                                 Contar = Contar - 1;
-                                System.out.println("factura tem2: "+psInsertarFactTemp);
+                                System.out.println("factura tem2: " + psInsertarFactTemp);
                             }
                             if (Contar == 0) {
                                 if (F_Solicitado > 0) {
@@ -2569,7 +2541,7 @@ public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Rem
                         psInsertarFactTemp.setString(16, OC);
                         psInsertarFactTemp.setInt(17, 0);
                         psInsertarFactTemp.addBatch();
-                        System.out.println("factura tem3: "+psInsertarFactTemp);
+                        System.out.println("factura tem3: " + psInsertarFactTemp);
                     } else {
                         System.out.println("si no existe");
                         int FolioL = 0, IndiceLote = 0;
@@ -2670,229 +2642,229 @@ public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Rem
         return save;
     }
 
-    @Override
-    public boolean RegistrarFoliosApartarMichPorMes(String ClaUnidad, int Catalogo, String Tipos, String FecEnt, String Usuario, String Observaciones, int Proyecto, String OC) {
-        boolean save = false;
-        int UbicaModu = 0, piezas = 0, F_Solicitado = 0, ContarV = 0, Existencia = 0, FolioFactura = 0, DifeSol = 0, FolioLote = 0;
-        String UbicaDesc = "", Clave = "", Unidad = "", Unidad2 = "", UbicaLote = "", Contrato = "", Ubicaciones = "", UbicaNofacturar = "", UbicacionesTemp = "";
-
-        try {
-            con.conectar();
-            con.getConn().setAutoCommit(false);
-
-            psActualizaTemp = con.getConn().prepareStatement(ELIMINA_DATOSporFACTURARTEMP);
-            psActualizaTemp.setString(1, Usuario);
-            psActualizaTemp.execute();
-            psActualizaTemp.clearParameters();
-
-            psBuscaContrato = con.getConn().prepareStatement(BuscaContrato);
-            psBuscaContrato.setInt(1, Proyecto);
-            rsContrato = psBuscaContrato.executeQuery();
-            psBuscaContrato.clearParameters();
-            if (rsContrato.next()) {
-                Contrato = rsContrato.getString(1);
-            }
-
-            psUbicaTemporal = con.getConn().prepareStatement(BuscaUbicaTemporal);
-            rsUbicaTemp = psUbicaTemporal.executeQuery();
-            if (rsUbicaTemp.next()) {
-                UbicacionesTemp = "," + rsUbicaTemp.getString(1);
-            }
-
-            if (Catalogo > 0) {
-                psConsulta = con.getConn().prepareStatement(BUSCA_PARAMETRO);
-                psConsulta.setString(1, Usuario);
-                rsConsulta = psConsulta.executeQuery();
-                rsConsulta.next();
-                UbicaModu = rsConsulta.getInt(1);
-                Proyecto = rsConsulta.getInt(2);
-                UbicaDesc = rsConsulta.getString(3);
-                psConsulta.close();
-                psConsulta = null;
-                System.out.println("proy:" + Proyecto);
-            }
-
-// if (ClaUnidad.equals("10981")) {
-//                Proyecto = 3 ;
+//    @Override
+//    public boolean RegistrarFoliosApartarMichPorMes(String ClaUnidad, int Catalogo, String Tipos, String FecEnt, String Usuario, String Observaciones, int Proyecto, String OC) {
+//        boolean save = false;
+//        int UbicaModu = 0, piezas = 0, F_Solicitado = 0, ContarV = 0, Existencia = 0, FolioFactura = 0, DifeSol = 0, FolioLote = 0;
+//        String UbicaDesc = "", Clave = "", Unidad = "", Unidad2 = "", UbicaLote = "", Contrato = "", Ubicaciones = "", UbicaNofacturar = "", UbicacionesTemp = "";
+//
+//        try {
+//            con.conectar();
+//            con.getConn().setAutoCommit(false);
+//
+//            psActualizaTemp = con.getConn().prepareStatement(ELIMINA_DATOSporFACTURARTEMP);
+//            psActualizaTemp.setString(1, Usuario);
+//            psActualizaTemp.execute();
+//            psActualizaTemp.clearParameters();
+//
+//            psBuscaContrato = con.getConn().prepareStatement(BuscaContrato);
+//            psBuscaContrato.setInt(1, Proyecto);
+//            rsContrato = psBuscaContrato.executeQuery();
+//            psBuscaContrato.clearParameters();
+//            if (rsContrato.next()) {
+//                Contrato = rsContrato.getString(1);
 //            }
-            psActualizaIndice = con.getConn().prepareStatement(String.format(ACTUALIZA_INDICEFACT, Proyecto));
-            psActualizaLote = con.getConn().prepareStatement(ACTUALIZA_EXILOTE);
-            psInsertarMov = con.getConn().prepareStatement(INSERTA_MOVIMIENTO);
-            psInsertarFactTemp = con.getConn().prepareStatement(INSERTA_FACTURATEMP);
-            psInsertarFact = con.getConn().prepareStatement(INSERTA_FACTURA);
-            psActualizaIndiceLote = con.getConn().prepareStatement(ACTUALIZA_INDICELOTE);
-            psINSERTLOTE = con.getConn().prepareStatement(INSERTAR_NUEVOLOTE);
-            psActualizaReq = con.getConn().prepareStatement(ACTUALIZA_STSREQ);
-            psInsertarObs = con.getConn().prepareStatement(INSERTAR_OBSERVACIONES);
-
-            psBuscaUnidad = con.getConn().prepareStatement(String.format(BUSCA_UNIDADES, "tb_unireq", ClaUnidad, Catalogo));
-            rsBuscaUnidad = psBuscaUnidad.executeQuery();
-            while (rsBuscaUnidad.next()) {
-                Unidad = rsBuscaUnidad.getString(1);
-                Unidad2 = rsBuscaUnidad.getString(1);
-                Unidad = "'" + Unidad + "'";
-
-                psBuscaDatosFact = con.getConn().prepareStatement(String.format(BUSCA_DATOSporFACTURAR, "tb_unireq", UbicaDesc, Unidad, Catalogo));
-                psBuscaDatosFact.setInt(1, Proyecto);
-//                psBuscaDatosFact.setInt(2, Proyecto);
-                rsBuscaDatosFact = psBuscaDatosFact.executeQuery();
-                while (rsBuscaDatosFact.next()) {
-                    Clave = rsBuscaDatosFact.getString(2);
-                    piezas = rsBuscaDatosFact.getInt(3);
-                    F_Solicitado = rsBuscaDatosFact.getInt(5);
-                    Existencia = rsBuscaDatosFact.getInt(8);
-                    FolioLote = rsBuscaDatosFact.getInt(9);
-                    UbicaLote = rsBuscaDatosFact.getString(10);
-                    Observaciones = rsBuscaDatosFact.getString(11);
-                    Existencia = this.getExistenciaByClave(Clave, Proyecto, UbicaDesc);
-                    DetalleFactura detalle = new DetalleFactura(rsBuscaDatosFact);
-                    int prorrateado = F_Solicitado / 5;
-                    int ultimoMes = prorrateado + (F_Solicitado % 5);
-                    int restante = 0, cantidad = 0;
-                    List<Integer> conExistencia = new ArrayList();
-                    if ((piezas > 0) && (Existencia > 0)) {
-                        for (int i = 0; i < 5; i++) {
-                            cantidad = i == 4 ? ultimoMes : prorrateado;
-//                            cantidad = cantidad + restante;
-                            restante = this.surtirMes(UbicaDesc, Clave, Proyecto, i, Catalogo, F_Solicitado, cantidad, FolioFactura, Unidad2, FecEnt, Usuario, Observaciones, Contrato, OC);
-                            if (restante == 0) {
-                                conExistencia.add(i);
-                            }
-                        }
-                        /*while (restante > 0 && restante < F_Solicitado) {
-                            prorrateado = restante / conExistencia.size();
-                            ultimoMes = prorrateado + (restante % conExistencia.size());
-                            List<Integer> conExistenciaAux = new ArrayList();
-                            restante = 0;
-                            for (int i = 0; i < conExistencia.size(); i++) {
-                                cantidad = i == (conExistencia.size() - 1) ? ultimoMes : prorrateado;
-                                cantidad = cantidad + restante;
-                                restante = this.surtirMes(UbicaDesc, Clave, Proyecto, conExistencia.get(i), Catalogo, F_Solicitado, cantidad, FolioFactura, Unidad2, FecEnt, Usuario, Observaciones, Contrato, OC);
-                                if (restante == 0) {
-                                    conExistenciaAux.add(conExistencia.get(i));
-                                }
-                            }
-                            conExistencia = conExistenciaAux;
-                        }*/
-                    } else if ((FolioLote > 0) && (UbicaLote != "")) {
-                        System.out.println("no hay");
-                        psInsertarFactTemp.setInt(1, FolioFactura);
-                        psInsertarFactTemp.setString(2, Unidad2);
-                        psInsertarFactTemp.setString(3, Clave);
-                        psInsertarFactTemp.setInt(4, F_Solicitado);
-                        psInsertarFactTemp.setInt(5, 0);
-                        psInsertarFactTemp.setDouble(6, 0);
-                        psInsertarFactTemp.setDouble(7, 0);
-                        psInsertarFactTemp.setDouble(8, 0);
-                        psInsertarFactTemp.setInt(9, FolioLote);
-                        psInsertarFactTemp.setString(10, FecEnt);
-                        psInsertarFactTemp.setString(11, Usuario);
-                        psInsertarFactTemp.setString(12, UbicaLote);
-                        psInsertarFactTemp.setString(13, Observaciones);
-                        psInsertarFactTemp.setInt(14, Proyecto);
-                        psInsertarFactTemp.setString(15, Contrato);
-                        psInsertarFactTemp.setString(16, OC);
-                        psInsertarFactTemp.setInt(17, 0);
-                        psInsertarFactTemp.addBatch();
-                    } else {
-                        System.out.println("si no existe");
-                        int FolioL = 0, IndiceLote = 0;
-                        String Ubicacion = "";
-                        double Costo = 0.0;
-
-                        psBuscaIndiceLote = con.getConn().prepareStatement(BUSCA_INDICELOTE);
-                        rsIndiceLote = psBuscaIndiceLote.executeQuery();
-                        rsIndiceLote.next();
-                        FolioL = rsIndiceLote.getInt(1);
-
-                        IndiceLote = FolioL + 1;
-
-                        psActualizaIndiceLote.setInt(1, IndiceLote);
-                        psActualizaIndiceLote.addBatch();
-
-                        psINSERTLOTE.setString(1, Clave);
-                        psINSERTLOTE.setInt(2, FolioL);
-                        psINSERTLOTE.setInt(3, Proyecto);
-                        System.out.println("InsertarLote" + psINSERTLOTE);
-                        psINSERTLOTE.addBatch();
-
-                        psInsertarFactTemp.setInt(1, FolioFactura);
-                        psInsertarFactTemp.setString(2, Unidad2);
-                        psInsertarFactTemp.setString(3, Clave);
-                        psInsertarFactTemp.setInt(4, F_Solicitado);
-                        psInsertarFactTemp.setInt(5, 0);
-                        psInsertarFactTemp.setDouble(6, Costo);
-                        psInsertarFactTemp.setDouble(7, 0);
-                        psInsertarFactTemp.setDouble(8, 0);
-                        psInsertarFactTemp.setInt(9, FolioL);
-                        psInsertarFactTemp.setString(10, FecEnt);
-                        psInsertarFactTemp.setString(11, Usuario);
-                        psInsertarFactTemp.setString(12, "NUEVA");
-                        psInsertarFactTemp.setString(13, Observaciones);
-                        psInsertarFactTemp.setInt(14, Proyecto);
-                        psInsertarFactTemp.setString(15, Contrato);
-                        psInsertarFactTemp.setString(16, OC);
-                        psInsertarFactTemp.setInt(17, 0);
-                        psInsertarFactTemp.addBatch();
-                    }
-
-                }
-                System.out.println("fin");
-
-                psActualizaReq.setString(1, Unidad2);
-                psActualizaReq.addBatch();
-                psINSERTLOTE.executeBatch();
-                psInsertarFactTemp.executeBatch();
-                psActualizaIndiceLote.executeBatch();
-                psActualizaReq.executeBatch();
-                save = true;
-                con.getConn().commit();
-
-            }
-
-            psBuscaDatosFact.close();
-            psBuscaDatosFact = null;
-            rsBuscaDatosFact.close();
-            rsBuscaDatosFact = null;
-//            rsUbicaNoFacturar.close();
-//            rsUbicaNoFacturar = null;
-            psActualizaReq.close();
-            psActualizaReq = null;
-            psINSERTLOTE.close();
-            psINSERTLOTE = null;
-            psInsertarFactTemp.close();
-            psInsertarFactTemp = null;
-            psActualizaIndiceLote.close();
-            psActualizaIndiceLote = null;
-            psBuscaUnidad.close();
-            psBuscaUnidad = null;
-            rsBuscaUnidad.close();
-            rsBuscaUnidad = null;
-            return save;
-
-        } catch (SQLException ex) {
-            Logger.getLogger(FacturacionTranDaoImpl.class
-                    .getName()).log(Level.SEVERE, String.format("m: %s, sql: %s", ex.getMessage(), ex.getSQLState()), ex);
-            try {
-                save = false;
-                con.getConn().rollback();
-                con.cierraConexion();
-
-            } catch (SQLException ex1) {
-                Logger.getLogger(FacturacionTranDaoImpl.class
-                        .getName()).log(Level.SEVERE, null, ex1);
-            }
-        } finally {
-            try {
-                con.cierraConexion();
-
-            } catch (Exception ex) {
-                Logger.getLogger(FacturacionTranDaoImpl.class
-                        .getName()).log(Level.SEVERE, String.format("m: %s, sql: %s", ex.getMessage(), ex), ex);
-            }
-        }
-        return save;
-    }
+//
+//            psUbicaTemporal = con.getConn().prepareStatement(BuscaUbicaTemporal);
+//            rsUbicaTemp = psUbicaTemporal.executeQuery();
+//            if (rsUbicaTemp.next()) {
+//                UbicacionesTemp = "," + rsUbicaTemp.getString(1);
+//            }
+//
+//            if (Catalogo > 0) {
+//                psConsulta = con.getConn().prepareStatement(BUSCA_PARAMETRO);
+//                psConsulta.setString(1, Usuario);
+//                rsConsulta = psConsulta.executeQuery();
+//                rsConsulta.next();
+//                UbicaModu = rsConsulta.getInt(1);
+//                Proyecto = rsConsulta.getInt(2);
+//                UbicaDesc = rsConsulta.getString(3);
+//                psConsulta.close();
+//                psConsulta = null;
+//                System.out.println("proy:" + Proyecto);
+//            }
+//
+//// if (ClaUnidad.equals("10981")) {
+////                Proyecto = 3 ;
+////            }
+//            psActualizaIndice = con.getConn().prepareStatement(String.format(ACTUALIZA_INDICEFACT, Proyecto));
+//            psActualizaLote = con.getConn().prepareStatement(ACTUALIZA_EXILOTE);
+//            psInsertarMov = con.getConn().prepareStatement(INSERTA_MOVIMIENTO);
+//            psInsertarFactTemp = con.getConn().prepareStatement(INSERTA_FACTURATEMP);
+//            psInsertarFact = con.getConn().prepareStatement(INSERTA_FACTURA);
+//            psActualizaIndiceLote = con.getConn().prepareStatement(ACTUALIZA_INDICELOTE);
+//            psINSERTLOTE = con.getConn().prepareStatement(INSERTAR_NUEVOLOTE);
+//            psActualizaReq = con.getConn().prepareStatement(ACTUALIZA_STSREQ);
+//            psInsertarObs = con.getConn().prepareStatement(INSERTAR_OBSERVACIONES);
+//
+//            psBuscaUnidad = con.getConn().prepareStatement(String.format(BUSCA_UNIDADES, "tb_unireq", ClaUnidad, Catalogo));
+//            rsBuscaUnidad = psBuscaUnidad.executeQuery();
+//            while (rsBuscaUnidad.next()) {
+//                Unidad = rsBuscaUnidad.getString(1);
+//                Unidad2 = rsBuscaUnidad.getString(1);
+//                Unidad = "'" + Unidad + "'";
+//
+//                psBuscaDatosFact = con.getConn().prepareStatement(String.format(BUSCA_DATOSporFACTURAR, "tb_unireq", UbicaDesc, Unidad, Catalogo));
+//                psBuscaDatosFact.setInt(1, Proyecto);
+////                psBuscaDatosFact.setInt(2, Proyecto);
+//                rsBuscaDatosFact = psBuscaDatosFact.executeQuery();
+//                while (rsBuscaDatosFact.next()) {
+//                    Clave = rsBuscaDatosFact.getString(2);
+//                    piezas = rsBuscaDatosFact.getInt(3);
+//                    F_Solicitado = rsBuscaDatosFact.getInt(5);
+//                    Existencia = rsBuscaDatosFact.getInt(8);
+//                    FolioLote = rsBuscaDatosFact.getInt(9);
+//                    UbicaLote = rsBuscaDatosFact.getString(10);
+//                    Observaciones = rsBuscaDatosFact.getString(11);
+//                    Existencia = this.getExistenciaByClave(Clave, Proyecto, UbicaDesc);
+//                    DetalleFactura detalle = new DetalleFactura(rsBuscaDatosFact);
+//                    int prorrateado = F_Solicitado / 5;
+//                    int ultimoMes = prorrateado + (F_Solicitado % 5);
+//                    int restante = 0, cantidad = 0;
+//                    List<Integer> conExistencia = new ArrayList();
+//                    if ((piezas > 0) && (Existencia > 0)) {
+//                        for (int i = 0; i < 5; i++) {
+//                            cantidad = i == 4 ? ultimoMes : prorrateado;
+////                            cantidad = cantidad + restante;
+//                            restante = this.surtirMes(UbicaDesc, Clave, Proyecto, i, Catalogo, F_Solicitado, cantidad, FolioFactura, Unidad2, FecEnt, Usuario, Observaciones, Contrato, OC);
+//                            if (restante == 0) {
+//                                conExistencia.add(i);
+//                            }
+//                        }
+//                        /*while (restante > 0 && restante < F_Solicitado) {
+//                            prorrateado = restante / conExistencia.size();
+//                            ultimoMes = prorrateado + (restante % conExistencia.size());
+//                            List<Integer> conExistenciaAux = new ArrayList();
+//                            restante = 0;
+//                            for (int i = 0; i < conExistencia.size(); i++) {
+//                                cantidad = i == (conExistencia.size() - 1) ? ultimoMes : prorrateado;
+//                                cantidad = cantidad + restante;
+//                                restante = this.surtirMes(UbicaDesc, Clave, Proyecto, conExistencia.get(i), Catalogo, F_Solicitado, cantidad, FolioFactura, Unidad2, FecEnt, Usuario, Observaciones, Contrato, OC);
+//                                if (restante == 0) {
+//                                    conExistenciaAux.add(conExistencia.get(i));
+//                                }
+//                            }
+//                            conExistencia = conExistenciaAux;
+//                        }*/
+//                    } else if ((FolioLote > 0) && (UbicaLote != "")) {
+//                        System.out.println("no hay");
+//                        psInsertarFactTemp.setInt(1, FolioFactura);
+//                        psInsertarFactTemp.setString(2, Unidad2);
+//                        psInsertarFactTemp.setString(3, Clave);
+//                        psInsertarFactTemp.setInt(4, F_Solicitado);
+//                        psInsertarFactTemp.setInt(5, 0);
+//                        psInsertarFactTemp.setDouble(6, 0);
+//                        psInsertarFactTemp.setDouble(7, 0);
+//                        psInsertarFactTemp.setDouble(8, 0);
+//                        psInsertarFactTemp.setInt(9, FolioLote);
+//                        psInsertarFactTemp.setString(10, FecEnt);
+//                        psInsertarFactTemp.setString(11, Usuario);
+//                        psInsertarFactTemp.setString(12, UbicaLote);
+//                        psInsertarFactTemp.setString(13, Observaciones);
+//                        psInsertarFactTemp.setInt(14, Proyecto);
+//                        psInsertarFactTemp.setString(15, Contrato);
+//                        psInsertarFactTemp.setString(16, OC);
+//                        psInsertarFactTemp.setInt(17, 0);
+//                        psInsertarFactTemp.addBatch();
+//                    } else {
+//                        System.out.println("si no existe");
+//                        int FolioL = 0, IndiceLote = 0;
+//                        String Ubicacion = "";
+//                        double Costo = 0.0;
+//
+//                        psBuscaIndiceLote = con.getConn().prepareStatement(BUSCA_INDICELOTE);
+//                        rsIndiceLote = psBuscaIndiceLote.executeQuery();
+//                        rsIndiceLote.next();
+//                        FolioL = rsIndiceLote.getInt(1);
+//
+//                        IndiceLote = FolioL + 1;
+//
+//                        psActualizaIndiceLote.setInt(1, IndiceLote);
+//                        psActualizaIndiceLote.addBatch();
+//
+//                        psINSERTLOTE.setString(1, Clave);
+//                        psINSERTLOTE.setInt(2, FolioL);
+//                        psINSERTLOTE.setInt(3, Proyecto);
+//                        System.out.println("InsertarLote" + psINSERTLOTE);
+//                        psINSERTLOTE.addBatch();
+//
+//                        psInsertarFactTemp.setInt(1, FolioFactura);
+//                        psInsertarFactTemp.setString(2, Unidad2);
+//                        psInsertarFactTemp.setString(3, Clave);
+//                        psInsertarFactTemp.setInt(4, F_Solicitado);
+//                        psInsertarFactTemp.setInt(5, 0);
+//                        psInsertarFactTemp.setDouble(6, Costo);
+//                        psInsertarFactTemp.setDouble(7, 0);
+//                        psInsertarFactTemp.setDouble(8, 0);
+//                        psInsertarFactTemp.setInt(9, FolioL);
+//                        psInsertarFactTemp.setString(10, FecEnt);
+//                        psInsertarFactTemp.setString(11, Usuario);
+//                        psInsertarFactTemp.setString(12, "NUEVA");
+//                        psInsertarFactTemp.setString(13, Observaciones);
+//                        psInsertarFactTemp.setInt(14, Proyecto);
+//                        psInsertarFactTemp.setString(15, Contrato);
+//                        psInsertarFactTemp.setString(16, OC);
+//                        psInsertarFactTemp.setInt(17, 0);
+//                        psInsertarFactTemp.addBatch();
+//                    }
+//
+//                }
+//                System.out.println("fin");
+//
+//                psActualizaReq.setString(1, Unidad2);
+//                psActualizaReq.addBatch();
+//                psINSERTLOTE.executeBatch();
+//                psInsertarFactTemp.executeBatch();
+//                psActualizaIndiceLote.executeBatch();
+//                psActualizaReq.executeBatch();
+//                save = true;
+//                con.getConn().commit();
+//
+//            }
+//
+//            psBuscaDatosFact.close();
+//            psBuscaDatosFact = null;
+//            rsBuscaDatosFact.close();
+//            rsBuscaDatosFact = null;
+////            rsUbicaNoFacturar.close();
+////            rsUbicaNoFacturar = null;
+//            psActualizaReq.close();
+//            psActualizaReq = null;
+//            psINSERTLOTE.close();
+//            psINSERTLOTE = null;
+//            psInsertarFactTemp.close();
+//            psInsertarFactTemp = null;
+//            psActualizaIndiceLote.close();
+//            psActualizaIndiceLote = null;
+//            psBuscaUnidad.close();
+//            psBuscaUnidad = null;
+//            rsBuscaUnidad.close();
+//            rsBuscaUnidad = null;
+//            return save;
+//
+//        } catch (SQLException ex) {
+//            Logger.getLogger(FacturacionTranDaoImpl.class
+//                    .getName()).log(Level.SEVERE, String.format("m: %s, sql: %s", ex.getMessage(), ex.getSQLState()), ex);
+//            try {
+//                save = false;
+//                con.getConn().rollback();
+//                con.cierraConexion();
+//
+//            } catch (SQLException ex1) {
+//                Logger.getLogger(FacturacionTranDaoImpl.class
+//                        .getName()).log(Level.SEVERE, null, ex1);
+//            }
+//        } finally {
+//            try {
+//                con.cierraConexion();
+//
+//            } catch (Exception ex) {
+//                Logger.getLogger(FacturacionTranDaoImpl.class
+//                        .getName()).log(Level.SEVERE, String.format("m: %s, sql: %s", ex.getMessage(), ex), ex);
+//            }
+//        }
+//        return save;
+//    }
 
     /*facturacion automatica REGISTRO DE FOLIOS DONDE DIVIDIR FOLIO POR UBICACION
      */
@@ -2900,7 +2872,7 @@ public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Rem
     public boolean RegistrarFoliosMich(String ClaUnidad, int Catalogo, String Tipos, String FecEnt, String Usuario, String Observaciones, int Proyecto, String OC) {
         boolean save = false;
         int UbicaModu = 0, piezas = 0, F_Solicitado = 0, ContarV = 0, Existencia = 0, FolioFactura = 0, DifeSol = 0, FolioLote = 0;
-        String UbicaDesc = "", Clave = "", Unidad = "", Unidad2 = "", UbicaLote = "", Contrato = "", Ubicaciones = "", UbicaNofacturar = "",ClaUnidadSmm = "";
+        String UbicaDesc = "", Clave = "", Unidad = "", Unidad2 = "", UbicaLote = "", Contrato = "", Ubicaciones = "", UbicaNofacturar = "", ClaUnidadSmm = "";
 
         try {
             con.conectar();
@@ -2935,7 +2907,7 @@ public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Rem
             psBuscaUnidad = con.getConn().prepareStatement(String.format(BUSCA_UNIDADESTEMP, ClaUnidad));
             rsBuscaUnidad = psBuscaUnidad.executeQuery();
             while (rsBuscaUnidad.next()) {
-            System.out.println("si ando aqui en espera: "+psBuscaUnidad);
+                System.out.println("si ando aqui en espera: " + psBuscaUnidad);
                 Unidad = rsBuscaUnidad.getString(1);
                 Unidad2 = rsBuscaUnidad.getString(1);
                 Unidad = "'" + Unidad + "'";
@@ -2950,19 +2922,20 @@ public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Rem
                 psBuscaUnidadFactura.setString(5, Unidad2);
                 psBuscaUnidadFactura.setString(6, Usuario);
                 rsBuscaUnidadFactura = psBuscaUnidadFactura.executeQuery();
-                System.out.println("si ando aqui en espera2: "+psBuscaUnidadFactura);
+                System.out.println("si ando aqui en espera2: " + psBuscaUnidadFactura);
                 if (rsBuscaUnidadFactura.next()) {
                     CantSur = rsBuscaUnidadFactura.getInt(1);
                     CantSurCR = rsBuscaUnidadFactura.getInt(2);
                     Obs = rsBuscaUnidadFactura.getString(3);
                     Observaciones = Obs;
                 }
-  
+
                 if (CantSur > 0) {
-                System.out.println("si ando aqui 1");
+                    System.out.println("si ando aqui 1");
                     List<DetalleFactura> folioZiporex = new ArrayList<DetalleFactura>();
                     List<DetalleFactura> folioControlado = new ArrayList<DetalleFactura>();
                     List<DetalleFactura> folioRedFria = new ArrayList<DetalleFactura>();
+                    List<DetalleFactura> folioAPE = new ArrayList<DetalleFactura>();
                     List<DetalleFactura> folioOtro = new ArrayList<DetalleFactura>();
 
                     psBuscaDatosFact = con.getConn().prepareStatement(BUSCA_DATOSporFACTURARTEMP);
@@ -2978,32 +2951,31 @@ public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Rem
                         detalle.setOc(OC);
                         System.out.println("Ubicación: " + UbicaLote);
                         switch (UbicaLote.trim()) {
-                            case "NUEVA"://CERO
-                            case "APE":
-                            case "APEGC":
-                            case "AF":
-                            case "AFGC":
-                                folioZiporex.add(detalle);
+                            //case "NUEVA"://CERO
+                            case "MER-APE":
+                            case "BITHEMO-APE":
+                            case "BITANE-APE":
+                            case "MERE-APE":
+                                folioAPE.add(detalle);
                                 break;
 
-                            case "AF1N":
-                            case "APE1N":
-                            case "RUTAORDINARIA":
-                                folioZiporex.add(detalle);
-                                break;
+//                            case "AF1N":
+//                            case "APE1N":
+//                            case "RUTAORDINARIA":
+//                                folioZiporex.add(detalle);
+//                                break;
 
                             case "CONTROLADO":
-                            case "CONTROLADO1N":
+                            case "LOGISTICA_CTRL":
                             case "GNKCONTROLADO":
-                            case "MERE-CTRL":    
+                            case "MERE-CTRL":
                                 folioControlado.add(detalle);
                                 break;
 
-                            case "REDFRIA":
-                            case "REDFRIA1N":
-                            case "GNKREDFRIA":
-                            case "REDFRIAGC":
-                            case "SSMREDFRIA":
+                            case "MER-RF":
+                            case "BITHEMO-RF":
+                            case "BITANE-RF":
+                            case "MERE-RF":
                                 folioRedFria.add(detalle);
                                 break;
 
@@ -3016,11 +2988,11 @@ public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Rem
                     if (!folioControlado.isEmpty()) {
                         System.out.println("Creando folio controlado, claves:" + folioControlado.size());
 
-                        if (Unidad2.equals("10981")) {
-                            System.out.println("cambiando indice al de secretaria");
-                            Proyecto = 3;
-                        }
-                       // System.out.println("Folio controlado ClaUnidad: " + ClaUnidad + " Proyecto: " + Proyecto);
+//                        if (Unidad2.equals("10981")) {
+//                            System.out.println("cambiando indice al de secretaria");
+//                            Proyecto = 3;
+//                        }
+                        // System.out.println("Folio controlado ClaUnidad: " + ClaUnidad + " Proyecto: " + Proyecto);
                         psBuscaIndice = con.getConn().prepareStatement(String.format(BUSCA_INDICEFACT, Proyecto));
 //                        System.out.println("Consulta folioFactura " + psBuscaIndice);
                         rsIndice = psBuscaIndice.executeQuery();
@@ -3035,10 +3007,10 @@ public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Rem
                     System.out.println("Creando folio AF, claves:" + folioZiporex.size());
                     if (!folioZiporex.isEmpty()) {
 
-                        if (Unidad2.equals("10981")) {
-//                            System.out.println("cambiando indice al de secretaria");
-                            Proyecto = 3;
-                        }
+//                        if (Unidad2.equals("10981")) {
+////                            System.out.println("cambiando indice al de secretaria");
+//                            Proyecto = 3;
+//                        }
                         psBuscaIndice = con.getConn().prepareStatement(String.format(BUSCA_INDICEFACT, Proyecto));
                         rsIndice = psBuscaIndice.executeQuery();
                         if (rsIndice.next()) {
@@ -3048,12 +3020,28 @@ public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Rem
                         psActualizaIndice.setInt(1, FolioFactura + 1);
                         psActualizaIndice.execute();
                     }
+                    System.out.println("Creando folio Ape, claves:" + folioZiporex.size());
+                    if (!folioAPE.isEmpty()) {
+
+//                        if (Unidad2.equals("10981")) {
+////                            System.out.println("cambiando indice al de secretaria");
+//                            Proyecto = 3;
+//                        }
+                        psBuscaIndice = con.getConn().prepareStatement(String.format(BUSCA_INDICEFACT, Proyecto));
+                        rsIndice = psBuscaIndice.executeQuery();
+                        if (rsIndice.next()) {
+                            FolioFactura = rsIndice.getInt(1);
+                        }
+                        this.crearPrefolio(folioAPE, UbicaDesc, Contrato, Usuario, FolioFactura, Unidad2, Tipos, Observaciones);
+                        psActualizaIndice.setInt(1, FolioFactura + 1);
+                        psActualizaIndice.execute();
+                    }
                     System.out.println("Creando folio RF, claves:" + folioRedFria.size());
                     if (!folioRedFria.isEmpty()) {
-                        if (Unidad2.equals("10981")) {
-//                            System.out.println("cambiando indice al de secretaria");
-                            Proyecto = 3;
-                        }
+//                        if (Unidad2.equals("10981")) {
+////                            System.out.println("cambiando indice al de secretaria");
+//                            Proyecto = 3;
+//                        }
                         psBuscaIndice = con.getConn().prepareStatement(String.format(BUSCA_INDICEFACT, Proyecto));
                         rsIndice = psBuscaIndice.executeQuery();
                         if (rsIndice.next()) {
@@ -3162,13 +3150,13 @@ public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Rem
                     con.getConn().commit();
                     System.out.println("Terminó Unidad= " + Unidad + " Con el Folio= " + FolioFactura);
                 }
-  
+
                 if (CantSurCR > 0) {
                     System.out.println("si ando aqui 2");
-                        if (Unidad2.equals("10981")) {
-                            System.out.println("cambiando indice al de secretaria");
-                            Proyecto = 3;
-                        }
+                    if (Unidad2.equals("10981")) {
+                        System.out.println("cambiando indice al de secretaria");
+                        Proyecto = 3;
+                    }
                     psBuscaIndice = con.getConn().prepareStatement(String.format(BUSCA_INDICEFACT, Proyecto));
                     rsIndice = psBuscaIndice.executeQuery();
                     if (rsIndice.next()) {
@@ -3425,7 +3413,7 @@ public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Rem
                     System.out.println("Terminó Unidad= " + Unidad + " Con el Folio= " + FolioFactura);
                 }
             }
-  System.out.println("me sali");
+            System.out.println("me sali");
 //            psBuscaExiFol.close();
 //            psBuscaExiFol = null;
 //            rsBuscaExiFol.close();
@@ -3802,7 +3790,7 @@ public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Rem
             String contratoSelect = detalle.getContratoSelect();
             String oc = detalle.getOc();
             int solicitado = detalle.getSolicitado();
-            int F_IdLote = 0, F_ExiLot = 0, diferencia = 0, CanSur = 0, ClaProve = 0, OrigenGC =0;
+            int F_IdLote = 0, F_ExiLot = 0, diferencia = 0, CanSur = 0, ClaProve = 0, OrigenGC = 0;
 
             System.out.println("Folio= " + folioFactura + " Clave: " + clave);
             psBuscaExiFol = con.getConn().prepareStatement(BUSCA_EXILOTE);
@@ -3870,9 +3858,9 @@ public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Rem
                     System.out.println("fact1" + psInsertarFact);
                     psInsertarFact.addBatch();
 
-                         System.out.println("el origen en crearfolio es: "+OrigenGC);
-                    if (OrigenGC  == 19) {
-                        System.out.println("elorigen es: "+OrigenGC);
+                    System.out.println("el origen en crearfolio es: " + OrigenGC);
+                    if (OrigenGC == 19) {
+                        System.out.println("elorigen es: " + OrigenGC);
                         ///ACTUALIZA GASTOS CATASTROFICOS FACTURACION AUTOMATICA
                         psActualizaGastos = con.getConn().prepareStatement(BUSCA_GASTOS);
                         psActualizaGastos.setInt(1, folioLote);
@@ -3900,7 +3888,7 @@ public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Rem
                         psActualizaGastos.clearParameters();
                         psActualizaGastos.close();
                     }
- 
+
                     piezas = 0;
                     solicitado = 0;
                     break;
@@ -3961,9 +3949,9 @@ public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Rem
 
                     piezas = piezas - CanSur;
                     F_ExiLot = 0;
- ///ACTUALIZA GASTOS CATASTROFICOS AUTOMATICA
-                        if (OrigenGC  == 19) {
-                       
+                    ///ACTUALIZA GASTOS CATASTROFICOS AUTOMATICA
+                    if (OrigenGC == 19) {
+
                         System.out.println("Gastos Catastroficos");
                         psActualizaGastos = con.getConn().prepareStatement(BUSCA_GASTOS);
                         psActualizaGastos.setInt(1, folioLote);
@@ -3991,10 +3979,9 @@ public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Rem
                         System.out.println(" psAbastoInsert ActualizaGastos: " + psActualizaGastos);
                         psActualizaGastos.clearParameters();
                         psActualizaGastos.close();
-}
+                    }
 
 //cuando no hay existencia
-
                 } else if ((piezas == 0) && (F_ExiLot == 0)) {
 
                     psInsertarFact.setInt(1, folioFactura);
@@ -4115,9 +4102,7 @@ public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Rem
 //        stDao.guardar(st);
     }
 
-
-
-/*prefolio*/
+    /*prefolio*/
     private void crearPrefolio(List<DetalleFactura> detalles, String ubicaDesc, String catalogo, String usuario, int folioFactura, String unidad2, String tipos, String observaciones) throws Exception {
         if (detalles.isEmpty()) {
             return;
@@ -4143,7 +4128,7 @@ public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Rem
             String contratoSelect = detalle.getContratoSelect();
             String oc = detalle.getOc();
             int solicitado = detalle.getSolicitado();
-            int F_IdLote = 0, F_ExiLot = 0, diferencia = 0, CanSur = 0, ClaProve = 0,OrigenGC = 0;
+            int F_IdLote = 0, F_ExiLot = 0, diferencia = 0, CanSur = 0, ClaProve = 0, OrigenGC = 0;
             System.out.println("Folio= " + folioFactura + " Clave: " + clave);
 
             if ((piezas == 0)) {
@@ -4187,7 +4172,7 @@ public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Rem
                 }
 
                 System.out.println("fromAF" + fromAF);
-               // boolean surt = F_ExiLot > 0;
+                // boolean surt = F_ExiLot > 0;
 
                 if ((F_ExiLot >= piezas) && (piezas > 0)) {
                     diferencia = F_ExiLot - piezas;
@@ -4221,7 +4206,7 @@ public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Rem
                     System.out.println("fact crearPrefolio:" + psInsertarFact);
                     psInsertarFact.addBatch();
 
-                    System.out.println("Prefolio Origen:"+OrigenGC);
+                    System.out.println("Prefolio Origen:" + OrigenGC);
                     if (OrigenGC == 19) {
 ///ACTUALIZA GASTOS CATASTROFICOS FACTUACION PICKING AF
                         System.out.println("Gastos Catastroficos");
@@ -4272,7 +4257,7 @@ public static final String BUSCA_GASTOS= "SELECT Id_Gastos, Cant_Total, Cant_Rem
                         psInsertarMov.setString(11, usuario);
                         System.out.println("Mov2" + psInsertarMov);
                         psInsertarMov.addBatch();
-/*
+                        /*
 ///ACTUALIZA GASTOS CATASTROFICOS FACTUACION PICKING AF
 System.out.println("Gastos Catastroficos");
                         psActualizaGastos = con.getConn().prepareStatement(BUSCA_GASTOS);
@@ -4301,7 +4286,7 @@ System.out.println("Gastos Catastroficos");
                         psActualizaGastos.clearParameters();
                         psActualizaGastos.close();
 
-*/
+                         */
                     }
 
                     break;
@@ -4311,14 +4296,14 @@ System.out.println("Gastos Catastroficos");
                     diferencia = piezas - F_ExiLot;
                     CanSur = F_ExiLot;
                     if (fromAF) {
-                    Apartado a = new Apartado();
-                    a.setId(0);
-                    a.setIdLote(F_IdLote);
-                    a.setCant(CanSur);
-                    a.setStatus(fromAF ? 1 : 2);
-                    a.setClaDoc(folioFactura + "");
-                    apartadoDAO.guardar(a);
-}
+                        Apartado a = new Apartado();
+                        a.setId(0);
+                        a.setIdLote(F_IdLote);
+                        a.setCant(CanSur);
+                        a.setStatus(fromAF ? 1 : 2);
+                        a.setClaDoc(folioFactura + "");
+                        apartadoDAO.guardar(a);
+                    }
                     psInsertarFact.setInt(1, folioFactura);
                     psInsertarFact.setString(2, unidad2);
                     psInsertarFact.setString(3, clave);
@@ -4341,7 +4326,7 @@ System.out.println("Gastos Catastroficos");
                     solicitado = solicitado - CanSur;
 
                     piezas = piezas - CanSur;
-                   // F_ExiLot = 0;
+                    // F_ExiLot = 0;
                     if (!fromAF) {
                         psActualizaLote.setInt(1, 0);
                         psActualizaLote.setInt(2, F_IdLote);
@@ -4360,7 +4345,7 @@ System.out.println("Gastos Catastroficos");
                         psInsertarMov.setString(11, usuario);
                         System.out.println("Mov2" + psInsertarMov);
                         psInsertarMov.addBatch();
-/*
+                        /*
 ///ACTUALIZA GASTOS CATASTROFICOS AUTOMATICA PICKING AF
                         psActualizaGastos = con.getConn().prepareStatement(BUSCA_GASTOS);
                         psActualizaGastos.setInt(1, folioLote);
@@ -4387,7 +4372,7 @@ System.out.println("Gastos Catastroficos");
                         System.out.println(" psAbastoInsert ActualizaGastos: " + psActualizaGastos);
                         psActualizaGastos.clearParameters();
                         psActualizaGastos.close();
-*/
+                         */
                     }
 
                 }
@@ -4503,7 +4488,7 @@ System.out.println("Gastos Catastroficos");
 
     private boolean sobreescribeFactura(DetalleFactura detalle, String folioFactura) throws SQLException {
         PreparedStatement ps = this.con.getConn().prepareStatement(LOTE_EN_FOLIO);
-        System.out.println("LOTE_EN_FOLIO: "+LOTE_EN_FOLIO);
+        System.out.println("LOTE_EN_FOLIO: " + LOTE_EN_FOLIO);
         ps.setString(1, folioFactura);
         ps.setInt(2, detalle.getFolioLote());
         ps.setString(3, detalle.getUbicaLote());
@@ -4515,7 +4500,7 @@ System.out.println("Gastos Catastroficos");
             Integer req = rs.getInt("F_CantReq");
             Integer sur = rs.getInt("F_CantSur");
             ps = this.con.getConn().prepareStatement(CAMBIA_CANT_FACT);
-            System.out.println("solicitado: "+CAMBIA_CANT_FACT);
+            System.out.println("solicitado: " + CAMBIA_CANT_FACT);
             String clacli = rs.getString("F_ClaCli");
             ps.setInt(1, req + detalle.getSolicitado());
             ps.setInt(2, sur + detalle.getPiezas());
@@ -4524,7 +4509,7 @@ System.out.println("Gastos Catastroficos");
 
             String findIdLote = "SELECT F_IdLote, F_ClaPrv, F_ExiLot, F_Origen from tb_lote where F_FolLot = ? AND F_Ubica = ? AND F_Proyecto = ?";
             System.out.println(findIdLote);
-            Integer idLote = 0,claProve = 0,exiLot = 0, OrigenGC = 0;
+            Integer idLote = 0, claProve = 0, exiLot = 0, OrigenGC = 0;
             ps = this.con.getConn().prepareStatement(findIdLote);
             ps.setInt(1, detalle.getFolioLote());
             ps.setString(2, detalle.getUbicaLote());
@@ -4562,7 +4547,6 @@ System.out.println("Gastos Catastroficos");
 
                 ps.executeUpdate();
 
-               
             }
 
             psUbicaCrossdock = con.getConn().prepareStatement(queryElimina);
@@ -4571,41 +4555,40 @@ System.out.println("Gastos Catastroficos");
             psUbicaCrossdock.execute();
 
             if (OrigenGC == 19) {
-                    ///ACTUALIZA GASTOS CATASTROFICOS SOBRESCRIBIR
-                    System.out.println("ACTUALIZA GASTOS CATASTROFICOS SOBRESCRIBIR");
-                    psActualizaGastos = con.getConn().prepareStatement(BUSCA_GASTOS);
-                    psActualizaGastos.setInt(1, detalle.getFolioLote());
-                    psActualizaGastos.setString(2, clacli);
-                    Integer idGastos = 0, totalGastos = 0, remiGastos = 0, Piezas=0;
+                ///ACTUALIZA GASTOS CATASTROFICOS SOBRESCRIBIR
+                System.out.println("ACTUALIZA GASTOS CATASTROFICOS SOBRESCRIBIR");
+                psActualizaGastos = con.getConn().prepareStatement(BUSCA_GASTOS);
+                psActualizaGastos.setInt(1, detalle.getFolioLote());
+                psActualizaGastos.setString(2, clacli);
+                Integer idGastos = 0, totalGastos = 0, remiGastos = 0, Piezas = 0;
 
-                    ResultSet rsetGastos = psActualizaGastos.executeQuery();
-                    Piezas =detalle.getPiezas();
-                    while (rsetGastos.next()) {
-                        idGastos = rsetGastos.getInt(1);
-                        totalGastos = rsetGastos.getInt(2);
-                        remiGastos = (rsetGastos.getInt(3));
+                ResultSet rsetGastos = psActualizaGastos.executeQuery();
+                Piezas = detalle.getPiezas();
+                while (rsetGastos.next()) {
+                    idGastos = rsetGastos.getInt(1);
+                    totalGastos = rsetGastos.getInt(2);
+                    remiGastos = (rsetGastos.getInt(3));
 
-                    }
-                System.out.println("idGastos: "+idGastos+" totalGastos: "+totalGastos+" remiGastos:"+remiGastos+" Piezas:"+Piezas);
-
-                    psActualizaGastos.execute();
-                    psActualizaGastos.clearParameters();
-                    psActualizaGastos.close();
-
-                    psActualizaGastos = con.getConn().prepareStatement(ACTUALIZA_GASTOS);
-                        totalGastos = (totalGastos - Piezas);
-                        remiGastos = (Piezas + remiGastos);
-                System.out.println("idGastos: "+idGastos+" totalGastos: "+totalGastos+" remiGastos:"+remiGastos);
-
-                    psActualizaGastos.setInt(3, idGastos);
-                    psActualizaGastos.setInt(2, remiGastos);
-                    psActualizaGastos.setInt(1, totalGastos);
-                    psActualizaGastos.execute();
- System.out.println("ACTUALIZA_GASTOS sobrescritura:" + ACTUALIZA_GASTOS);
-                    psActualizaGastos.clearParameters();
-                    psActualizaGastos.close();
                 }
-            
+                System.out.println("idGastos: " + idGastos + " totalGastos: " + totalGastos + " remiGastos:" + remiGastos + " Piezas:" + Piezas);
+
+                psActualizaGastos.execute();
+                psActualizaGastos.clearParameters();
+                psActualizaGastos.close();
+
+                psActualizaGastos = con.getConn().prepareStatement(ACTUALIZA_GASTOS);
+                totalGastos = (totalGastos - Piezas);
+                remiGastos = (Piezas + remiGastos);
+                System.out.println("idGastos: " + idGastos + " totalGastos: " + totalGastos + " remiGastos:" + remiGastos);
+
+                psActualizaGastos.setInt(3, idGastos);
+                psActualizaGastos.setInt(2, remiGastos);
+                psActualizaGastos.setInt(1, totalGastos);
+                psActualizaGastos.execute();
+                System.out.println("ACTUALIZA_GASTOS sobrescritura:" + ACTUALIZA_GASTOS);
+                psActualizaGastos.clearParameters();
+                psActualizaGastos.close();
+            }
 
             psAbastoInsert = con.getConn().prepareStatement(InsertAbasto);
 
@@ -4659,6 +4642,7 @@ System.out.println("Gastos Catastroficos");
             FacturaProvisionalDAO fpdao = new FacturaProvisionalDAO(con.getConn());
             List<FacturaProvisionalDetail> controlado = new ArrayList();
             List<FacturaProvisionalDetail> redfria = new ArrayList();
+            List<FacturaProvisionalDetail> ape = new ArrayList();
             List<FacturaProvisionalDetail> normal = new ArrayList();
             FacturaProvisional fp = new FacturaProvisional();
             this.psBuscaDatosFact = con.getConn().prepareStatement(BUSCA_DATOSporFACTURARPROVISIONAL);
@@ -4718,23 +4702,34 @@ System.out.println("Gastos Catastroficos");
                     detail.setUser(usuario);
                     String ubicacion = rsExistencia.getString("F_Ubica");
                     switch (ubicacion) {
-                        case "CONTROLADO": {
+                        case "LOGISTICA_CTRL":
+                        case "GNKCONTROLADO":
+                        case "MERE-CTRL":
                             controlado.add(detail);
                             break;
-                        }
-                        case "REDFRIA": {
+
+                        case "REDFRIA":
+                        case "MER-RF":
+                        case "BITHEMO-RF":
+                        case "BITANE-RF":
+                        case "MERE-RF":
                             redfria.add(detail);
                             break;
-                        }
-                        default: {
+                        case "MER-APE":
+                        case "BITHEMO-APE":
+                        case "BITANE-APE":
+                        case "MERE-APE":
+                            ape.add(detail);
+                            break;
+                        default:
                             normal.add(detail);
-                        }
                     }
+
                 }
             }
             if (!controlado.isEmpty()) {
                 Integer folio = fpdao.getFolio();
-                fp.setFolio(folio);
+                fp.setFolio(folio+1);
                 fp.setDetails(controlado);
                 fp.setId(0);
                 fpdao.save(fp);
@@ -4742,7 +4737,7 @@ System.out.println("Gastos Catastroficos");
             }
             if (!redfria.isEmpty()) {
                 Integer folio = fpdao.getFolio();
-                fp.setFolio(folio);
+                fp.setFolio(folio+1);
                 fp.setDetails(redfria);
                 fp.setId(0);
                 fpdao.save(fp);
@@ -4750,7 +4745,7 @@ System.out.println("Gastos Catastroficos");
             }
             if (!normal.isEmpty()) {
                 Integer folio = fpdao.getFolio();
-                fp.setFolio(folio);
+                fp.setFolio(folio+1);
                 fp.setDetails(normal);
                 fp.setId(0);
                 fpdao.save(fp);

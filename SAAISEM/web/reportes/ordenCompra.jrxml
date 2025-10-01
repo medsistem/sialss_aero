@@ -36,7 +36,7 @@ FROM
 	( SELECT @dsum := 0 ) d,
 	( SELECT @tsum := 0 ) t,
 	( SELECT @isum := 0 ) i,
-	tb_pedidoisem2017 o
+	tb_pedido_sialss o
 	INNER JOIN tb_proveedor p	ON o.F_Provee = p.F_ClaProve
 	INNER JOIN tb_medica m ON o.F_Clave = m.F_ClaPro
 	INNER JOIN tb_proyectos w ON o.F_Proyecto = w.F_Id

@@ -32,7 +32,7 @@ public class InterfaceSendetoDaoImpl implements InterfaceSenderoDao {
 
     public static String COMPRA_TEMPORAL_LERMA = "SELECT * FROM tb_compratemp WHERE F_OrdCom=? AND F_FolRemi=?;";
     
-    public static String PEDIDO_ISEM_2017 = "SELECT * FROM tb_pedidoisem2017 WHERE F_NoCompra=?";
+    public static String PEDIDO_ISEM_2017 = "SELECT * FROM tb_pedido_sialss WHERE F_NoCompra=?";
     
     public static String MARCA_SENDERO = "SELECT F_ClaMar FROM tb_marca WHERE F_ClaMar=?";
     public static String PROVEEDOR_SENDERO = "SELECT F_ClaProve FROM tb_proveedor WHERE F_ClaProve=?";
@@ -42,7 +42,7 @@ public class InterfaceSendetoDaoImpl implements InterfaceSenderoDao {
 //    public static String UPDATE_COMPRA_TEMPORAL = "UPDATE tb_compratemp SET F_Lote=?, F_FecCad=?, F_Marca=?, F_Pz=?, F_Cb=?, F_Obser=?, F_Tarimas=?, F_Cajas=?, F_PzaCaja=?, F_CajasI=?, F_Resto=?, F_TarimasI=?, F_ComTot = ? WHERE F_IdCom=?";
 //    public static String DATOS_COMPRA_TEMPORAL_PARA_EDITAR = "SELECT c.F_Lote AS lote,c.F_Pz AS cantidad,c.F_Cb AS cb,c.F_FecCad AS caducidad,m.F_DesMar AS marca, m.F_ClaMar AS claMar, c.F_Obser as observaciones,F_Tarimas,F_Cajas,F_PzaCaja,F_CajasI,F_Resto,F_TarimasI, F_Costo FROM tb_compratemp c, tb_marca m WHERE c.F_IdCom=? AND c.F_Marca=m.F_ClaMar;";
     public static String UPDATE_COMPRA_TEMPORAL = "UPDATE tb_compratemp SET F_Lote=?, F_FecCad=?, F_Marca=?, F_Pz=?, F_Cb=?, F_Obser=?, F_Tarimas=?, F_Cajas=?, F_PzaCaja=?, F_CajasI=?, F_Resto=?, F_TarimasI=?, F_ComTot = ?, F_FactorEmpaque = ? WHERE F_IdCom=?";
-    public static String DATOS_COMPRA_TEMPORAL_PARA_EDITAR = "SELECT c.F_Lote AS lote, c.F_Pz AS cantidad, c.F_Cb AS cb, c.F_FecCad AS caducidad, m.F_DesMar AS marca, m.F_ClaMar AS claMar, c.F_Obser AS observaciones, c.F_Tarimas, c.F_Cajas, c.F_PzaCaja, c.F_CajasI, c.F_Resto, c.F_TarimasI, c.F_Costo, c.F_FactorEmpaque, p.F_Cant AS cantPedido, IFNULL( CO.cantCompra, 0 ) AS cantCompra, IFNULL( COM.cantidadTemp, 0 ) AS cantidadTemp FROM tb_compratemp AS c INNER JOIN tb_marca AS m ON c.F_Marca = m.F_ClaMar LEFT JOIN tb_pedidoisem2017 AS p ON c.F_OrdCom = p.F_NoCompra AND c.F_ClaPro = p.F_Clave LEFT JOIN (SELECT comptemp.F_IdCom, SUM( com.F_CanCom ) AS cantCompra FROM tb_compratemp AS comptemp INNER JOIN tb_compra AS com ON comptemp.F_ClaPro = com.F_ClaPro AND comptemp.F_OrdCom = com.F_OrdCom WHERE comptemp.F_IdCom = ? GROUP BY com.F_ClaPro) AS CO ON CO.F_IdCom = c.F_IdCom LEFT JOIN (SELECT SUM( ctemp.F_Pz ) AS cantidadTemp, ctemp.F_OrdCom, ctemp.F_ClaPro FROM tb_compratemp AS ctemp WHERE ctemp.F_IdCom <> ? GROUP BY ctemp.F_ClaPro) AS COM ON COM.F_OrdCom = c.F_OrdCom AND COM.F_ClaPro = c.F_ClaPro WHERE c.F_IdCom = ?";
+    public static String DATOS_COMPRA_TEMPORAL_PARA_EDITAR = "SELECT c.F_Lote AS lote, c.F_Pz AS cantidad, c.F_Cb AS cb, c.F_FecCad AS caducidad, m.F_DesMar AS marca, m.F_ClaMar AS claMar, c.F_Obser AS observaciones, c.F_Tarimas, c.F_Cajas, c.F_PzaCaja, c.F_CajasI, c.F_Resto, c.F_TarimasI, c.F_Costo, c.F_FactorEmpaque, p.F_Cant AS cantPedido, IFNULL( CO.cantCompra, 0 ) AS cantCompra, IFNULL( COM.cantidadTemp, 0 ) AS cantidadTemp FROM tb_compratemp AS c INNER JOIN tb_marca AS m ON c.F_Marca = m.F_ClaMar LEFT JOIN tb_pedido_sialss AS p ON c.F_OrdCom = p.F_NoCompra AND c.F_ClaPro = p.F_Clave LEFT JOIN (SELECT comptemp.F_IdCom, SUM( com.F_CanCom ) AS cantCompra FROM tb_compratemp AS comptemp INNER JOIN tb_compra AS com ON comptemp.F_ClaPro = com.F_ClaPro AND comptemp.F_OrdCom = com.F_OrdCom WHERE comptemp.F_IdCom = ? GROUP BY com.F_ClaPro) AS CO ON CO.F_IdCom = c.F_IdCom LEFT JOIN (SELECT SUM( ctemp.F_Pz ) AS cantidadTemp, ctemp.F_OrdCom, ctemp.F_ClaPro FROM tb_compratemp AS ctemp WHERE ctemp.F_IdCom <> ? GROUP BY ctemp.F_ClaPro) AS COM ON COM.F_OrdCom = c.F_OrdCom AND COM.F_ClaPro = c.F_ClaPro WHERE c.F_IdCom = ?";
     public static String ID_MARCA = "SELECT F_ClaMar,F_DesMar FROM tb_marca WHERE F_DesMar=?";
 
     public static String DATOS_ACTUALIZA_LERMA = "SELECT c.F_ClaPro AS clave, c.F_Lote AS lote, c.F_FecCad AS caducidad, IF ( m.F_TipMed = 2505, DATE_ADD(c.F_FecCad, INTERVAL - 5 YEAR), DATE_ADD(c.F_FecCad, INTERVAL - 3 YEAR)) AS fechaFabricacion, c.F_Marca AS marca, c.F_Provee AS proveedor, c.F_Cb AS cb, c.F_Tarimas AS tarimas, c.F_Cajas AS cajas, SUM(c.F_Pz) AS F_Pz, SUM(c.F_Resto) AS F_Resto, c.F_Costo AS costo, SUM(c.F_ImpTo) AS F_ImpTo, SUM(c.F_ComTot) AS F_ComTot, c.F_FolRemi AS remision, c.F_OrdCom AS ordernCompra, c.F_ClaOrg AS claOrg, c.F_User AS usuario, c.F_Obser AS observaciones, c.F_Origen AS origen, m.F_TipMed AS tipoMedicamento, IFNULL(lote.folLot, 0) AS folLot, IFNULL(lote.existencia, 0) AS ExistenciaUbicacion, IF ( lote.folLot IS NOT NULL, lote.existencia + SUM(c.F_Pz), SUM(c.F_Pz)) AS cantidadActualizada, c.F_TarimasI, c.F_PzaCaja, c.F_CajasI, c.F_Proyectos, c.F_FecApl as FecApl, c.F_Hora AS horaCaptura FROM tb_medica m, tb_compratemp c LEFT JOIN ( SELECT l.F_ClaPro AS lotClave, l.F_ClaLot AS lote, l.F_FecCad AS caducidad, l.F_Cb AS cb, l.F_FolLot AS folLot, l.F_Origen AS origen, l.F_ExiLot AS existencia, l.F_ClaPro, l.F_Proyecto,l.F_ClaPrv FROM tb_lote l WHERE l.F_ClaLot <> 'X' AND l.F_Ubica = ? GROUP BY l.F_FolLot, l.F_Proyecto ) AS lote ON c.F_ClaPro = lote.lotClave AND c.F_Lote = lote.lote AND c.F_FecCad = lote.caducidad AND c.F_Cb = lote.cb AND c.F_Origen = lote.origen AND c.F_Proyectos = lote.F_Proyecto AND c.F_Provee=lote.F_ClaPrv WHERE c.F_OrdCom = ? AND c.F_FolRemi = ? AND c.F_ClaPro = m.F_ClaPro GROUP BY c.F_ClaPro, c.F_Proyectos, c.F_Lote, c.F_FecCad, c.F_Origen, c.F_Proyectos, c.F_Provee;";
@@ -61,14 +61,14 @@ public class InterfaceSendetoDaoImpl implements InterfaceSenderoDao {
     private static final String ACTUALIZAR_INDICE_COMPRA = "UPDATE tb_indice SET F_IndCom=F_IndCom+1;";
     
     private static String INSERTAR_KARDEX = "INSERT INTO tb_movinv SET F_FecMov=NOW(), F_DocMov=?,F_ConMov=1,F_ProMov=?,F_CantMov=?,F_CostMov=?,F_TotMov=?,F_SigMov=1,F_LotMov=?,F_UbiMov=?,F_ClaProve=?,F_hora=CURTIME(),F_User=?,F_Comentarios = 'Entrada Parcial' ;";
-    private static String INSERTAR_KARDEXTRA = "INSERT INTO tb_movinv SET F_FecMov=NOW(), F_DocMov=?,F_ConMov=1,F_ProMov=?,F_CantMov=?,F_CostMov=?,F_TotMov=?,F_SigMov=1,F_LotMov=?,F_UbiMov='EXTRA_ORDINARIA',F_ClaProve=?,F_hora=CURTIME(),F_User=?;";
-    private static String INSERTAR_KARDEXCross = "INSERT INTO tb_movinv SET F_FecMov=NOW(), F_DocMov=?,F_ConMov=1,F_ProMov=?,F_CantMov=?,F_CostMov=?,F_TotMov=?,F_SigMov=1,F_LotMov=?,F_UbiMov='NUEVACROSS',F_ClaProve=?,F_hora=CURTIME(),F_User=?;";
+//    private static String INSERTAR_KARDEXTRA = "INSERT INTO tb_movinv SET F_FecMov=NOW(), F_DocMov=?,F_ConMov=1,F_ProMov=?,F_CantMov=?,F_CostMov=?,F_TotMov=?,F_SigMov=1,F_LotMov=?,F_UbiMov='EXTRA_ORDINARIA',F_ClaProve=?,F_hora=CURTIME(),F_User=?;";
+//    private static String INSERTAR_KARDEXCross = "INSERT INTO tb_movinv SET F_FecMov=NOW(), F_DocMov=?,F_ConMov=1,F_ProMov=?,F_CantMov=?,F_CostMov=?,F_TotMov=?,F_SigMov=1,F_LotMov=?,F_UbiMov='NUEVACROSS',F_ClaProve=?,F_hora=CURTIME(),F_User=?;";
 //    private static String INSERTAR_COMPRA = "INSERT INTO tb_compra SET F_ClaDoc=?,F_ProVee=?,F_StsCom='A',F_FecApl=NOW(),F_ClaPro=?,F_CanCom=?,F_Costo=?,F_Cajas=?,F_ImpTo=?,F_ComTot=?,F_FolRemi=?,F_OrdCom=?,F_ClaOrg=?,F_Cb=?,F_Hora=CURTIME(),F_User=?,F_Obser=?,F_Web=0,F_Lote=?,F_Tarimas=?,F_TarimasI=?,F_CajasI=?,F_Pz=?,F_Resto=?,F_Proyecto=?, F_Fecha_Pago = DATE_ADD(curdate(), INTERVAL ? DAY), F_UniMed=?,F_Presentacion=?,F_Origen=?,F_FileFac=?, F_FecCad=?, F_Marca=?,F_FileRemi=?,F_FolFac=?, F_UserIngreso=?, F_FecCaptura=?, F_HoraCaptura = ?;";
     private static String INSERTAR_COMPRA = "INSERT INTO tb_compra SET F_ClaDoc=?,F_ProVee=?,F_StsCom='A',F_FecApl=NOW(),F_ClaPro=?,F_CanCom=?,F_Costo=?,F_Cajas=?,F_ImpTo=?,F_ComTot=?,F_FolRemi=?,F_OrdCom=?,F_ClaOrg=?,F_Cb=?,F_Hora=CURTIME(),F_User=?,F_Obser=?,F_Web=0,F_Lote=?,F_Tarimas=?,F_TarimasI=?,F_CajasI=?,F_Pz=?,F_Resto=?,F_Proyecto=?, F_Fecha_Pago = DATE_ADD(curdate(), INTERVAL ? DAY), F_UniMed=?,F_Presentacion=?,F_Origen=?,F_FileFac=?, F_FecCad=?, F_Marca=?,F_FileRemi=?,F_FolFac=?, F_UserIngreso=?, F_FecCaptura=?, F_HoraCaptura = ?, F_FactorEmpaque = ?,F_OrdenSuministro = ?, Lote=?;";
     private static String INSERTAR_COMPRA_REGISTRO = "INSERT INTO tb_compraregistro SET F_FecApl=NOW(),F_ClaPro=?,F_Lote=?,F_FecCad=?,F_FecFab=?,F_Marca=?,F_ProVee=?,F_Cb=?,F_Tarimas=?,F_Cajas=?,F_Pz=?,F_TarimasI=0,F_CajasI=0,F_Resto=?,F_Costo=?,F_ImpTo=?,F_ComTot=?,F_Obser='',F_FolRemi=?,F_OrdCom=?,F_ClaOrg=?,F_User=?,F_Proyecto=?;";
     private static String INSERTAR_TB_CB = "INSERT INTO tb_cb SET F_Cb=?,F_ClaPro=?,F_ClaLot=?,F_FecCad=?,F_FecFab=?,F_ClaMar=?;";
-    private static String BUSCA_TB_PEDIDO_ISEM_2017 = "SELECT c.F_ClaPro as clave, sum(c.F_CanCom) as totalCom, p17.F_Cant as solicitado, (p17.F_Cant - sum(c.F_CanCom )) AS Dif FROM tb_compra AS c INNER JOIN tb_pedidoisem2017 AS p17 ON c.F_OrdCom = p17.F_NoCompra AND c.F_ClaPro = p17.F_Clave WHERE c.F_ClaPro = ? AND c.F_OrdCom = ? GROUP BY c.F_ClaPro, c.F_OrdCom";
-    private static String UPDATE_TB_PEDIDO_ISEM_2017 = "UPDATE tb_pedidoisem2017 SET F_Recibido ='1' WHERE F_NoCompra =? and F_Clave =?";
+    private static String BUSCA_TB_PEDIDO_ISEM_2017 = "SELECT c.F_ClaPro as clave, sum(c.F_CanCom) as totalCom, p17.F_Cant as solicitado, (p17.F_Cant - sum(c.F_CanCom )) AS Dif FROM tb_compra AS c INNER JOIN tb_pedido_sialss AS p17 ON c.F_OrdCom = p17.F_NoCompra AND c.F_ClaPro = p17.F_Clave WHERE c.F_ClaPro = ? AND c.F_OrdCom = ? GROUP BY c.F_ClaPro, c.F_OrdCom";
+    private static String UPDATE_TB_PEDIDO_ISEM_2017 = "UPDATE tb_pedido_sialss SET F_Recibido ='1' WHERE F_NoCompra =? and F_Clave =?";
     private static String UPDATE_EXTRAORDINARIO = "UPDATE tb_capturaextra SET F_StsPed = '3' WHERE F_NoCompra = ? AND F_IdUsu = ? and F_ClaPro = ? and F_StsPed = ?;";
     private static String UPDATE_TB_PEDIDO = "UPDATE tb_pedidoisem SET F_Recibido ='1' WHERE F_NoCompra =? and F_Clave =?";
     private static String DELETE_FROM_COMPRA_TEMPORAL = "DELETE FROM tb_compratemp WHERE F_OrdCom=? AND F_FolRemi=?;";
@@ -1049,216 +1049,216 @@ public class InterfaceSendetoDaoImpl implements InterfaceSenderoDao {
         return json;
     }
 
-    @Override
-    public boolean ActualizarlermaCross(String ordenCompra, String remision, String usuarioIngreso) {
-        boolean save = false;
-        int indiceLote = 0;
-        int indiceCompra = 0;
-        List<comprasModel> lM = new ArrayList<>();
-        try {
-            con.conectar();
-            ps = con.getConn().prepareStatement(INDICE_LOTE);
-            rs = ps.executeQuery();
-            while (rs.next()) {
-                indiceLote = rs.getInt("F_IndLote");
-                indiceCompra = rs.getInt("F_IndCom");
-
-            }
-            ps = con.getConn().prepareStatement(DATOS_ACTUALIZA_LERMACross);
-            ps.setString(1, ordenCompra);
-            ps.setString(2, remision);
-            rs = ps.executeQuery();
-            while (rs.next()) {
-                comprasModel compras = new comprasModel();
-                compras.setClave(rs.getString(1));
-                compras.setLote(rs.getString(2));
-                compras.setCaducidad(rs.getString(3));
-                compras.setFabricacion(rs.getString(4));
-                compras.setMarca(rs.getInt(5));
-                compras.setProveedor(rs.getInt(6));
-                compras.setCb(rs.getString(7));
-                compras.setTarimas(rs.getInt(8));
-                compras.setCajas(rs.getInt(9));
-                compras.setPz(rs.getInt(10));
-                compras.setResto(rs.getInt(11));
-                compras.setCosto(rs.getDouble(12));
-                compras.setImporteTotal(rs.getDouble(13));
-                compras.setCompraTotal(rs.getDouble(14));
-                compras.setFolRemi(rs.getString(15));
-                compras.setOrdenCompra(rs.getString(16));
-                compras.setClaOrg(rs.getInt(17));
-                compras.setUser(rs.getString(18));
-                compras.setObservaciones(rs.getString(19));
-                compras.setOrigen(rs.getInt(20));
-                compras.setFolLot(rs.getInt(22));
-                compras.setExistenciasUbicacion(rs.getInt(23));
-                compras.setExistenciaInsertar(rs.getInt(24));
-                compras.setTarimasI(rs.getInt(25));
-                compras.setPzaCajas(rs.getInt(26));
-                compras.setCajasI(rs.getInt(27));
-                compras.setProyecto(rs.getInt(28));
-                if (compras.getFolLot() == 0) {
-                    compras.setIndiceAInsertar(indiceLote);
-                    indiceLote = indiceLote + 1;
-                }
-                compras.setFecha(rs.getString("FecApl"));
-                compras.setHora(rs.getString("horaCaptura"));
-                lM.add(compras);
-
-            }
-            con.getConn().setAutoCommit(false);
-            for (comprasModel c : lM) {
-                psInsertKardex = con.getConn().prepareStatement(INSERTAR_KARDEXCross);
-                psInsertKardex.setInt(1, indiceCompra);
-                psInsertKardex.setString(2, c.getClave());
-                psInsertKardex.setInt(3, c.getPz());
-                psInsertKardex.setDouble(4, c.getCosto());
-                psInsertKardex.setDouble(5, c.getCompraTotal());
-                psInsertKardex.setInt(7, c.getProveedor());
-                psInsertKardex.setString(8, c.getUser());
-
-                psInsertCompra = con.getConn().prepareStatement(INSERTAR_COMPRA);
-                psInsertCompra.setInt(1, indiceCompra);
-                psInsertCompra.setInt(2, c.getProveedor());
-                psInsertCompra.setString(3, c.getClave());
-                psInsertCompra.setInt(4, c.getPz());
-                psInsertCompra.setDouble(5, c.getCosto());
-                psInsertCompra.setInt(6, c.getCajas());
-                psInsertCompra.setDouble(7, c.getImporteTotal());
-                psInsertCompra.setDouble(8, c.getCompraTotal());
-                psInsertCompra.setString(9, c.getFolRemi());
-                psInsertCompra.setString(10, c.getOrdenCompra());
-                psInsertCompra.setInt(11, c.getClaOrg());
-                psInsertCompra.setString(12, c.getCb());
-                psInsertCompra.setString(13, c.getUser());
-                psInsertCompra.setString(14, c.getObservaciones());
-
-                if (c.getFolLot() != 0) {
-                    psInsertLote = con.getConn().prepareStatement(ACTUALIZAR_TB_LOTE);
-                    psInsertLote.setInt(1, c.getExistenciaInsertar());
-                    psInsertLote.setInt(2, c.getFolLot());
-                    psInsertLote.setString(3, "NUEVACROSS");
-                    psInsertLote.setInt(4, c.getProyecto());
-                    psInsertLote.execute();
-                    psInsertKardex.setInt(6, c.getFolLot());
-                    psInsertCompra.setInt(15, c.getFolLot());
-
-                } else {
-                    psInsertLote = con.getConn().prepareStatement(INSERTAR_TB_LOTE);
-                    psInsertLote.setString(1, c.getClave());
-                    psInsertLote.setString(2, c.getLote());
-                    psInsertLote.setString(3, c.getCaducidad());
-                    psInsertLote.setInt(4, c.getExistenciaInsertar());
-                    psInsertLote.setInt(5, c.getIndiceAInsertar());
-                    psInsertLote.setInt(6, c.getClaOrg());
-                    psInsertLote.setString(7, "NUEVACROSS");
-                    psInsertLote.setString(8, c.getFabricacion());
-                    psInsertLote.setString(9, c.getCb());
-                    psInsertLote.setInt(10, c.getMarca());
-                    psInsertLote.setInt(11, c.getOrigen());
-                    psInsertLote.setInt(12, c.getProveedor());
-                    psInsertLote.setInt(13, 131);
-                    psInsertLote.setInt(14, c.getProyecto());
-                    psInsertLote.execute();
-                    psInsertKardex.setInt(6, c.getIndiceAInsertar());
-                    psInsertCompra.setInt(15, c.getIndiceAInsertar());
-
-                }
-                psInsertCompra.setInt(16, c.getTarimas());
-                psInsertCompra.setInt(17, c.getTarimasI());
-                psInsertCompra.setInt(18, c.getCajasI());
-                psInsertCompra.setInt(19, c.getPzaCajas());
-                psInsertCompra.setInt(20, c.getResto());
-                psInsertCompra.setInt(21, c.getProyecto());
-                psInsertCompra.setString(31, usuarioIngreso);
-                psInsertCompra.setString(32, c.getFecha());
-                psInsertCompra.setString(33, c.getHora());
-                System.out.println("******  3  "+psInsertCompra.toString());
-                psInsertCompra.execute();
-                psInsertCompra.clearParameters();
-
-                psInsertCompraRegistro = con.getConn().prepareStatement(INSERTAR_COMPRA_REGISTRO);
-                psInsertCompraRegistro.setString(1, c.getClave());
-                psInsertCompraRegistro.setString(2, c.getLote());
-                psInsertCompraRegistro.setString(3, c.getCaducidad());
-                psInsertCompraRegistro.setString(4, c.getFabricacion());
-                psInsertCompraRegistro.setInt(5, c.getMarca());
-                psInsertCompraRegistro.setInt(6, c.getProveedor());
-                psInsertCompraRegistro.setString(7, c.getCb());
-                psInsertCompraRegistro.setInt(8, c.getTarimas());
-                psInsertCompraRegistro.setInt(9, c.getCajas());
-                psInsertCompraRegistro.setInt(10, c.getPz());
-                psInsertCompraRegistro.setInt(11, c.getResto());
-                psInsertCompraRegistro.setDouble(12, c.getCosto());
-                psInsertCompraRegistro.setDouble(13, c.getImporteTotal());
-                psInsertCompraRegistro.setDouble(14, c.getCompraTotal());
-                psInsertCompraRegistro.setString(15, c.getFolRemi());
-                psInsertCompraRegistro.setString(16, c.getOrdenCompra());
-                psInsertCompraRegistro.setInt(17, c.getClaOrg());
-                psInsertCompraRegistro.setString(18, c.getUser());
-                psInsertCompraRegistro.setInt(19, c.getProyecto());
-
-                psInsertCompraRegistro.execute();
-                psInsertCompraRegistro.close();
-
-                psInsertKardex.execute();
-                psInsertKardex.close();
-
-                psTbCb = con.getConn().prepareStatement(INSERTAR_TB_CB);
-                psTbCb.setString(1, c.getCb());
-                psTbCb.setString(2, c.getClave());
-                psTbCb.setString(3, c.getLote());
-                psTbCb.setString(4, c.getCaducidad());
-                psTbCb.setString(5, c.getFabricacion());
-                psTbCb.setInt(6, c.getMarca());
-                psTbCb.execute();
-                psTbCb.clearParameters();
-
-                psOperaciones = con.getConn().prepareStatement(UPDATE_TB_PEDIDO_ISEM_2017);
-                psOperaciones.setString(1, c.getOrdenCompra());
-                psOperaciones.setString(2, c.getClave());
-                psOperaciones.execute();
-                psOperaciones.clearParameters();
-
-                psUpdateIndice = con.getConn().prepareStatement(ACTUALIZA_INDICE_MOVIMIENTO);
-                psUpdateIndice.execute();
-                psUpdateIndice.clearParameters();
-            }
-            psUpdateIndice = con.getConn().prepareStatement(ACTUALIZA_INDICE_LOTE);
-            psUpdateIndice.setInt(1, indiceLote);
-            psUpdateIndice.execute();
-
-            psUpdateIndice.clearParameters();
-            psUpdateIndice = con.getConn().prepareStatement(ACTUALIZAR_INDICE_COMPRA);
-            psUpdateIndice.execute();
-
-            psUpdateIndice = con.getConn().prepareStatement(DELETE_FROM_COMPRA_TEMPORAL);
-            psUpdateIndice.setString(1, ordenCompra);
-            psUpdateIndice.setString(2, remision);
-            psUpdateIndice.execute();
-
-            psUpdateIndice.close();
-            con.getConn().commit();
-            save = true;
-
-        } catch (SQLException ex) {
-            Logger.getLogger(InterfaceSendetoDaoImpl.class.getName()).log(Level.SEVERE, String.format("m: %s, sql: %s", ex.getMessage(), ex.getSQLState()), ex);
-            try {
-                con.getConn().rollback();
-            } catch (SQLException ex1) {
-                Logger.getLogger(InterfaceSendetoDaoImpl.class.getName()).log(Level.SEVERE, null, ex1);
-            }
-        } finally {
-            try {
-                con.cierraConexion();
-            } catch (Exception ex) {
-                Logger.getLogger(InterfaceSendetoDaoImpl.class.getName()).log(Level.SEVERE, String.format("m: %s, sql: %s", ex.getMessage(), ex), ex);
-            }
-        }
-
-        return save;
-
-    }
+//    @Override
+//    public boolean ActualizarlermaCross(String ordenCompra, String remision, String usuarioIngreso) {
+//        boolean save = false;
+//        int indiceLote = 0;
+//        int indiceCompra = 0;
+//        List<comprasModel> lM = new ArrayList<>();
+//        try {
+//            con.conectar();
+//            ps = con.getConn().prepareStatement(INDICE_LOTE);
+//            rs = ps.executeQuery();
+//            while (rs.next()) {
+//                indiceLote = rs.getInt("F_IndLote");
+//                indiceCompra = rs.getInt("F_IndCom");
+//
+//            }
+//            ps = con.getConn().prepareStatement(DATOS_ACTUALIZA_LERMACross);
+//            ps.setString(1, ordenCompra);
+//            ps.setString(2, remision);
+//            rs = ps.executeQuery();
+//            while (rs.next()) {
+//                comprasModel compras = new comprasModel();
+//                compras.setClave(rs.getString(1));
+//                compras.setLote(rs.getString(2));
+//                compras.setCaducidad(rs.getString(3));
+//                compras.setFabricacion(rs.getString(4));
+//                compras.setMarca(rs.getInt(5));
+//                compras.setProveedor(rs.getInt(6));
+//                compras.setCb(rs.getString(7));
+//                compras.setTarimas(rs.getInt(8));
+//                compras.setCajas(rs.getInt(9));
+//                compras.setPz(rs.getInt(10));
+//                compras.setResto(rs.getInt(11));
+//                compras.setCosto(rs.getDouble(12));
+//                compras.setImporteTotal(rs.getDouble(13));
+//                compras.setCompraTotal(rs.getDouble(14));
+//                compras.setFolRemi(rs.getString(15));
+//                compras.setOrdenCompra(rs.getString(16));
+//                compras.setClaOrg(rs.getInt(17));
+//                compras.setUser(rs.getString(18));
+//                compras.setObservaciones(rs.getString(19));
+//                compras.setOrigen(rs.getInt(20));
+//                compras.setFolLot(rs.getInt(22));
+//                compras.setExistenciasUbicacion(rs.getInt(23));
+//                compras.setExistenciaInsertar(rs.getInt(24));
+//                compras.setTarimasI(rs.getInt(25));
+//                compras.setPzaCajas(rs.getInt(26));
+//                compras.setCajasI(rs.getInt(27));
+//                compras.setProyecto(rs.getInt(28));
+//                if (compras.getFolLot() == 0) {
+//                    compras.setIndiceAInsertar(indiceLote);
+//                    indiceLote = indiceLote + 1;
+//                }
+//                compras.setFecha(rs.getString("FecApl"));
+//                compras.setHora(rs.getString("horaCaptura"));
+//                lM.add(compras);
+//
+//            }
+//            con.getConn().setAutoCommit(false);
+//            for (comprasModel c : lM) {
+//                psInsertKardex = con.getConn().prepareStatement(INSERTAR_KARDEXCross);
+//                psInsertKardex.setInt(1, indiceCompra);
+//                psInsertKardex.setString(2, c.getClave());
+//                psInsertKardex.setInt(3, c.getPz());
+//                psInsertKardex.setDouble(4, c.getCosto());
+//                psInsertKardex.setDouble(5, c.getCompraTotal());
+//                psInsertKardex.setInt(7, c.getProveedor());
+//                psInsertKardex.setString(8, c.getUser());
+//
+//                psInsertCompra = con.getConn().prepareStatement(INSERTAR_COMPRA);
+//                psInsertCompra.setInt(1, indiceCompra);
+//                psInsertCompra.setInt(2, c.getProveedor());
+//                psInsertCompra.setString(3, c.getClave());
+//                psInsertCompra.setInt(4, c.getPz());
+//                psInsertCompra.setDouble(5, c.getCosto());
+//                psInsertCompra.setInt(6, c.getCajas());
+//                psInsertCompra.setDouble(7, c.getImporteTotal());
+//                psInsertCompra.setDouble(8, c.getCompraTotal());
+//                psInsertCompra.setString(9, c.getFolRemi());
+//                psInsertCompra.setString(10, c.getOrdenCompra());
+//                psInsertCompra.setInt(11, c.getClaOrg());
+//                psInsertCompra.setString(12, c.getCb());
+//                psInsertCompra.setString(13, c.getUser());
+//                psInsertCompra.setString(14, c.getObservaciones());
+//
+//                if (c.getFolLot() != 0) {
+//                    psInsertLote = con.getConn().prepareStatement(ACTUALIZAR_TB_LOTE);
+//                    psInsertLote.setInt(1, c.getExistenciaInsertar());
+//                    psInsertLote.setInt(2, c.getFolLot());
+//                    psInsertLote.setString(3, "NUEVACROSS");
+//                    psInsertLote.setInt(4, c.getProyecto());
+//                    psInsertLote.execute();
+//                    psInsertKardex.setInt(6, c.getFolLot());
+//                    psInsertCompra.setInt(15, c.getFolLot());
+//
+//                } else {
+//                    psInsertLote = con.getConn().prepareStatement(INSERTAR_TB_LOTE);
+//                    psInsertLote.setString(1, c.getClave());
+//                    psInsertLote.setString(2, c.getLote());
+//                    psInsertLote.setString(3, c.getCaducidad());
+//                    psInsertLote.setInt(4, c.getExistenciaInsertar());
+//                    psInsertLote.setInt(5, c.getIndiceAInsertar());
+//                    psInsertLote.setInt(6, c.getClaOrg());
+//                    psInsertLote.setString(7, "NUEVACROSS");
+//                    psInsertLote.setString(8, c.getFabricacion());
+//                    psInsertLote.setString(9, c.getCb());
+//                    psInsertLote.setInt(10, c.getMarca());
+//                    psInsertLote.setInt(11, c.getOrigen());
+//                    psInsertLote.setInt(12, c.getProveedor());
+//                    psInsertLote.setInt(13, 131);
+//                    psInsertLote.setInt(14, c.getProyecto());
+//                    psInsertLote.execute();
+//                    psInsertKardex.setInt(6, c.getIndiceAInsertar());
+//                    psInsertCompra.setInt(15, c.getIndiceAInsertar());
+//
+//                }
+//                psInsertCompra.setInt(16, c.getTarimas());
+//                psInsertCompra.setInt(17, c.getTarimasI());
+//                psInsertCompra.setInt(18, c.getCajasI());
+//                psInsertCompra.setInt(19, c.getPzaCajas());
+//                psInsertCompra.setInt(20, c.getResto());
+//                psInsertCompra.setInt(21, c.getProyecto());
+//                psInsertCompra.setString(31, usuarioIngreso);
+//                psInsertCompra.setString(32, c.getFecha());
+//                psInsertCompra.setString(33, c.getHora());
+//                System.out.println("******  3  "+psInsertCompra.toString());
+//                psInsertCompra.execute();
+//                psInsertCompra.clearParameters();
+//
+//                psInsertCompraRegistro = con.getConn().prepareStatement(INSERTAR_COMPRA_REGISTRO);
+//                psInsertCompraRegistro.setString(1, c.getClave());
+//                psInsertCompraRegistro.setString(2, c.getLote());
+//                psInsertCompraRegistro.setString(3, c.getCaducidad());
+//                psInsertCompraRegistro.setString(4, c.getFabricacion());
+//                psInsertCompraRegistro.setInt(5, c.getMarca());
+//                psInsertCompraRegistro.setInt(6, c.getProveedor());
+//                psInsertCompraRegistro.setString(7, c.getCb());
+//                psInsertCompraRegistro.setInt(8, c.getTarimas());
+//                psInsertCompraRegistro.setInt(9, c.getCajas());
+//                psInsertCompraRegistro.setInt(10, c.getPz());
+//                psInsertCompraRegistro.setInt(11, c.getResto());
+//                psInsertCompraRegistro.setDouble(12, c.getCosto());
+//                psInsertCompraRegistro.setDouble(13, c.getImporteTotal());
+//                psInsertCompraRegistro.setDouble(14, c.getCompraTotal());
+//                psInsertCompraRegistro.setString(15, c.getFolRemi());
+//                psInsertCompraRegistro.setString(16, c.getOrdenCompra());
+//                psInsertCompraRegistro.setInt(17, c.getClaOrg());
+//                psInsertCompraRegistro.setString(18, c.getUser());
+//                psInsertCompraRegistro.setInt(19, c.getProyecto());
+//
+//                psInsertCompraRegistro.execute();
+//                psInsertCompraRegistro.close();
+//
+//                psInsertKardex.execute();
+//                psInsertKardex.close();
+//
+//                psTbCb = con.getConn().prepareStatement(INSERTAR_TB_CB);
+//                psTbCb.setString(1, c.getCb());
+//                psTbCb.setString(2, c.getClave());
+//                psTbCb.setString(3, c.getLote());
+//                psTbCb.setString(4, c.getCaducidad());
+//                psTbCb.setString(5, c.getFabricacion());
+//                psTbCb.setInt(6, c.getMarca());
+//                psTbCb.execute();
+//                psTbCb.clearParameters();
+//
+//                psOperaciones = con.getConn().prepareStatement(UPDATE_TB_PEDIDO_ISEM_2017);
+//                psOperaciones.setString(1, c.getOrdenCompra());
+//                psOperaciones.setString(2, c.getClave());
+//                psOperaciones.execute();
+//                psOperaciones.clearParameters();
+//
+//                psUpdateIndice = con.getConn().prepareStatement(ACTUALIZA_INDICE_MOVIMIENTO);
+//                psUpdateIndice.execute();
+//                psUpdateIndice.clearParameters();
+//            }
+//            psUpdateIndice = con.getConn().prepareStatement(ACTUALIZA_INDICE_LOTE);
+//            psUpdateIndice.setInt(1, indiceLote);
+//            psUpdateIndice.execute();
+//
+//            psUpdateIndice.clearParameters();
+//            psUpdateIndice = con.getConn().prepareStatement(ACTUALIZAR_INDICE_COMPRA);
+//            psUpdateIndice.execute();
+//
+//            psUpdateIndice = con.getConn().prepareStatement(DELETE_FROM_COMPRA_TEMPORAL);
+//            psUpdateIndice.setString(1, ordenCompra);
+//            psUpdateIndice.setString(2, remision);
+//            psUpdateIndice.execute();
+//
+//            psUpdateIndice.close();
+//            con.getConn().commit();
+//            save = true;
+//
+//        } catch (SQLException ex) {
+//            Logger.getLogger(InterfaceSendetoDaoImpl.class.getName()).log(Level.SEVERE, String.format("m: %s, sql: %s", ex.getMessage(), ex.getSQLState()), ex);
+//            try {
+//                con.getConn().rollback();
+//            } catch (SQLException ex1) {
+//                Logger.getLogger(InterfaceSendetoDaoImpl.class.getName()).log(Level.SEVERE, null, ex1);
+//            }
+//        } finally {
+//            try {
+//                con.cierraConexion();
+//            } catch (Exception ex) {
+//                Logger.getLogger(InterfaceSendetoDaoImpl.class.getName()).log(Level.SEVERE, String.format("m: %s, sql: %s", ex.getMessage(), ex), ex);
+//            }
+//        }
+//
+//        return save;
+//
+//    }
 
     @Override
     public JSONArray getRegistro(String vOrden, String vRemi) {
@@ -1283,7 +1283,7 @@ public class InterfaceSendetoDaoImpl implements InterfaceSenderoDao {
         } finally {
             try {
                 con.cierraConexion();
-            } catch (Exception ex) {
+            } catch (SQLException ex) {
                 Logger.getLogger(InterfaceSendetoDaoImpl.class.getName()).log(Level.SEVERE, null, ex);
             }
         }
@@ -1346,7 +1346,7 @@ public class InterfaceSendetoDaoImpl implements InterfaceSenderoDao {
                     compras.setIndiceAInsertar(indiceLote);
                     indiceLote = indiceLote + 1;
              //   }
-                String queryperdido = "select F_Presentacion, F_UniMed, Plazo_Pago from tb_pedidoisem2017 where F_NoCompra = '" + ordenCompra + "' and F_Clave = '" + rs.getString(1) + "' ";
+                String queryperdido = "select F_Presentacion, F_UniMed, Plazo_Pago from tb_pedido_sialss where F_NoCompra = '" + ordenCompra + "' and F_Clave = '" + rs.getString(1) + "' ";
                 String especial = "select  F_FileFac, F_FecCad, F_Marca,F_FileRemi,F_FolFac, F_FecApl, F_Hora,F_FactorEmpaque,F_OrdenSuministro from tb_compratemp where F_IdCom='" + IdReg + "' ";
                 psPedidoIsem = con.getConn().prepareStatement(queryperdido);
                 especialQuery = con.getConn().prepareStatement(especial);
@@ -1532,7 +1532,7 @@ public class InterfaceSendetoDaoImpl implements InterfaceSenderoDao {
 
             psUpdateIndice.close();
             
-            String queryValida = "select( (select sum(F_Cant) from `tb_pedidoisem2017` where F_noCompra = '" + ordenCompra + "' ) - (select sum(F_CanCom) from tb_compra where F_OrdCom='" + ordenCompra + "')) as res";
+            String queryValida = "select( (select sum(F_Cant) from `tb_pedido_sialss` where F_noCompra = '" + ordenCompra + "' ) - (select sum(F_CanCom) from tb_compra where F_OrdCom='" + ordenCompra + "')) as res";
             System.out.println(queryValida);
             psPedidoIsem = con.getConn().prepareStatement(queryValida);
             rss = con.consulta(queryValida);
@@ -1543,7 +1543,7 @@ public class InterfaceSendetoDaoImpl implements InterfaceSenderoDao {
                 pivote = Integer.parseInt(listaVal.get(0)==null? "-1": listaVal.get(0));
             }
             if (pivote == 0) {
-                con.actualizar("update `tb_pedidoisem2017` set F_Recibido = 1 where F_noCompra = '" + ordenCompra + "'");
+                con.actualizar("update `tb_pedido_sialss` set F_Recibido = 1 where F_noCompra = '" + ordenCompra + "'");
             }
             
             con.getConn().commit();
@@ -1599,226 +1599,226 @@ public class InterfaceSendetoDaoImpl implements InterfaceSenderoDao {
     }
     
     /*Remisionar Extraordinarios por parte de compras*/
-    @Override
-    public boolean IngresarExtra(String IdUsu, String usuarioIngreso) {
-        boolean save = false;
-        int indiceLote = 0;
-        int indiceCompra = 0;
-        List<comprasModel> lM = new ArrayList<>();
-        try {
-            con.conectar();
-            ps = con.getConn().prepareStatement(INDICE_LOTE);
-            rs = ps.executeQuery();
-            while (rs.next()) {
-                indiceLote = rs.getInt("F_IndLote");
-                indiceCompra = rs.getInt("F_IndCom");
-
-            }
-            ps = con.getConn().prepareStatement(DATOS_EXTRAORDINARIO);
-            ps.setString(1, IdUsu);
-            ps.setInt(2, 1);
-            rs = ps.executeQuery();
-            while (rs.next()) {
-                comprasModel compras = new comprasModel();
-                compras.setClave(rs.getString(1));
-                compras.setLote(rs.getString(2));
-                compras.setCaducidad(rs.getString(3));
-                compras.setFabricacion(rs.getString(4));
-                compras.setMarca(rs.getInt(5));
-                compras.setProveedor(rs.getInt(6));
-                compras.setCb(rs.getString(7));
-                compras.setTarimas(1);
-                compras.setCajas(1);
-                compras.setPz(rs.getInt(8));
-                compras.setResto(rs.getInt(8));
-                compras.setCosto(rs.getDouble("costo"));
-                compras.setImporteTotal(rs.getDouble("impTo"));
-                compras.setCompraTotal(rs.getDouble("comTot"));
-                compras.setFolRemi(rs.getString(9));
-                compras.setOrdenCompra(rs.getString(9));
-                compras.setClaOrg(rs.getInt(6));
-                compras.setUser(rs.getString(10));
-                compras.setObservaciones("Extraordinario");
-                compras.setOrigen(2);
-                compras.setFolLot(rs.getInt(12));
-                compras.setExistenciasUbicacion(rs.getInt(13));
-                compras.setExistenciaInsertar(rs.getInt(14));
-                compras.setTarimasI(0);
-                compras.setPzaCajas(1);
-                compras.setCajasI(0);
-                compras.setProyecto(rs.getInt(15));
-                if (compras.getFolLot() == 0) {
-                    compras.setIndiceAInsertar(indiceLote);
-                    indiceLote = indiceLote + 1;
-                }
-                compras.setFecha(rs.getString("F_Fecha"));
-                compras.setHora(rs.getString("horaCaptura"));
-                compras.setFactorEmpaque(rs.getInt("FactorEmpaque"));
-                lM.add(compras);
-
-            }
-            con.getConn().setAutoCommit(false);
-            for (comprasModel c : lM) {
-                psInsertKardex = con.getConn().prepareStatement(INSERTAR_KARDEXTRA);
-                psInsertKardex.setInt(1, indiceCompra);
-                psInsertKardex.setString(2, c.getClave());
-                psInsertKardex.setInt(3, c.getPz());
-                psInsertKardex.setDouble(4, c.getCosto());
-                psInsertKardex.setDouble(5, c.getCompraTotal());
-                psInsertKardex.setInt(7, c.getProveedor());
-                psInsertKardex.setString(8, c.getUser());
-
-                psInsertCompra = con.getConn().prepareStatement(INSERTAR_COMPRA);
-                psInsertCompra.setInt(1, indiceCompra);
-                psInsertCompra.setInt(2, c.getProveedor());
-                psInsertCompra.setString(3, c.getClave());
-                psInsertCompra.setInt(4, c.getPz());
-                psInsertCompra.setDouble(5, c.getCosto());
-                psInsertCompra.setInt(6, c.getCajas());
-                psInsertCompra.setDouble(7, c.getImporteTotal());
-                psInsertCompra.setDouble(8, c.getCompraTotal());
-                psInsertCompra.setString(9, c.getFolRemi());
-                psInsertCompra.setString(10, c.getOrdenCompra());
-                psInsertCompra.setInt(11, c.getClaOrg());
-                psInsertCompra.setString(12, c.getCb());
-                psInsertCompra.setString(13, c.getUser());
-                psInsertCompra.setString(14, c.getObservaciones());
-
-                if (c.getFolLot() != 0) {
-                    psInsertLote = con.getConn().prepareStatement(ACTUALIZAR_TB_LOTE);
-                    psInsertLote.setInt(1, c.getExistenciaInsertar());
-                    psInsertLote.setInt(2, c.getFolLot());
-                    psInsertLote.setString(3, "EXTRA_ORDINARIA");
-                    psInsertLote.setInt(4, c.getProyecto());
-                    psInsertLote.execute();
-                    psInsertKardex.setInt(6, c.getFolLot());
-                    psInsertCompra.setInt(15, c.getFolLot());
-
-                } else {
-                    psInsertLote = con.getConn().prepareStatement(INSERTAR_TB_LOTE);
-                    psInsertLote.setString(1, c.getClave());
-                    psInsertLote.setString(2, c.getLote());
-                    psInsertLote.setString(3, c.getCaducidad());
-                    psInsertLote.setInt(4, c.getExistenciaInsertar());
-                    psInsertLote.setInt(5, c.getIndiceAInsertar());
-                    psInsertLote.setInt(6, c.getClaOrg());
-                    psInsertLote.setString(7, "EXTRA_ORDINARIA");
-                    psInsertLote.setString(8, c.getFabricacion());
-                    psInsertLote.setString(9, c.getCb());
-                    psInsertLote.setInt(10, c.getMarca());
-                    psInsertLote.setInt(11, c.getOrigen());
-                    psInsertLote.setInt(12, c.getProveedor());
-                    psInsertLote.setInt(13, 131);
-                    psInsertLote.setInt(14, c.getProyecto());
-                    psInsertLote.execute();
-                    psInsertKardex.setInt(6, c.getIndiceAInsertar());
-                    psInsertCompra.setInt(15, c.getIndiceAInsertar());
-
-                }
-                psInsertCompra.setInt(16, c.getTarimas());
-                psInsertCompra.setInt(17, c.getTarimasI());
-                psInsertCompra.setInt(18, c.getCajasI());
-                psInsertCompra.setInt(19, c.getPzaCajas());
-                psInsertCompra.setInt(20, c.getResto());
-                psInsertCompra.setInt(21, c.getProyecto());
-                psInsertCompra.setString(22, c.getPlazo());
-                psInsertCompra.setString(23, c.getUnimedida());
-                psInsertCompra.setString(24, c.getPresentacion());
-                psInsertCompra.setInt(25, c.getOrigen());
-                psInsertCompra.setString(26, c.getFileFac());
-                psInsertCompra.setString(27, c.getCaducidad());
-                psInsertCompra.setInt(28, c.getMarca());
-                psInsertCompra.setString(29, c.getFileRemi());
-                psInsertCompra.setString(30, c.getFolFac());
-                psInsertCompra.setString(31, usuarioIngreso);
-                psInsertCompra.setString(32, c.getFecha());
-                psInsertCompra.setString(33, c.getHora());
-                psInsertCompra.setInt(34, c.getFactorEmpaque());
-                psInsertCompra.setString(35, " ");
-                System.out.println("******   5 "+psInsertCompra.toString());
-                psInsertCompra.execute();
-                psInsertCompra.clearParameters();
-
-                psInsertCompraRegistro = con.getConn().prepareStatement(INSERTAR_COMPRA_REGISTRO);
-                psInsertCompraRegistro.setString(1, c.getClave());
-                psInsertCompraRegistro.setString(2, c.getLote());
-                psInsertCompraRegistro.setString(3, c.getCaducidad());
-                psInsertCompraRegistro.setString(4, c.getFabricacion());
-                psInsertCompraRegistro.setInt(5, c.getMarca());
-                psInsertCompraRegistro.setInt(6, c.getProveedor());
-                psInsertCompraRegistro.setString(7, c.getCb());
-                psInsertCompraRegistro.setInt(8, c.getTarimas());
-                psInsertCompraRegistro.setInt(9, c.getCajas());
-                psInsertCompraRegistro.setInt(10, c.getPz());
-                psInsertCompraRegistro.setInt(11, c.getResto());
-                psInsertCompraRegistro.setDouble(12, c.getCosto());
-                psInsertCompraRegistro.setDouble(13, c.getImporteTotal());
-                psInsertCompraRegistro.setDouble(14, c.getCompraTotal());
-                psInsertCompraRegistro.setString(15, c.getFolRemi());
-                psInsertCompraRegistro.setString(16, c.getOrdenCompra());
-                psInsertCompraRegistro.setInt(17, c.getClaOrg());
-                psInsertCompraRegistro.setString(18, c.getUser());
-                psInsertCompraRegistro.setInt(19, c.getProyecto());
-
-                psInsertCompraRegistro.execute();
-                psInsertCompraRegistro.close();
-
-                psInsertKardex.execute();
-                psInsertKardex.close();
-
-                psTbCb = con.getConn().prepareStatement(INSERTAR_TB_CB);
-                psTbCb.setString(1, c.getCb());
-                psTbCb.setString(2, c.getClave());
-                psTbCb.setString(3, c.getLote());
-                psTbCb.setString(4, c.getCaducidad());
-                psTbCb.setString(5, c.getFabricacion());
-                psTbCb.setInt(6, c.getMarca());
-                psTbCb.execute();
-                psTbCb.clearParameters();
-
-                psOperaciones = con.getConn().prepareStatement(UPDATE_EXTRAORDINARIO);
-                psOperaciones.setString(1, c.getOrdenCompra());
-                psOperaciones.setString(2, IdUsu);
-                psOperaciones.setString(3, c.getClave());
-                psOperaciones.setInt(4, 1);
-                psOperaciones.execute();
-                psOperaciones.clearParameters();
-
-                psUpdateIndice = con.getConn().prepareStatement(ACTUALIZA_INDICE_MOVIMIENTO);
-                psUpdateIndice.execute();
-                psUpdateIndice.clearParameters();
-            }
-            psUpdateIndice = con.getConn().prepareStatement(ACTUALIZA_INDICE_LOTE);
-            psUpdateIndice.setInt(1, indiceLote);
-            psUpdateIndice.execute();
-
-            psUpdateIndice.clearParameters();
-            psUpdateIndice = con.getConn().prepareStatement(ACTUALIZAR_INDICE_COMPRA);
-            psUpdateIndice.execute();
-
-            psUpdateIndice.close();
-            con.getConn().commit();
-            save = true;
-
-        } catch (SQLException ex) {
-            ex.printStackTrace();
-            Logger.getLogger(InterfaceSendetoDaoImpl.class.getName()).log(Level.SEVERE, String.format("m: %s, sql: %s", ex.getMessage(), ex.getSQLState()), ex);
-            try {
-                con.getConn().rollback();
-            } catch (SQLException ex1) {
-                Logger.getLogger(InterfaceSendetoDaoImpl.class.getName()).log(Level.SEVERE, null, ex1);
-            }
-        } finally {
-            try {
-                con.cierraConexion();
-            } catch (Exception ex) {
-                Logger.getLogger(InterfaceSendetoDaoImpl.class.getName()).log(Level.SEVERE, String.format("m: %s, sql: %s", ex.getMessage(), ex), ex);
-            }
-        }
-
-        return save;
-
-    }
+//    @Override
+//    public boolean IngresarExtra(String IdUsu, String usuarioIngreso) {
+//        boolean save = false;
+//        int indiceLote = 0;
+//        int indiceCompra = 0;
+//        List<comprasModel> lM = new ArrayList<>();
+//        try {
+//            con.conectar();
+//            ps = con.getConn().prepareStatement(INDICE_LOTE);
+//            rs = ps.executeQuery();
+//            while (rs.next()) {
+//                indiceLote = rs.getInt("F_IndLote");
+//                indiceCompra = rs.getInt("F_IndCom");
+//
+//            }
+//            ps = con.getConn().prepareStatement(DATOS_EXTRAORDINARIO);
+//            ps.setString(1, IdUsu);
+//            ps.setInt(2, 1);
+//            rs = ps.executeQuery();
+//            while (rs.next()) {
+//                comprasModel compras = new comprasModel();
+//                compras.setClave(rs.getString(1));
+//                compras.setLote(rs.getString(2));
+//                compras.setCaducidad(rs.getString(3));
+//                compras.setFabricacion(rs.getString(4));
+//                compras.setMarca(rs.getInt(5));
+//                compras.setProveedor(rs.getInt(6));
+//                compras.setCb(rs.getString(7));
+//                compras.setTarimas(1);
+//                compras.setCajas(1);
+//                compras.setPz(rs.getInt(8));
+//                compras.setResto(rs.getInt(8));
+//                compras.setCosto(rs.getDouble("costo"));
+//                compras.setImporteTotal(rs.getDouble("impTo"));
+//                compras.setCompraTotal(rs.getDouble("comTot"));
+//                compras.setFolRemi(rs.getString(9));
+//                compras.setOrdenCompra(rs.getString(9));
+//                compras.setClaOrg(rs.getInt(6));
+//                compras.setUser(rs.getString(10));
+//                compras.setObservaciones("Extraordinario");
+//                compras.setOrigen(2);
+//                compras.setFolLot(rs.getInt(12));
+//                compras.setExistenciasUbicacion(rs.getInt(13));
+//                compras.setExistenciaInsertar(rs.getInt(14));
+//                compras.setTarimasI(0);
+//                compras.setPzaCajas(1);
+//                compras.setCajasI(0);
+//                compras.setProyecto(rs.getInt(15));
+//                if (compras.getFolLot() == 0) {
+//                    compras.setIndiceAInsertar(indiceLote);
+//                    indiceLote = indiceLote + 1;
+//                }
+//                compras.setFecha(rs.getString("F_Fecha"));
+//                compras.setHora(rs.getString("horaCaptura"));
+//                compras.setFactorEmpaque(rs.getInt("FactorEmpaque"));
+//                lM.add(compras);
+//
+//            }
+//            con.getConn().setAutoCommit(false);
+//            for (comprasModel c : lM) {
+//                psInsertKardex = con.getConn().prepareStatement(INSERTAR_KARDEXTRA);
+//                psInsertKardex.setInt(1, indiceCompra);
+//                psInsertKardex.setString(2, c.getClave());
+//                psInsertKardex.setInt(3, c.getPz());
+//                psInsertKardex.setDouble(4, c.getCosto());
+//                psInsertKardex.setDouble(5, c.getCompraTotal());
+//                psInsertKardex.setInt(7, c.getProveedor());
+//                psInsertKardex.setString(8, c.getUser());
+//
+//                psInsertCompra = con.getConn().prepareStatement(INSERTAR_COMPRA);
+//                psInsertCompra.setInt(1, indiceCompra);
+//                psInsertCompra.setInt(2, c.getProveedor());
+//                psInsertCompra.setString(3, c.getClave());
+//                psInsertCompra.setInt(4, c.getPz());
+//                psInsertCompra.setDouble(5, c.getCosto());
+//                psInsertCompra.setInt(6, c.getCajas());
+//                psInsertCompra.setDouble(7, c.getImporteTotal());
+//                psInsertCompra.setDouble(8, c.getCompraTotal());
+//                psInsertCompra.setString(9, c.getFolRemi());
+//                psInsertCompra.setString(10, c.getOrdenCompra());
+//                psInsertCompra.setInt(11, c.getClaOrg());
+//                psInsertCompra.setString(12, c.getCb());
+//                psInsertCompra.setString(13, c.getUser());
+//                psInsertCompra.setString(14, c.getObservaciones());
+//
+//                if (c.getFolLot() != 0) {
+//                    psInsertLote = con.getConn().prepareStatement(ACTUALIZAR_TB_LOTE);
+//                    psInsertLote.setInt(1, c.getExistenciaInsertar());
+//                    psInsertLote.setInt(2, c.getFolLot());
+//                    psInsertLote.setString(3, "EXTRA_ORDINARIA");
+//                    psInsertLote.setInt(4, c.getProyecto());
+//                    psInsertLote.execute();
+//                    psInsertKardex.setInt(6, c.getFolLot());
+//                    psInsertCompra.setInt(15, c.getFolLot());
+//
+//                } else {
+//                    psInsertLote = con.getConn().prepareStatement(INSERTAR_TB_LOTE);
+//                    psInsertLote.setString(1, c.getClave());
+//                    psInsertLote.setString(2, c.getLote());
+//                    psInsertLote.setString(3, c.getCaducidad());
+//                    psInsertLote.setInt(4, c.getExistenciaInsertar());
+//                    psInsertLote.setInt(5, c.getIndiceAInsertar());
+//                    psInsertLote.setInt(6, c.getClaOrg());
+//                    psInsertLote.setString(7, "EXTRA_ORDINARIA");
+//                    psInsertLote.setString(8, c.getFabricacion());
+//                    psInsertLote.setString(9, c.getCb());
+//                    psInsertLote.setInt(10, c.getMarca());
+//                    psInsertLote.setInt(11, c.getOrigen());
+//                    psInsertLote.setInt(12, c.getProveedor());
+//                    psInsertLote.setInt(13, 131);
+//                    psInsertLote.setInt(14, c.getProyecto());
+//                    psInsertLote.execute();
+//                    psInsertKardex.setInt(6, c.getIndiceAInsertar());
+//                    psInsertCompra.setInt(15, c.getIndiceAInsertar());
+//
+//                }
+//                psInsertCompra.setInt(16, c.getTarimas());
+//                psInsertCompra.setInt(17, c.getTarimasI());
+//                psInsertCompra.setInt(18, c.getCajasI());
+//                psInsertCompra.setInt(19, c.getPzaCajas());
+//                psInsertCompra.setInt(20, c.getResto());
+//                psInsertCompra.setInt(21, c.getProyecto());
+//                psInsertCompra.setString(22, c.getPlazo());
+//                psInsertCompra.setString(23, c.getUnimedida());
+//                psInsertCompra.setString(24, c.getPresentacion());
+//                psInsertCompra.setInt(25, c.getOrigen());
+//                psInsertCompra.setString(26, c.getFileFac());
+//                psInsertCompra.setString(27, c.getCaducidad());
+//                psInsertCompra.setInt(28, c.getMarca());
+//                psInsertCompra.setString(29, c.getFileRemi());
+//                psInsertCompra.setString(30, c.getFolFac());
+//                psInsertCompra.setString(31, usuarioIngreso);
+//                psInsertCompra.setString(32, c.getFecha());
+//                psInsertCompra.setString(33, c.getHora());
+//                psInsertCompra.setInt(34, c.getFactorEmpaque());
+//                psInsertCompra.setString(35, " ");
+//                System.out.println("******   5 "+psInsertCompra.toString());
+//                psInsertCompra.execute();
+//                psInsertCompra.clearParameters();
+//
+//                psInsertCompraRegistro = con.getConn().prepareStatement(INSERTAR_COMPRA_REGISTRO);
+//                psInsertCompraRegistro.setString(1, c.getClave());
+//                psInsertCompraRegistro.setString(2, c.getLote());
+//                psInsertCompraRegistro.setString(3, c.getCaducidad());
+//                psInsertCompraRegistro.setString(4, c.getFabricacion());
+//                psInsertCompraRegistro.setInt(5, c.getMarca());
+//                psInsertCompraRegistro.setInt(6, c.getProveedor());
+//                psInsertCompraRegistro.setString(7, c.getCb());
+//                psInsertCompraRegistro.setInt(8, c.getTarimas());
+//                psInsertCompraRegistro.setInt(9, c.getCajas());
+//                psInsertCompraRegistro.setInt(10, c.getPz());
+//                psInsertCompraRegistro.setInt(11, c.getResto());
+//                psInsertCompraRegistro.setDouble(12, c.getCosto());
+//                psInsertCompraRegistro.setDouble(13, c.getImporteTotal());
+//                psInsertCompraRegistro.setDouble(14, c.getCompraTotal());
+//                psInsertCompraRegistro.setString(15, c.getFolRemi());
+//                psInsertCompraRegistro.setString(16, c.getOrdenCompra());
+//                psInsertCompraRegistro.setInt(17, c.getClaOrg());
+//                psInsertCompraRegistro.setString(18, c.getUser());
+//                psInsertCompraRegistro.setInt(19, c.getProyecto());
+//
+//                psInsertCompraRegistro.execute();
+//                psInsertCompraRegistro.close();
+//
+//                psInsertKardex.execute();
+//                psInsertKardex.close();
+//
+//                psTbCb = con.getConn().prepareStatement(INSERTAR_TB_CB);
+//                psTbCb.setString(1, c.getCb());
+//                psTbCb.setString(2, c.getClave());
+//                psTbCb.setString(3, c.getLote());
+//                psTbCb.setString(4, c.getCaducidad());
+//                psTbCb.setString(5, c.getFabricacion());
+//                psTbCb.setInt(6, c.getMarca());
+//                psTbCb.execute();
+//                psTbCb.clearParameters();
+//
+//                psOperaciones = con.getConn().prepareStatement(UPDATE_EXTRAORDINARIO);
+//                psOperaciones.setString(1, c.getOrdenCompra());
+//                psOperaciones.setString(2, IdUsu);
+//                psOperaciones.setString(3, c.getClave());
+//                psOperaciones.setInt(4, 1);
+//                psOperaciones.execute();
+//                psOperaciones.clearParameters();
+//
+//                psUpdateIndice = con.getConn().prepareStatement(ACTUALIZA_INDICE_MOVIMIENTO);
+//                psUpdateIndice.execute();
+//                psUpdateIndice.clearParameters();
+//            }
+//            psUpdateIndice = con.getConn().prepareStatement(ACTUALIZA_INDICE_LOTE);
+//            psUpdateIndice.setInt(1, indiceLote);
+//            psUpdateIndice.execute();
+//
+//            psUpdateIndice.clearParameters();
+//            psUpdateIndice = con.getConn().prepareStatement(ACTUALIZAR_INDICE_COMPRA);
+//            psUpdateIndice.execute();
+//
+//            psUpdateIndice.close();
+//            con.getConn().commit();
+//            save = true;
+//
+//        } catch (SQLException ex) {
+//            ex.printStackTrace();
+//            Logger.getLogger(InterfaceSendetoDaoImpl.class.getName()).log(Level.SEVERE, String.format("m: %s, sql: %s", ex.getMessage(), ex.getSQLState()), ex);
+//            try {
+//                con.getConn().rollback();
+//            } catch (SQLException ex1) {
+//                Logger.getLogger(InterfaceSendetoDaoImpl.class.getName()).log(Level.SEVERE, null, ex1);
+//            }
+//        } finally {
+//            try {
+//                con.cierraConexion();
+//            } catch (Exception ex) {
+//                Logger.getLogger(InterfaceSendetoDaoImpl.class.getName()).log(Level.SEVERE, String.format("m: %s, sql: %s", ex.getMessage(), ex), ex);
+//            }
+//        }
+//
+//        return save;
+//
+//    }
 
 
 

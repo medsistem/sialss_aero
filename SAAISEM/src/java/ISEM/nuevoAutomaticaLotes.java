@@ -271,7 +271,7 @@ while (rsetComTemp.next()) {
                         con.actualizar("update tb_indice set F_IndMov='" + FolMov + "'");
                         
                         String descripcion="",uMedida="",queryperdido="", plazo=""; 
-                        queryperdido = "select F_Presentacion, F_UniMed, Plazo_Pago from tb_pedidoisem2017 where F_NoCompra = '" + F_OrdCom + "' and F_Clave = '" + F_ClaPro + "' ";
+                        queryperdido = "select F_Presentacion, F_UniMed, Plazo_Pago from tb_pedido_sialss where F_NoCompra = '" + F_OrdCom + "' and F_Clave = '" + F_ClaPro + "' ";
                         System.out.println(queryperdido);
                         FolioMov = con.consulta(queryperdido);
                         plazo="0";
@@ -352,7 +352,7 @@ while (rsetComTemp.next()) {
                         con.actualizar("update tb_indice set F_IndMov='" + FolMov + "'");
                         
                         String descripcion="",uMedida="",queryperdido="", plazo=""; 
-                        queryperdido = "select F_Presentacion, F_UniMed, Plazo_Pago from tb_pedidoisem2017 where F_NoCompra = '" + F_OrdCom + "' and F_Clave = '" + F_ClaPro + "' ";
+                        queryperdido = "select F_Presentacion, F_UniMed, Plazo_Pago from tb_pedido_sialss where F_NoCompra = '" + F_OrdCom + "' and F_Clave = '" + F_ClaPro + "' ";
                         System.out.println(queryperdido);
                         FolioMov = con.consulta(queryperdido);
                         plazo="0";
@@ -381,7 +381,7 @@ while (rsetComTemp.next()) {
                             }}
                     
             
-                    //String queryValida = "select( (select sum(F_Cant) from `tb_pedidoisem2017` where F_noCompra = '" + request.getParameter("vOrden")+"'  ) - (select sum(F_CanCom) from tb_compra where F_OrdCom='" + request.getParameter("vOrden")+"')) as res";
+                    //String queryValida = "select( (select sum(F_Cant) from `tb_pedido_sialss` where F_noCompra = '" + request.getParameter("vOrden")+"'  ) - (select sum(F_CanCom) from tb_compra where F_OrdCom='" + request.getParameter("vOrden")+"')) as res";
                     //System.out.println(queryValida);
                     //ResultSet rsetDV = con.consulta(queryValida);
                     int pivote = 0;
@@ -391,13 +391,13 @@ while (rsetComTemp.next()) {
                    //     listaVal.add(rsetDV.getString(1));
                   //      pivote = Integer.parseInt(listaVal.get(1));
                    // }
-                    String queryBuscaOc = "SELECT c.F_ClaPro as clave, sum(c.F_CanCom) as totalCom, p17.F_Cant as solicitado, (p17.F_Cant - sum(c.F_CanCom )) AS Dif FROM tb_compra AS c INNER JOIN tb_pedidoisem2017 AS p17 ON c.F_OrdCom = p17.F_NoCompra AND c.F_ClaPro = p17.F_Clave WHERE c.F_ClaPro = '"+F_ClaPro+"' AND c.F_OrdCom = '"+ request.getParameter("vOrden")+"' GROUP BY c.F_ClaPro, c.F_OrdCom";
+                    String queryBuscaOc = "SELECT c.F_ClaPro as clave, sum(c.F_CanCom) as totalCom, p17.F_Cant as solicitado, (p17.F_Cant - sum(c.F_CanCom )) AS Dif FROM tb_compra AS c INNER JOIN tb_pedido_sialss AS p17 ON c.F_OrdCom = p17.F_NoCompra AND c.F_ClaPro = p17.F_Clave WHERE c.F_ClaPro = '"+F_ClaPro+"' AND c.F_OrdCom = '"+ request.getParameter("vOrden")+"' GROUP BY c.F_ClaPro, c.F_OrdCom";
                     ResultSet rsetDV = con.consulta(queryBuscaOc);
                     while (rsetDV.next()) {
                         pivote = Integer.parseInt(rsetDV.getString(4));
                     }
                     if(pivote == 0){
-                       con.actualizar("update `tb_pedidoisem2017` set F_Recibido = 1 where F_noCompra = '" + request.getParameter("vOrden")+"' AND F_Clave = '"+F_ClaPro+"'");
+                       con.actualizar("update `tb_pedido_sialss` set F_Recibido = 1 where F_noCompra = '" + request.getParameter("vOrden")+"' AND F_Clave = '"+F_ClaPro+"'");
                     }   
                    // }
                     
@@ -432,10 +432,10 @@ while (rsetComTemp.next()) {
                 sesion.setAttribute("vRemi", "");
                 out.println("<script>alert('Compra ABIERTA realizada, datos transferidos correctamente')</script>");
 
-                if (Ori.equals("19")) {
-                    out.println("<script>alert('Ingresar datos en WMS para registrar las cantidades de insumo asignado por unidad http://gnklbajio.local/')</script>");
-              
-                }
+//                if (Ori.equals("19")) {
+//                    out.println("<script>alert('Ingresar datos en WMS para registrar las cantidades de insumo asignado por unidad http://gnklbajio.local/')</script>");
+//              
+//                }
                 out.println("<script>window.location='verificarCompraAuto.jsp'</script>");
 
             }

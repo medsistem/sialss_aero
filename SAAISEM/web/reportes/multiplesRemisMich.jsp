@@ -189,7 +189,7 @@
                                 
                             }//BAN 1
                             //REDFRIA
-                             if (Ban2 == 2) {
+                           else  if (Ban2 == 2) {
                                 
                             System.out.println("Red FRia");
                                 if (TipoInsumo.equals("2")) {
@@ -207,6 +207,7 @@
                                         parameters.put("TipoInsumo", TipoInsumo);
                                         parameters.put("BanTip", Ban2);
                                         parameters.put("Imgape", Imgape);
+                                        parameters.put("Proyecto", ProyectoFactura);
                                         parameters.put("ImagenControlado", ImagenControlado);
                                         JasperPrint jasperPrint = JasperFillManager.fillReport(reportFile.getPath(), parameters, conexion);
                                         JRPrintServiceExporter exporter = new JRPrintServiceExporter();
@@ -227,7 +228,7 @@
                                
                             }//BAN REDFRIS
                              //APE
-                             if (Ban2 == 3) {
+                            else if (Ban2 == 3) {
                                   System.out.println("ape");
                                 if (TipoInsumo.equals("3") ) {
                                 RedFria = "image/Nored_fria.jpg";
@@ -243,6 +244,7 @@
                                         parameters.put("TipoInsumo", TipoInsumo);
                                         parameters.put("BanTip", Ban2);
                                         parameters.put("Imgape", Imgape);
+                                        parameters.put("Proyecto", ProyectoFactura);
                                         parameters.put("ImagenControlado", ImagenControlado);
                                         JasperPrint jasperPrint = JasperFillManager.fillReport(reportFile.getPath(), parameters, conexion);
                                         JRPrintServiceExporter exporter = new JRPrintServiceExporter();
@@ -262,7 +264,7 @@
                                 }
                             }//BAN APE
                             //CONTROLADO 
-                            if (Ban2 == 4) {
+                           else if (Ban2 == 4) {
                                  System.out.println("controlado");
                                 if (TipoInsumo.equals("4") ) {
                                        for (int x = 0; x < Copy; x++) {
@@ -276,6 +278,7 @@
                                         parameters.put("TipoInsumo", TipoInsumo);
                                         parameters.put("BanTip", Ban2);
                                         parameters.put("RedFria", RedFria);
+                                        parameters.put("Proyecto", ProyectoFactura);
                                         parameters.put("ImagenControlado", ImagenControlado);
                                         JasperPrint jasperPrint = JasperFillManager.fillReport(reportFile.getPath(), parameters, conexion);
                                         JRPrintServiceExporter exporter = new JRPrintServiceExporter();

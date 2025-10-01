@@ -101,14 +101,14 @@
         try {
             con.conectar();
 
-            ResultSet rset = con.consulta("SELECT maxi.F_NoCompra, p.F_StsPed FROM tb_pedidoisem2017 AS p JOIN ( SELECT MAX(DISTINCT F_NoCompra) AS F_NoCompra FROM tb_pedidoisem2017 WHERE F_IdUsu =" + IdUsu + ") AS maxi ON p.F_NoCompra = maxi.F_NoCompra;");
+            ResultSet rset = con.consulta("SELECT maxi.F_NoCompra, p.F_StsPed FROM tb_pedido_sialss AS p JOIN ( SELECT MAX(DISTINCT F_NoCompra) AS F_NoCompra FROM tb_pedido_sialss WHERE F_IdUsu =" + IdUsu + ") AS maxi ON p.F_NoCompra = maxi.F_NoCompra;");
             while (rset.next()) {
                 if (rset.getInt("F_StsPed") == 0) {
                     NoCompra = rset.getString("F_NoCompra");
                 }
             }
             if (NoCompra == null || NoCompra.equals("")) {
-                rset = con.consulta("select MAX(F_NoCompra) as F_NoCompra from tb_pedidoisem2017");
+                rset = con.consulta("select MAX(F_NoCompra) as F_NoCompra from tb_pedido_sialss");
                 int F_IndIsem = 0, maxIndice = 0;
                 while (rset.next()) {
                     String NoMax[] = null;
@@ -369,7 +369,7 @@
                                     int cantUsada = 0;
                                     int cantMax = 0;
                                     cantMax = rset.getInt(1);
-                                    ResultSet rset2 = con.consulta("select sum(F_Cant) from tb_pedidoisem2017 where F_Clave='" + claPro + "' and F_StsPed !='2'  AND F_Provee='" + proveedor + "'");
+                                    ResultSet rset2 = con.consulta("select sum(F_Cant) from tb_pedido_sialss where F_Clave='" + claPro + "' and F_StsPed !='2'  AND F_Provee='" + proveedor + "'");
                                     while (rset2.next()) {
                                         cantUsada = rset2.getInt(1);
                                     }
@@ -559,7 +559,7 @@
                     int banConfirma = 0;
                     try {
                         con.conectar();
-                        ResultSet rset = con.consulta("select s.F_Clave, m.F_DesPro, s.F_Lote, DATE_FORMAT(F_Cadu, '%d/%m/%Y'), s.F_Cant, F_IdIsem, DATE_FORMAT(F_FecSur, '%d/%m/%Y'), F_HorSur, F_Iva, F_Descuento, F_Precio from tb_pedidoisem2017 s, tb_medica m where s.F_Clave = m.F_ClaPro and F_IdUsu = '" + (String) sesion.getAttribute("IdUsu") + "' and F_NoCompra = '" + NoCompra + "' and F_StsPed = '0' ");
+                        ResultSet rset = con.consulta("select s.F_Clave, m.F_DesPro, s.F_Lote, DATE_FORMAT(F_Cadu, '%d/%m/%Y'), s.F_Cant, F_IdIsem, DATE_FORMAT(F_FecSur, '%d/%m/%Y'), F_HorSur, F_Iva, F_Descuento, F_Precio from tb_pedido_sialss s, tb_medica m where s.F_Clave = m.F_ClaPro and F_IdUsu = '" + (String) sesion.getAttribute("IdUsu") + "' and F_NoCompra = '" + NoCompra + "' and F_StsPed = '0' ");
                         while (rset.next()) {
                             banConfirma = 1;
                 %>

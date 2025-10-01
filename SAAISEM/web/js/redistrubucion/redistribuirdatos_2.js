@@ -168,68 +168,68 @@ $(function ()
                             });
                         }
                     }
-                } else if (Ubicacion === "AFGC" || Ubicacion === "APEGC" || Ubicacion === "REDFRIAGC") {
-                    if (Origen === "19") {
-
-                        swal({
-                            title: "Seguro que desea realizar la redistribución a GASTOS CATASTROFICOS?",
-                            text: "No podrás deshacer este paso...",
-                            type: "warning",
-                            showCancelButton: true,
-                            //cancelButtonText: "Mejor no",
-                            closeOnConfirm: false,
-                            confirmButtonColor: "#DD6B55",
-                            showLoaderOnConfirm: true,
-                            confirmButtonText: "Continuar!"
-                        },
-                                function () {
-                                    $.ajax({
-                                        url: "../RedistribucionTransaccional",
-                                        data: {accion: "Redistribuir", Ubicacion: Ubicacion, IdLote: IdLote, CantMov: CantMov, Origen: Origen},
-                                        type: 'POST',
-                                        dataType: 'JSON',
-                                        async: true,
-                                        success: function (data) {
-                                            if (data.msj) {
-                                                swal({
-                                                    title: "Redistribución realizada correctamente!",
-                                                    text: "",
-                                                    type: "success"
-                                                }, function () {
-
-                                                    window.location = "leerInsRedistClave.jsp?ClaPro=" + ClaveUbica + "";
-                                                });
-                                            } else {
-                                                swal("Atención", "VERIFICAR DATOS", "error");
-                                            }
-                                        }
-                                    });
-
-                                });
-                        ////
-                    } else {
-
-                        swal({
-                            title: "ORIGEN NO PERMITIDO,PARA UBICACIONES 'GASTOS CATASTROFICOS'",
-                            text: "",
-                            type: "error"
-                        }, function () {
-                            document.getElementById('F_ClaUbi').focus();
-                            return false;
-                        });
-                    }
+//                } else if (Ubicacion === "AFGC" || Ubicacion === "APEGC" || Ubicacion === "REDFRIAGC") {
+//                    if (Origen === "19") {
+//
+//                        swal({
+//                            title: "Seguro que desea realizar la redistribución a GASTOS CATASTROFICOS?",
+//                            text: "No podrás deshacer este paso...",
+//                            type: "warning",
+//                            showCancelButton: true,
+//                            //cancelButtonText: "Mejor no",
+//                            closeOnConfirm: false,
+//                            confirmButtonColor: "#DD6B55",
+//                            showLoaderOnConfirm: true,
+//                            confirmButtonText: "Continuar!"
+//                        },
+//                                function () {
+//                                    $.ajax({
+//                                        url: "../RedistribucionTransaccional",
+//                                        data: {accion: "Redistribuir", Ubicacion: Ubicacion, IdLote: IdLote, CantMov: CantMov, Origen: Origen},
+//                                        type: 'POST',
+//                                        dataType: 'JSON',
+//                                        async: true,
+//                                        success: function (data) {
+//                                            if (data.msj) {
+//                                                swal({
+//                                                    title: "Redistribución realizada correctamente!",
+//                                                    text: "",
+//                                                    type: "success"
+//                                                }, function () {
+//
+//                                                    window.location = "leerInsRedistClave.jsp?ClaPro=" + ClaveUbica + "";
+//                                                });
+//                                            } else {
+//                                                swal("Atención", "VERIFICAR DATOS", "error");
+//                                            }
+//                                        }
+//                                    });
+//
+//                                });
+//                        ////
+//                    } else {
+//
+//                        swal({
+//                            title: "ORIGEN NO PERMITIDO,PARA UBICACIONES 'GASTOS CATASTROFICOS'",
+//                            text: "",
+//                            type: "error"
+//                        }, function () {
+//                            document.getElementById('F_ClaUbi').focus();
+//                            return false;
+//                        });
+//                    }
 
                 } else if (Ubicacion === "AF" || Ubicacion === "MODULA" || Ubicacion === "MODULA2" || Ubicacion === "A0S" || Ubicacion === "APE" || Ubicacion === "REDFRIA" || Ubicacion === "CONTROLADO" || Ubicacion === "URGENTES" || Ubicacion === "AF1N" || Ubicacion === "CONTROLADO1N" || Ubicacion === "APE1N" || Ubicacion === "REDFRIA1N" || Ubicacion === "PROXACADUCAR1N" || Ubicacion === "PROXACADUCAR" || Ubicacion === "PROXACADUCARRF1N" || Ubicacion === "PROXACADUCARAPE1N" || Ubicacion === "PROXACADUCARREDFRIA'" || Ubicacion === "PROXACADUCARAPE" || Ubicacion === "PROXACADUCARCONTROLADO" || Ubicacion.match(/CROSS.*/)) {
-                    if (Origen === "19") {
-                        swal({
-                            title: "UBICACION NO PERMITIDA, PARA ORIGEN 'GASTOS CATASTROFICOS'",
-                            text: "",
-                            type: "error"
-                        }, function () {
-                            document.getElementById('F_ClaUbi').focus();
-                            return false;
-                        });
-                    } else {
+//                    if (Origen === "19") {
+//                        swal({
+//                            title: "UBICACION NO PERMITIDA, PARA ORIGEN 'GASTOS CATASTROFICOS'",
+//                            text: "",
+//                            type: "error"
+//                        }, function () {
+//                            document.getElementById('F_ClaUbi').focus();
+//                            return false;
+//                        });
+//                    } else {
                         swal({
                             title: "Seguro que desea realizar la redistribución a " + Ubicacion + " ?",
                             text: "No podrás deshacer este paso...",
@@ -267,7 +267,7 @@ $(function ()
 
                                 });
                         /*si son cualquier clave*/
-                    }
+//                    }
                 } else if (aClaUbi !== "NUEVATMP" && aClaUbi !== "CONTROLADOTMP" && aClaUbi !== "VACUNASTMP" && aClaUbi !== "GNKVACUNAS" && aClaUbi !== "GNKCONTROLADO"  && aClaUbi !==  "MERE-CTRL" && aClaUbi !== "NUEVAMERE-CTRL" && aClaUbi !== "LOGISTICA_CTRL") {
 
 

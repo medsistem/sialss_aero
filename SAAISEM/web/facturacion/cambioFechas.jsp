@@ -450,8 +450,7 @@
                                 </div>
                             </div>
                             <div style="display: none;" class="text-center" id="Loader">
-
-                                <img src="../Estilos/image/ajax-loader-1.gif" height="150" alt=""/>
+                                <img src="../imagenes/ajax-loader-1.gif" height="150" alt=""/>
                             </div>
                             <div class="modal-footer">
                                 <button type="button" class="btn btn-primary" onclick="return confirmaModal();" name="accion" value="recalendarizarRemis">Recalendarizar</button>

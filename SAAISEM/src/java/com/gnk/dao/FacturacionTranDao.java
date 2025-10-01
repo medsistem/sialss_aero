@@ -42,8 +42,8 @@ public interface FacturacionTranDao {
     public boolean RegistrarFoliosMich(String ClaUnidad, int Catalogo, String Tipos, String FecEnt, String Usuario, String Observaciones, int Proyecto, String OC);
 
 
-    public boolean RegistrarFoliosApartarMichPorMes(String ClaUnidad, int Catalogo, String Tipos, String FecEnt, String Usuario, String Observaciones, int Proyecto, String OC);
-   
+//    public boolean RegistrarFoliosApartarMichPorMes(String ClaUnidad, int Catalogo, String Tipos, String FecEnt, String Usuario, String Observaciones, int Proyecto, String OC);
+//   
 /***/
     public JSONArray getRegistroFactEnseres(String ClaUni);
 

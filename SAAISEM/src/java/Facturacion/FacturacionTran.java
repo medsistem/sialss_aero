@@ -267,23 +267,23 @@ public class FacturacionTran extends HttpServlet {
                 }
                 break;
                 
-            case "GeneraFolioApartMichPorMes":
-                try (PrintWriter out = response.getWriter()) {
-                    json = new JSONObject();
-                    int Catalogo = Integer.parseInt(request.getParameter("Catalogo"));
-                    int Proyecto = Integer.parseInt(request.getParameter("Proyecto"));
-                    FacturacionTranDao RegistroFoliomich = new FacturacionTranDaoImpl();
-                    //System.out.println("ClaUni=" + ClaUnidad + " ClaPro=" + ClaPro + " Cantidad=" + Cantidad + " Catalogo=" + Catalogo);
-                    if (Obs == null) {
-                        Obs = "";
-                    }
-                    boolean RegistrarFolioApartMich = RegistroFoliomich.RegistrarFoliosApartarMichPorMes(ClaUnidad, Catalogo, Tipo, FecEnt, Usuario, Obs, Proyecto, OC);
-
-                    json.put("msj", RegistrarFolioApartMich);
-                    out.print(json);
-                    out.close();
-                }
-                break;
+//            case "GeneraFolioApartMichPorMes":
+//                try (PrintWriter out = response.getWriter()) {
+//                    json = new JSONObject();
+//                    int Catalogo = Integer.parseInt(request.getParameter("Catalogo"));
+//                    int Proyecto = Integer.parseInt(request.getParameter("Proyecto"));
+//                    FacturacionTranDao RegistroFoliomich = new FacturacionTranDaoImpl();
+//                    //System.out.println("ClaUni=" + ClaUnidad + " ClaPro=" + ClaPro + " Cantidad=" + Cantidad + " Catalogo=" + Catalogo);
+//                    if (Obs == null) {
+//                        Obs = "";
+//                    }
+//                    boolean RegistrarFolioApartMich = RegistroFoliomich.RegistrarFoliosApartarMichPorMes(ClaUnidad, Catalogo, Tipo, FecEnt, Usuario, Obs, Proyecto, OC);
+//
+//                    json.put("msj", RegistrarFolioApartMich);
+//                    out.print(json);
+//                    out.close();
+//                }
+//                break;
 
 //            case "GeneraFolioApartAnestesia":
 //                try (PrintWriter out = response.getWriter()) {

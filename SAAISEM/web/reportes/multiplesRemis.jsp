@@ -78,7 +78,7 @@
         Copy = FoliosC.getInt(2);
         ProyectoF = FoliosC.getString(3);
         ProyectoFactura = FoliosC.getString(4);
-        Ban2 = 3;
+       // Ban2 = 3;
         System.out.println("ProyectoF: " + ProyectoF);
         System.out.println("ProyectoFactura: " + ProyectoFactura);
 
@@ -147,7 +147,7 @@
 
         if (Contarape > 0) {
             Imgape = "image/imgape.png";
-            Ban2 = 3;
+           // Ban2 = 3;
         } else {
             Imgape = "image/Nored_fria.jpg";
         }
@@ -173,7 +173,7 @@
             //   F_Obs += " (Folio no valido) ";
         }
 
-        System.out.println("bandera de tipo: " + TipoInsumo);
+        System.out.println("bandera de tipo multiples: " + TipoInsumo);
 
         /*para bita*/
         //////////////otros proyectos tomasant//////////////////
@@ -248,6 +248,7 @@
             Ban = 1;
         }
 
+        
         if (Ban == 1) {
             for (int x = 0; x < Copy; x++) {
                 System.out.println("remis-> " + remis);
@@ -378,7 +379,6 @@
                 System.out.println("Usuario: " + User);
                 System.out.println("F_Obs: " + F_Obs);
                 System.out.println("Origen imagen: " + imgOrigen);
-                //System.out.println("Origen: " + Origen);
                 System.out.println("Proyectof: " + ProyectoFactura);
                 System.out.println("RedFria" + RedFria);
                 System.out.println("Imgape" + Imgape);

@@ -2,7 +2,7 @@
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ImprimeFolios" language="groovy" pageWidth="612" pageHeight="792" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="b19965c8-ecdd-4725-89f7-729f51c18b03">
 	<property name="ireport.zoom" value="1.8150000000000013"/>
 	<property name="ireport.x" value="0"/>
-	<property name="ireport.y" value="0"/>
+	<property name="ireport.y" value="104"/>
 	<style name="table">
 		<box>
 			<pen lineWidth="1.0" lineColor="#000000"/>
@@ -489,7 +489,7 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial Black" size="8" isBold="false"/>
 				</textElement>
-				<text><![CDATA[INF-DT-F04]]></text>
+				<text><![CDATA[INF-DT-F01]]></text>
 			</staticText>
 			<staticText>
 				<reportElement uuid="476f0468-019a-400c-8668-9633ba9958e3" style="table" x="9" y="30" width="58" height="12"/>
@@ -557,14 +557,7 @@
 				<text><![CDATA[SELLO DE CONFORMIDAD]]></text>
 			</staticText>
 			<staticText>
-				<reportElement uuid="899a605b-8d7a-4e9c-9988-f84a1c11dd51" x="17" y="85" width="138" height="10"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="6" isBold="true"/>
-				</textElement>
-				<text><![CDATA[RESP. DE ALMACEN BITA HEALTHCARE]]></text>
-			</staticText>
-			<staticText>
-				<reportElement uuid="a45ebc0a-8fa3-4797-a5de-0f008452f2e2" x="247" y="94" width="101" height="10"/>
+				<reportElement uuid="a45ebc0a-8fa3-4797-a5de-0f008452f2e2" x="21" y="93" width="101" height="10"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="6"/>
 				</textElement>
@@ -590,9 +583,6 @@
 			<line>
 				<reportElement uuid="890453ca-58ca-442c-82ab-7d95309b783d" x="154" y="139" width="107" height="1"/>
 			</line>
-			<line>
-				<reportElement uuid="5d452dcf-b5ad-4c52-a0ff-5513dd9ba545" x="32" y="84" width="101" height="1"/>
-			</line>
 			<staticText>
 				<reportElement uuid="d64024b0-bd6b-4b7f-8a54-cef1d21bb08e" mode="Opaque" x="455" y="85" width="83" height="11" forecolor="#000000" backcolor="#FFFFFF"/>
 				<textElement textAlignment="Center">
@@ -601,10 +591,10 @@
 				<text><![CDATA[FECHA DE ENTREGA]]></text>
 			</staticText>
 			<line>
-				<reportElement uuid="09f386b6-a3a9-4ca2-a162-c88a37a6159d" x="247" y="83" width="101" height="1"/>
+				<reportElement uuid="09f386b6-a3a9-4ca2-a162-c88a37a6159d" x="21" y="82" width="101" height="1"/>
 			</line>
 			<staticText>
-				<reportElement uuid="2ff792b7-b39f-49b2-be6e-e3d2b90444d7" x="235" y="84" width="131" height="10"/>
+				<reportElement uuid="2ff792b7-b39f-49b2-be6e-e3d2b90444d7" x="9" y="83" width="131" height="10"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="6" isBold="true"/>
 				</textElement>

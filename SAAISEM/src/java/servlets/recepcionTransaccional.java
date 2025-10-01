@@ -234,43 +234,45 @@ public class recepcionTransaccional extends HttpServlet {
                 out.close();
                 break;
             }
-            case "IngresarRemisionExtra":{
-                json = new JSONObject();
-                String IdUsu = request.getParameter("IdUsu");
-                InterfaceSenderoDao ingresarremisionExtra = new InterfaceSendetoDaoImpl();
-                boolean actualizadoExtra = false;
-                String usuarioVal= (String) request.getSession().getAttribute("nombre");
-                if (ingresarremisionExtra.IngresarExtra(IdUsu, usuarioVal)) {
-                    sesion.setAttribute("NoCompra", "");
-                    sesion.setAttribute("proveedor", "");
-                    json.put("msj", true);
-                } else {
-                    json.put("msj", true);
-                }
-
-                out.print(json);
-                out.close();
-                break;
-            }
-            case "IngresarRemisionCross":{
-                json = new JSONObject();
-                String ordenCompraCross = request.getParameter("ordenCompra");
-                String remisionCross = request.getParameter("remision");
-                String usuarioVal= (String) request.getSession().getAttribute("nombre");
-                InterfaceSenderoDao ingresarLermaSenderoCross = new InterfaceSendetoDaoImpl();
-                boolean actualizadoCross = false;
-                if (ingresarLermaSenderoCross.ActualizarlermaCross(ordenCompraCross, remisionCross, usuarioVal)) {
-                    json.put("msj", true);
-                } else {
-                    json.put("msj", true);
-                }
-
-                sesion.setAttribute("vOrden", "");
-                sesion.setAttribute("vRemi", "");
-                out.print(json);
-                out.close();
-                break;
-            }
+//            case "IngresarRemisionExtra":{
+//                json = new JSONObject();
+//                String IdUsu = request.getParameter("IdUsu");
+//                InterfaceSenderoDao ingresarremisionExtra = new InterfaceSendetoDaoImpl();
+//                boolean actualizadoExtra = false;
+//                String usuarioVal= (String) request.getSession().getAttribute("nombre");
+//                if (ingresarremisionExtra.IngresarExtra(IdUsu, usuarioVal)) {
+//                    sesion.setAttribute("NoCompra", "");
+//                    sesion.setAttribute("proveedor", "");
+//                    json.put("msj", true);
+//                } else {
+//                    json.put("msj", true);
+//                }
+//
+//                out.print(json);
+//                out.close();
+//                break;
+//            }
+//            
+//            case "IngresarRemisionCross":{
+//                json = new JSONObject();
+//                String ordenCompraCross = request.getParameter("ordenCompra");
+//                String remisionCross = request.getParameter("remision");
+//                String usuarioVal= (String) request.getSession().getAttribute("nombre");
+//                InterfaceSenderoDao ingresarLermaSenderoCross = new InterfaceSendetoDaoImpl();
+//                boolean actualizadoCross = false;
+//                if (ingresarLermaSenderoCross.ActualizarlermaCross(ordenCompraCross, remisionCross, usuarioVal)) {
+//                    json.put("msj", true);
+//                } else {
+//                    json.put("msj", true);
+//                }
+//
+//                sesion.setAttribute("vOrden", "");
+//                sesion.setAttribute("vRemi", "");
+//                out.print(json);
+//                out.close();
+//                break;
+//            }
+            
             case "RegistrarDatosParcial":
                 json = new JSONObject();
                 String IdReg = request.getParameter("IdReg");
@@ -290,14 +292,5 @@ public class recepcionTransaccional extends HttpServlet {
         }
     }
 
-    /**
-     * Returns a short description of the servlet.
-     *
-     * @return a String containing servlet description
-     */
-    @Override
-    public String getServletInfo() {
-        return "Short description";
-    }// </editor-fold>
-
+   
 }

@@ -14,6 +14,7 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import conn.*;
 import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.servlet.http.HttpSession;
@@ -60,7 +61,8 @@ public class Facturacion extends HttpServlet {
                 //out.println("<script>alert('Eliminación Correcta')</script>");
                 //out.println("<script>window.location='factura.jsp'</script>");
             }
-        } catch (Exception e) {
+        } catch (SQLException e) {
+           
         }
         try {
 

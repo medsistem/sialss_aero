@@ -396,11 +396,11 @@
 				<text><![CDATA[]]></text>
 			</staticText>
 			<staticText>
-				<reportElement uuid="22f6bb2f-a473-4fc6-8841-c3c6f1bce3c5" mode="Opaque" x="502" y="75" width="58" height="16" forecolor="#000000" backcolor="#FFFFFF"/>
+				<reportElement uuid="22f6bb2f-a473-4fc6-8841-c3c6f1bce3c5" mode="Opaque" x="500" y="75" width="58" height="16" forecolor="#000000" backcolor="#FFFFFF"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial Black" size="8" isBold="false"/>
 				</textElement>
-				<text><![CDATA[INF-DT-F04]]></text>
+				<text><![CDATA[INF-DT-F01]]></text>
 			</staticText>
 			<staticText>
 				<reportElement uuid="fcb17ecd-5da9-49c6-ab21-2db912e68397" style="table" x="515" y="15" width="50" height="20"/>

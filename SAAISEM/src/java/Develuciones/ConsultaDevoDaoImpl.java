@@ -219,35 +219,35 @@ public class ConsultaDevoDaoImpl implements ConsultaDevoDao {
                                             apartadoDao.updateCant(apartado.getId(), apartado.getCant() - CantDevo);
                                         }
                                         ///ACTUALIZA GASTOS CATASTROFICOS
-                                        if (OrigenGC.equals("19")) {
-
-                                            PreparedStatement psActualizaGastos = con.getConn().prepareStatement(BUSCA_GASTOS);
-                                            psActualizaGastos.setInt(1, Lote);
-                                            psActualizaGastos.setString(2, ClaCli);
-
-                                            Integer idGastos = 0, totalGastos = 0, remiGastos = 0;
-
-                                            ResultSet rsetGastos = psActualizaGastos.executeQuery();
-                                            while (rsetGastos.next()) {
-                                                idGastos = rsetGastos.getInt(1);
-                                                totalGastos = rsetGastos.getInt(2);
-                                                remiGastos = rsetGastos.getInt(3);
-                                            }
-                                            System.out.println("BUSCA GASTOS TOTAL: " + psActualizaGastos);
-                                            psActualizaGastos.execute();
-                                            psActualizaGastos.clearParameters();
-                                            psActualizaGastos.close();
-
-                                            psActualizaGastos = con.getConn().prepareStatement(ACTUALIZA_GASTOS);
-
-                                            psActualizaGastos.setInt(1, (totalGastos + CantDevo));
-                                            psActualizaGastos.setInt(2, (remiGastos - CantDevo));
-                                            psActualizaGastos.setInt(3, idGastos);
-                                            psActualizaGastos.execute();
-                                            System.out.println("UPDATE GASTOS TOTAL: " + psActualizaGastos);
-                                            psActualizaGastos.clearParameters();
-                                            psActualizaGastos.close();
-                                        }
+//                                        if (OrigenGC.equals("19")) {
+//
+//                                            PreparedStatement psActualizaGastos = con.getConn().prepareStatement(BUSCA_GASTOS);
+//                                            psActualizaGastos.setInt(1, Lote);
+//                                            psActualizaGastos.setString(2, ClaCli);
+//
+//                                            Integer idGastos = 0, totalGastos = 0, remiGastos = 0;
+//
+//                                            ResultSet rsetGastos = psActualizaGastos.executeQuery();
+//                                            while (rsetGastos.next()) {
+//                                                idGastos = rsetGastos.getInt(1);
+//                                                totalGastos = rsetGastos.getInt(2);
+//                                                remiGastos = rsetGastos.getInt(3);
+//                                            }
+//                                            System.out.println("BUSCA GASTOS TOTAL: " + psActualizaGastos);
+//                                            psActualizaGastos.execute();
+//                                            psActualizaGastos.clearParameters();
+//                                            psActualizaGastos.close();
+//
+//                                            psActualizaGastos = con.getConn().prepareStatement(ACTUALIZA_GASTOS);
+//
+//                                            psActualizaGastos.setInt(1, (totalGastos + CantDevo));
+//                                            psActualizaGastos.setInt(2, (remiGastos - CantDevo));
+//                                            psActualizaGastos.setInt(3, idGastos);
+//                                            psActualizaGastos.execute();
+//                                            System.out.println("UPDATE GASTOS TOTAL: " + psActualizaGastos);
+//                                            psActualizaGastos.clearParameters();
+//                                            psActualizaGastos.close();
+//                                        }
                                     }
                                 } else {
                                     return false;
@@ -334,38 +334,38 @@ public class ConsultaDevoDaoImpl implements ConsultaDevoDao {
                             psInsertarMov.setString(10, Usuario);
                             psInsertarMov.addBatch();
 
-                            if (Proyecto == 2) {
-                                if (!(Ubicacion.equals("AF") || Ubicacion.equals("AF1N") || Ubicacion.equals("AFGC")) && OrigenGC.equals("19")) {
-
-                                    ///ACTUALIZA GASTOS CATASTROFICOS
-                                    PreparedStatement psActualizaGastos = con.getConn().prepareStatement(BUSCA_GASTOS);
-                                    psActualizaGastos.setInt(1, Lote);
-                                    psActualizaGastos.setString(2, ClaCli);
-
-                                    Integer idGastos = 0, totalGastos = 0, remiGastos = 0;
-
-                                    ResultSet rsetGastos = psActualizaGastos.executeQuery();
-                                    while (rsetGastos.next()) {
-                                        idGastos = rsetGastos.getInt(1);
-                                        totalGastos = rsetGastos.getInt(2);
-                                        remiGastos = rsetGastos.getInt(3);
-                                    }
-                                    System.out.println("BUSCA GASTOS TOTAL: " + psActualizaGastos);
-                                    psActualizaGastos.execute();
-                                    psActualizaGastos.clearParameters();
-                                    psActualizaGastos.close();
-
-                                    psActualizaGastos = con.getConn().prepareStatement(ACTUALIZA_GASTOS);
-
-                                    psActualizaGastos.setInt(1, (totalGastos + CantDevo));
-                                    psActualizaGastos.setInt(2, (remiGastos - CantDevo));
-                                    psActualizaGastos.setInt(3, idGastos);
-                                    psActualizaGastos.execute();
-                                    System.out.println("UPDATE GASTOS TOTAL: " + psActualizaGastos);
-                                    psActualizaGastos.clearParameters();
-                                    psActualizaGastos.close();
-                                }
-                            }
+//                            if (Proyecto == 2) {
+//                                if (!(Ubicacion.equals("AF") || Ubicacion.equals("AF1N") || Ubicacion.equals("AFGC")) && OrigenGC.equals("19")) {
+//
+//                                    ///ACTUALIZA GASTOS CATASTROFICOS
+//                                    PreparedStatement psActualizaGastos = con.getConn().prepareStatement(BUSCA_GASTOS);
+//                                    psActualizaGastos.setInt(1, Lote);
+//                                    psActualizaGastos.setString(2, ClaCli);
+//
+//                                    Integer idGastos = 0, totalGastos = 0, remiGastos = 0;
+//
+//                                    ResultSet rsetGastos = psActualizaGastos.executeQuery();
+//                                    while (rsetGastos.next()) {
+//                                        idGastos = rsetGastos.getInt(1);
+//                                        totalGastos = rsetGastos.getInt(2);
+//                                        remiGastos = rsetGastos.getInt(3);
+//                                    }
+//                                    System.out.println("BUSCA GASTOS TOTAL: " + psActualizaGastos);
+//                                    psActualizaGastos.execute();
+//                                    psActualizaGastos.clearParameters();
+//                                    psActualizaGastos.close();
+//
+//                                    psActualizaGastos = con.getConn().prepareStatement(ACTUALIZA_GASTOS);
+//
+//                                    psActualizaGastos.setInt(1, (totalGastos + CantDevo));
+//                                    psActualizaGastos.setInt(2, (remiGastos - CantDevo));
+//                                    psActualizaGastos.setInt(3, idGastos);
+//                                    psActualizaGastos.execute();
+//                                    System.out.println("UPDATE GASTOS TOTAL: " + psActualizaGastos);
+//                                    psActualizaGastos.clearParameters();
+//                                    psActualizaGastos.close();
+//                                }
+//                            }
 
                         }
 
@@ -442,35 +442,35 @@ public class ConsultaDevoDaoImpl implements ConsultaDevoDao {
                                         } else {
                                             apartadoDao.updateCant(apartado.getId(), apartado.getCant() - CantDevo);
                                         }
-                                        if (OrigenGC.equals("19")) {
-
-                                            PreparedStatement psActualizaGastos = con.getConn().prepareStatement(BUSCA_GASTOS);
-                                            psActualizaGastos.setInt(1, Lote);
-                                            psActualizaGastos.setString(2, ClaCli);
-
-                                            Integer idGastos = 0, totalGastos = 0, remiGastos = 0;
-
-                                            ResultSet rsetGastos = psActualizaGastos.executeQuery();
-                                            while (rsetGastos.next()) {
-                                                idGastos = rsetGastos.getInt(1);
-                                                totalGastos = rsetGastos.getInt(2);
-                                                remiGastos = rsetGastos.getInt(3);
-                                            }
-                                            System.out.println("BUSCA GASTOS TOTAL: " + psActualizaGastos);
-                                            psActualizaGastos.execute();
-                                            psActualizaGastos.clearParameters();
-                                            psActualizaGastos.close();
-
-                                            psActualizaGastos = con.getConn().prepareStatement(ACTUALIZA_GASTOS);
-
-                                            psActualizaGastos.setInt(1, (totalGastos + CantDevo));
-                                            psActualizaGastos.setInt(2, (remiGastos - CantDevo));
-                                            psActualizaGastos.setInt(3, idGastos);
-                                            psActualizaGastos.execute();
-                                            System.out.println("UPDATE GASTOS TOTAL: " + psActualizaGastos);
-                                            psActualizaGastos.clearParameters();
-                                            psActualizaGastos.close();
-                                        }
+//                                        if (OrigenGC.equals("19")) {
+//
+//                                            PreparedStatement psActualizaGastos = con.getConn().prepareStatement(BUSCA_GASTOS);
+//                                            psActualizaGastos.setInt(1, Lote);
+//                                            psActualizaGastos.setString(2, ClaCli);
+//
+//                                            Integer idGastos = 0, totalGastos = 0, remiGastos = 0;
+//
+//                                            ResultSet rsetGastos = psActualizaGastos.executeQuery();
+//                                            while (rsetGastos.next()) {
+//                                                idGastos = rsetGastos.getInt(1);
+//                                                totalGastos = rsetGastos.getInt(2);
+//                                                remiGastos = rsetGastos.getInt(3);
+//                                            }
+//                                            System.out.println("BUSCA GASTOS TOTAL: " + psActualizaGastos);
+//                                            psActualizaGastos.execute();
+//                                            psActualizaGastos.clearParameters();
+//                                            psActualizaGastos.close();
+//
+//                                            psActualizaGastos = con.getConn().prepareStatement(ACTUALIZA_GASTOS);
+//
+//                                            psActualizaGastos.setInt(1, (totalGastos + CantDevo));
+//                                            psActualizaGastos.setInt(2, (remiGastos - CantDevo));
+//                                            psActualizaGastos.setInt(3, idGastos);
+//                                            psActualizaGastos.execute();
+//                                            System.out.println("UPDATE GASTOS TOTAL: " + psActualizaGastos);
+//                                            psActualizaGastos.clearParameters();
+//                                            psActualizaGastos.close();
+//                                        }
                                     }
                                 } else {
                                     return false;
@@ -560,39 +560,39 @@ public class ConsultaDevoDaoImpl implements ConsultaDevoDao {
                             psInsertarMov.setString(10, Usuario);
                             psInsertarMov.addBatch();
 
-                            System.out.println("OrigenGC parcial:" + OrigenGC);
-                            if (Proyecto == 2) {
-                                if (!(Ubicacion.equals("AF") || Ubicacion.equals("AF1N") || Ubicacion.equals("AFGC")) && OrigenGC.equals("19")) {
-                                    ///ACTUALIZA GASTOS CATASTROFICOS
-                                    PreparedStatement psActualizaGastos = con.getConn().prepareStatement(BUSCA_GASTOS);
-                                    psActualizaGastos.setInt(1, Lote);
-                                    psActualizaGastos.setString(2, ClaCli);
-
-                                    Integer idGastos = 0, totalGastos = 0, remiGastos = 0;
-
-                                    ResultSet rsetGastos = psActualizaGastos.executeQuery();
-                                    while (rsetGastos.next()) {
-                                        idGastos = rsetGastos.getInt(1);
-                                        totalGastos = rsetGastos.getInt(2);
-                                        remiGastos = rsetGastos.getInt(3);
-                                    }
-                                    System.out.println("BUSCA GASTOS PARCIAL: " + psActualizaGastos);
-                                    psActualizaGastos.execute();
-                                    psActualizaGastos.clearParameters();
-                                    psActualizaGastos.close();
-
-                                    psActualizaGastos = con.getConn().prepareStatement(ACTUALIZA_GASTOS);
-
-                                    psActualizaGastos.setInt(1, (totalGastos + CantDevo));
-                                    psActualizaGastos.setInt(2, (remiGastos - CantDevo));
-                                    psActualizaGastos.setInt(3, idGastos);
-                                    psActualizaGastos.execute();
-                                    System.out.println("UPDATE GASTOS PARCIAL:  " + psActualizaGastos);
-                                    psActualizaGastos.clearParameters();
-                                    psActualizaGastos.close();
-
-                                }
-                            }
+//                            System.out.println("OrigenGC parcial:" + OrigenGC);
+//                            if (Proyecto == 2) {
+//                                if (!(Ubicacion.equals("AF") || Ubicacion.equals("AF1N") || Ubicacion.equals("AFGC")) && OrigenGC.equals("19")) {
+//                                    ///ACTUALIZA GASTOS CATASTROFICOS
+//                                    PreparedStatement psActualizaGastos = con.getConn().prepareStatement(BUSCA_GASTOS);
+//                                    psActualizaGastos.setInt(1, Lote);
+//                                    psActualizaGastos.setString(2, ClaCli);
+//
+//                                    Integer idGastos = 0, totalGastos = 0, remiGastos = 0;
+//
+//                                    ResultSet rsetGastos = psActualizaGastos.executeQuery();
+//                                    while (rsetGastos.next()) {
+//                                        idGastos = rsetGastos.getInt(1);
+//                                        totalGastos = rsetGastos.getInt(2);
+//                                        remiGastos = rsetGastos.getInt(3);
+//                                    }
+//                                    System.out.println("BUSCA GASTOS PARCIAL: " + psActualizaGastos);
+//                                    psActualizaGastos.execute();
+//                                    psActualizaGastos.clearParameters();
+//                                    psActualizaGastos.close();
+//
+//                                    psActualizaGastos = con.getConn().prepareStatement(ACTUALIZA_GASTOS);
+//
+//                                    psActualizaGastos.setInt(1, (totalGastos + CantDevo));
+//                                    psActualizaGastos.setInt(2, (remiGastos - CantDevo));
+//                                    psActualizaGastos.setInt(3, idGastos);
+//                                    psActualizaGastos.execute();
+//                                    System.out.println("UPDATE GASTOS PARCIAL:  " + psActualizaGastos);
+//                                    psActualizaGastos.clearParameters();
+//                                    psActualizaGastos.close();
+//
+//                                }
+//                            }
 
                         }
 

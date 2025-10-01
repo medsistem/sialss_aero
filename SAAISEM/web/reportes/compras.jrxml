@@ -119,72 +119,79 @@ ORDER BY
 		<band/>
 	</background>
 	<pageHeader>
-		<band height="48">
+		<band height="56">
 			<textField>
-				<reportElement uuid="94884f79-76dc-4fc2-ad6c-0fd2b9fd8d67" x="624" y="2" width="126" height="15"/>
+				<reportElement uuid="94884f79-76dc-4fc2-ad6c-0fd2b9fd8d67" x="627" y="11" width="126" height="15"/>
 				<textElement verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{F_ClaDoc}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement uuid="90922a25-cc22-4100-b6f6-c6321bf52473" x="478" y="2" width="116" height="15"/>
+				<reportElement uuid="90922a25-cc22-4100-b6f6-c6321bf52473" x="493" y="11" width="116" height="15"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font isBold="true" isItalic="false"/>
 				</textElement>
 				<text><![CDATA[RECEPCIÓN No.]]></text>
 			</staticText>
 			<textField>
-				<reportElement uuid="24588ddd-b869-4cb7-ab35-c70b0c330f28" x="119" y="31" width="359" height="15"/>
+				<reportElement uuid="24588ddd-b869-4cb7-ab35-c70b0c330f28" x="119" y="40" width="359" height="15"/>
 				<textElement verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{F_OrdCom}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement uuid="d3aab696-23fe-46cc-a39d-a9a18e41fbf7" x="624" y="17" width="126" height="15"/>
+				<reportElement uuid="d3aab696-23fe-46cc-a39d-a9a18e41fbf7" x="627" y="26" width="126" height="15"/>
 				<textElement verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{F_FolRemi}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement uuid="94d4f3a7-3889-42be-9519-0c7178d91787" x="3" y="31" width="116" height="15"/>
+				<reportElement uuid="94d4f3a7-3889-42be-9519-0c7178d91787" x="3" y="40" width="116" height="15"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[ORDEN DE COMPRA:]]></text>
 			</staticText>
 			<staticText>
-				<reportElement uuid="2329c1b1-b538-4f7c-bdb6-59f1dc5de85a" x="478" y="17" width="116" height="15"/>
+				<reportElement uuid="2329c1b1-b538-4f7c-bdb6-59f1dc5de85a" x="493" y="26" width="116" height="15"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font isBold="true"/>
 				</textElement>
 				<text><![CDATA[REMISIÓN:]]></text>
 			</staticText>
 			<staticText>
-				<reportElement uuid="42256067-1874-4cd8-a7c4-e6365b29a079" x="478" y="31" width="116" height="15"/>
+				<reportElement uuid="42256067-1874-4cd8-a7c4-e6365b29a079" x="493" y="41" width="116" height="15"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font isBold="true"/>
 				</textElement>
 				<text><![CDATA[FECHA INGRESO:]]></text>
 			</staticText>
 			<textField>
-				<reportElement uuid="8dd02ae3-f941-4db5-82fb-2d6ef738a39c" x="625" y="32" width="124" height="15"/>
+				<reportElement uuid="8dd02ae3-f941-4db5-82fb-2d6ef738a39c" x="628" y="41" width="124" height="15"/>
 				<textElement/>
 				<textFieldExpression><![CDATA[$F{F_FecApl}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement uuid="e843ba86-9914-4320-a19d-ece658b92f27" x="3" y="2" width="70" height="20"/>
+				<reportElement uuid="e843ba86-9914-4320-a19d-ece658b92f27" x="3" y="21" width="70" height="19"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="SansSerif" isBold="true"/>
 				</textElement>
 				<text><![CDATA[PROVEEDOR:]]></text>
 			</staticText>
 			<textField>
-				<reportElement uuid="3539ccb5-f06a-4c79-9366-394d08b46fe8" x="73" y="2" width="405" height="20"/>
+				<reportElement uuid="3539ccb5-f06a-4c79-9366-394d08b46fe8" x="73" y="21" width="405" height="19"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="SansSerif" size="12"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{F_NomPro}]]></textFieldExpression>
 			</textField>
 			<line>
-				<reportElement uuid="00f6437d-6a6c-422a-b0e5-3581f788166b" x="0" y="47" width="749" height="1" forecolor="#666666"/>
+				<reportElement uuid="00f6437d-6a6c-422a-b0e5-3581f788166b" x="0" y="55" width="749" height="1" forecolor="#666666"/>
 			</line>
+			<staticText>
+				<reportElement uuid="134a7f1b-7d8e-4077-b5b3-59cea97292a5" x="319" y="1" width="159" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial Black" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[ACUSE DE INGRESO]]></text>
+			</staticText>
 		</band>
 	</pageHeader>
 	<columnHeader>
@@ -393,28 +400,33 @@ ORDER BY
 		<band/>
 	</columnFooter>
 	<pageFooter>
-		<band height="23">
-			<textField>
-				<reportElement uuid="1c658009-a7f0-4fc1-8301-2d75dd0b9eb2" mode="Opaque" x="588" y="3" width="105" height="13" backcolor="#FFFFFF"/>
-				<textElement textAlignment="Right" verticalAlignment="Middle"/>
-				<textFieldExpression><![CDATA[+$V{PAGE_NUMBER}+" de "]]></textFieldExpression>
-			</textField>
-			<textField evaluationTime="Report">
-				<reportElement uuid="c10718d7-795f-4fa9-af85-2f67ead803ef" mode="Opaque" x="695" y="3" width="37" height="13" backcolor="#FFFFFF"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle"/>
-				<textFieldExpression><![CDATA[$V{PAGE_NUMBER}]]></textFieldExpression>
-			</textField>
+		<band height="21">
 			<textField pattern="EEEEE dd MMMMM yyyy">
-				<reportElement uuid="fff0ba61-ccec-4d5f-9024-de79d5d7c71a" x="0" y="3" width="100" height="20"/>
+				<reportElement uuid="fff0ba61-ccec-4d5f-9024-de79d5d7c71a" x="0" y="1" width="100" height="20"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="SansSerif"/>
 				</textElement>
 				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement uuid="6b3a7603-0fb6-422b-ae8d-be798535697b" x="300" y="3" width="155" height="20"/>
+				<reportElement uuid="6b3a7603-0fb6-422b-ae8d-be798535697b" x="119" y="1" width="155" height="20"/>
 				<textElement verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{CONTRATO}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="1b2ed18a-28a5-4a30-b216-98018298d37a" x="320" y="1" width="159" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[INF-OR-F10]]></text>
+			</staticText>
+			<textField evaluationTime="Report">
+				<reportElement uuid="0e9722c4-6b85-4372-ae2c-96f73760cfdb" mode="Opaque" x="728" y="1" width="20" height="20" backcolor="#FFFFFF"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="c8f46cfb-d4ff-4722-b7af-db874ca8767e" mode="Opaque" x="701" y="1" width="27" height="20" backcolor="#FFFFFF"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[+$V{PAGE_NUMBER}+" de "]]></textFieldExpression>
 			</textField>
 		</band>
 	</pageFooter>

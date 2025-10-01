@@ -188,7 +188,7 @@ $(function () {
         var ordenCompra = $("#vOrden").val();
         var remision = $("#vRemi").val();
         var UbicaN = $("#UbicaN option:selected").val();
-        var origen = $("#Origen").val();
+        //var origen = $("#Origen").val();
 
         if ($('#UbicaN').val().trim() === '0') {
             swal({
@@ -230,21 +230,21 @@ $(function () {
                                     //window.location = "verificarCompraAuto.jsp?vOrden=" + vOrden + "&vRemi=" + vRemi + "";
                                 });
                                 }
-                                if (origen === "19") {
-                                    swal({
-                                    title: "Ingresar datos en WMS para registrar las cantidades de insumo asignado por unidad!",
-                                    text: "http://gnklbajio.local/",
-                                    type: "success"
-                                     
-                                }, function () {
-                                    location.reload();
-                                    //window.location = "verificarCompraAuto.jsp?vOrden=" + vOrden + "&vRemi=" + vRemi + "";
-                                });
-                                }
-                                
-                                else {
-                                    alert("Error en la modificación contactar al departamento de sistemas.");
-                                }
+//                                if (origen === "19") {
+//                                    swal({
+//                                    title: "Ingresar datos en WMS para registrar las cantidades de insumo asignado por unidad!",
+//                                    text: "http://gnklbajio.local/",
+//                                    type: "success"
+//                                     
+//                                }, function () {
+//                                    location.reload();
+//                                    //window.location = "verificarCompraAuto.jsp?vOrden=" + vOrden + "&vRemi=" + vRemi + "";
+//                                });
+//                                }
+//                                
+//                                else {
+//                                    alert("Error en la modificación contactar al departamento de sistemas.");
+//                                }
                                 location.reload();
                             }, error: function (jqXHR, textStatus, errorThrown) {
                                 alert("Error en sistema");
@@ -253,7 +253,7 @@ $(function () {
                     });
         }
     });
-
+/*
     $("#validarRemisionCross").click(function () {
         var ordenCompra = $("#vOrden").val();
         var remision = $("#vRemi").val();
@@ -275,6 +275,7 @@ $(function () {
             }
         });
     });
+    */
 });
 
 function obtenerIdreg() {
