@@ -770,7 +770,6 @@
 
                     </ul>
                 </li>
-                </li>
 
                 <%
                 } else if (tipo.equals("12")) {

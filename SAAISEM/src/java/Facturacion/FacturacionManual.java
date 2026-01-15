@@ -25,6 +25,7 @@ import in.co.sneh.model.FolioStatus;
 import in.co.sneh.persistance.FolioStatusDAOImpl;
 import in.co.sneh.picking.service.PickingService;
 import java.sql.SQLException;
+import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
@@ -193,9 +194,9 @@ public class FacturacionManual extends HttpServlet {
                 out.println("<script>window.location='facturacion/CapturaMovi.jsp'</script>");
             }
         } catch (Exception e) {
-            
+
         }
-        
+
         try {
             if (request.getParameter("accion").equals("reintegrarInsumo")) {
                 String F_ClaDoc = request.getParameter("F_ClaDoc");
@@ -313,14 +314,13 @@ public class FacturacionManual extends HttpServlet {
                 response.sendRedirect("reimp_factura.jsp");
             }
 
-
 ////////CANCELAR FOLIO EN ADMIN REMISIONES
             if (request.getParameter("accion").equals("CancelarFolio")) {
                 String Folio = request.getParameter("IdFact");
                 String IdProyecto = request.getParameter("IdProyecto");
                 try {
                     con.conectar();
-                    ResultSet FolioModula = null ,GastosC = null,FolioMySQL = null, FolioMySQL2 = null, ExiUbi = null;
+                    ResultSet FolioModula = null, GastosC = null, FolioMySQL = null, FolioMySQL2 = null, ExiUbi = null;
 
                     int F_Lote = 0, F_CantSur = 0, F_TipMed = 0, F_IdFact2 = 0, F_IdFact = 0, F_ExiLot = 0, F_TotalExi = 0, F_Origen = 0, F_Proyecto = 0;
                     String F_Ubicacion = "", F_ClaPro = "", F_ClaPrv = "", F_FecEnt = "", F_Exi = "", F_ClaLot = "", F_FecCad = "", F_FecFab = "", F_ClaCli = "";
@@ -352,7 +352,7 @@ public class FacturacionManual extends HttpServlet {
                         F_ClaMar = FolioMySQL.getString(15);
                         F_UniMed = FolioMySQL.getString(16);
                         F_Proyecto = FolioMySQL.getInt(17);
-F_ClaCli = FolioMySQL.getString(18);
+                        F_ClaCli = FolioMySQL.getString(18);
 
                         if (F_TipMed == 2504) {
                             F_Iva = 0.0;
@@ -375,10 +375,10 @@ F_ClaCli = FolioMySQL.getString(18);
                             System.out.println("Las Fechas Son iguales " + F_Ubicacion);
                         }
 
-                        if (IdProyecto.equals("2") && (F_Ubicacion.equals("AF")  || F_Ubicacion.equals("AF1N") || F_Ubicacion.equals("AFGC"))) {
+                        if (IdProyecto.equals("2") && (F_Ubicacion.equals("AF") || F_Ubicacion.equals("AF1N") || F_Ubicacion.equals("AFGC"))) {
                             ApartadoDAOImpl dao = new ApartadoDAOImpl(con.getConn());
-                            List<Apartado> apartados =dao.getByClaDocAndProyect(Folio, Integer.parseInt(IdProyecto));
-                            for(Apartado ap: apartados){
+                            List<Apartado> apartados = dao.getByClaDocAndProyect(Folio, Integer.parseInt(IdProyecto));
+                            for (Apartado ap : apartados) {
                                 dao.updateStatus(ap.getId(), 3);
                             }
                         } else {
@@ -398,7 +398,7 @@ F_ClaCli = FolioMySQL.getString(18);
                             con.insertar("INSERT INTO TB_MOVINV VALUES (0,CURDATE(),'" + Folio + "','3','" + F_ClaPro + "','" + F_CantSur + "','" + F_Costo + "','" + F_Total + "','1','" + F_Lote + "','" + F_Ubicacion + "','" + F_ClaPrv + "',CURTIME(),'" + (String) sesion.getAttribute("nombre") + "','');");
                             con.actualizar("update tb_factura set F_StsFact='C' where F_ClaDoc='" + Folio + "' AND F_IdFact='" + F_IdFact + "';");
                             con.actualizar("DELETE FROM tb_abastoweb WHERE  F_Proyecto = '" + F_Proyecto + "' AND F_ClaDoc ='" + Folio + "';");
-                            
+
                         }
 ///GASTOS CATASTROFICOS
                         GastosC = con.consulta("SELECT Id_Gastos, Cant_Total, Cant_Remi FROM tb_gasto_catastrofico WHERE Id_Lote = " + F_Lote + " and No_clacli=" + F_ClaCli + ";");
@@ -410,7 +410,6 @@ F_ClaCli = FolioMySQL.getString(18);
 
                             con.actualizar("UPDATE tb_gasto_catastrofico SET Cant_Total = " + totalGastos + "  Cant_Remi = " + remiGastos + " WHERE  Id_Gastos = " + idGastos + " ;");
                         }
-
 
                     }
 
@@ -427,8 +426,6 @@ F_ClaCli = FolioMySQL.getString(18);
                 sesion.setAttribute("F_IndGlobal", null);
                 response.sendRedirect("AdministraRemisiones?Accion=ListaRemision");
             }
-
-
 
             if (request.getParameter("accion").equals("CancelarFactura")) {
                 String F_ClaCli = "";
@@ -894,7 +891,6 @@ F_ClaCli = FolioMySQL.getString(18);
                 }
             }
             if (request.getParameter("accion").equals("ConfirmarFactura")) {
-               
 
                 ////----------------------------------------------------------------------------------------------------
                 ////----------------------------------------------------------------------------------------------------
@@ -1115,7 +1111,6 @@ F_ClaCli = FolioMySQL.getString(18);
 //                    System.out.println(e.getMessage());
 //                }
 //            }
-
             if (request.getParameter("accion").equals("AgregarClaveFOLIO")) {
                 String F_CLaCli = (String) sesion.getAttribute("ClaCliFM");
                 String[] F_CLaCliArray = F_CLaCli.split(" - ");
@@ -1143,7 +1138,6 @@ F_ClaCli = FolioMySQL.getString(18);
 //                    System.out.println(e.getMessage());
 //                }
 //            }
-
 //            if (request.getParameter("accion").equals("SeleccionaLoteT")) {
 //                System.out.println("Cant: " + request.getParameter("Cantidad"));
 //                System.out.println("Mov: " + request.getParameter("ClaCli"));
@@ -1152,7 +1146,6 @@ F_ClaCli = FolioMySQL.getString(18);
 //                request.setAttribute("Mov", request.getParameter("ClaCli"));
 //                request.getRequestDispatcher("facturacion/generaTransManualSelecLote.jsp").forward(request, response);
 //            }
-
             if (request.getParameter("accion").equals("SeleccionaLote")) {
                 response.setContentType("text/html");
                 request.setAttribute("Cantidad", request.getParameter("Cantidad"));
@@ -1206,7 +1199,7 @@ F_ClaCli = FolioMySQL.getString(18);
                 request.getRequestDispatcher("productotransferenciaSelecLote.jsp").forward(request, response);
             }
 
-/*BUSCAR CLAVE EN FACTURA MANUAL*/
+            /*BUSCAR CLAVE EN FACTURA MANUAL*/
             if (request.getParameter("accion").equals("btnClaveT")) {
                 try {
                     String F_IndGlobal = (String) sesion.getAttribute("F_IndGlobal");
@@ -1264,9 +1257,8 @@ F_ClaCli = FolioMySQL.getString(18);
                         DesProFM = rset.getString(2);
                     }
                     con.cierraConexion();
-                    System.out.println("clave unidad: "+request.getParameter("ClaCli") + " mas ssm:"+ ssmcli);
-           
-                 
+                    System.out.println("clave unidad: " + request.getParameter("ClaCli") + " mas ssm:" + ssmcli);
+
                     sesion.setAttribute("ClaCliFM", request.getParameter("ClaCli"));
                     sesion.setAttribute("FechaEntFM", request.getParameter("FechaEnt"));
 
@@ -1404,7 +1396,7 @@ F_ClaCli = FolioMySQL.getString(18);
                 try {
                     String F_IndGlobal = (String) sesion.getAttribute("F_IndGlobal");
                     int banInsumo = 0;
-                    String DesProFM = "",clavedit = "";
+                    String DesProFM = "", clavedit = "";
                     if (F_IndGlobal == null) {
                         sesion.setAttribute("F_IndGlobal", dameIndGlobal() + "");
                         F_IndGlobal = (String) sesion.getAttribute("F_IndGlobal");
@@ -1449,14 +1441,14 @@ F_ClaCli = FolioMySQL.getString(18);
                         sesion.setAttribute("DesProFM", "");
                         out.println("<script>alert('Insumo sin Existencias')</script>");
                     } else {
-                        System.out.println("clave: "+ clavedit);
+                        System.out.println("clave: " + clavedit);
                         if (clavedit == null) {
-                             out.println("<script>alert('Este insumo es seco no se puede agregar')</script>");
+                            out.println("<script>alert('Este insumo es seco no se puede agregar')</script>");
                             sesion.setAttribute("ClaProFM", "");
                             sesion.setAttribute("DesProFM", "");
                         } else {
-                           
-sesion.setAttribute("ClaProFM", request.getParameter("ClaPro"));
+
+                            sesion.setAttribute("ClaProFM", request.getParameter("ClaPro"));
                             sesion.setAttribute("DesProFM", DesProFM);
                         }
                     }
@@ -1749,7 +1741,7 @@ sesion.setAttribute("ClaProFM", request.getParameter("ClaPro"));
             if (request.getParameter("accion").equals("NuevoLote")) {
                 try {
                     con.conectar();
-                    String Clave = "", Lote = "", Caducidad = "", Origen = "", Proveedor = "", Cb = "", Proyecto = "", DesProyecto = "";
+                    String Clave = "", Fec_Fac = "", Marca = "", Lote = "", Caducidad = "", Origen = "", Proveedor = "", Cb = "", Proyecto = "", DesProyecto = "", Ubicacion = "";
                     int F_FolLot = 0, F_FolLotU = 0, FolioLot = 0, FolioLote = 0;
                     Clave = request.getParameter("clave");
                     Lote = request.getParameter("lote");
@@ -1758,48 +1750,56 @@ sesion.setAttribute("ClaProFM", request.getParameter("ClaPro"));
                     Proveedor = request.getParameter("proveedor");
                     Proyecto = request.getParameter("Proyecto");
                     DesProyecto = request.getParameter("DesProyecto");
+                    Ubicacion = request.getParameter("UbicaNueva");
+                    Fec_Fac = request.getParameter("Fec_Fac");
+                    Marca = request.getParameter("Marca");
                     Cb = request.getParameter("cb");
+                    String cadu = df3.format(df2.parse(Caducidad));
+                    String fabri = df3.format(df2.parse(Fec_Fac));
 
-                    ResultSet rset = con.consulta("SELECT F_FolLot FROM tb_lote WHERE F_ClaPro = '" + Clave + "' AND F_ClaLot = '" + Lote + "' AND F_FecCad = '" + Caducidad + "' AND F_Origen = '" + Origen + "' AND F_ClaOrg = '" + Proveedor + "' AND F_Cb = '" + Cb + "' AND F_Proyecto = '" + Proyecto + "';");
-                    if (rset.next()) {
-                        F_FolLot = rset.getInt(1);
-                    }
+                   ResultSet rsetClave = con.consulta("SELECT m.F_ClaPro FROM tb_medica as m where m.F_ClaPro = '" + Clave + "'");
 
-                    if (F_FolLot > 0) {
-                        ResultSet rsetUbica = con.consulta("SELECT F_FolLot FROM tb_lote WHERE F_Ubica='NUEVA' AND F_FolLot='" + F_FolLot + "'");
-                        if (rsetUbica.next()) {
-                            F_FolLotU = rsetUbica.getInt(1);
-                            System.out.println(F_FolLotU + "foloubi");
+                    if (rsetClave.next()) {
+
+                        ResultSet rset = con.consulta("SELECT F_FolLot FROM tb_lote WHERE F_ClaPro = '" + Clave + "' AND F_ClaLot = '" + Lote + "' AND F_FecCad = '" + Caducidad + "' AND F_Origen = '" + Origen + "' AND F_ClaOrg = '" + Proveedor + "' AND F_Cb = '" + Cb + "' AND F_Proyecto = '" + Proyecto + "';");
+                        if (rset.next()) {
+                            F_FolLot = rset.getInt(1);
                         }
-                        if (F_FolLotU > 0) {
-                            out.println("<script>alert ('La clave:  " +  Clave + "  \\nlote:  " + Lote + " \\n\\n\\tDato existente')</script>");
-                            out.println("<script>window.history.back()</script>");
+
+                        if (F_FolLot > 0) {
+                            ResultSet rsetUbica = con.consulta("SELECT F_FolLot FROM tb_lote WHERE F_Ubica='" + Ubicacion + "' AND F_FolLot='" + F_FolLot + "'");
+                            if (rsetUbica.next()) {
+                                F_FolLotU = rsetUbica.getInt(1);
+                                System.out.println(F_FolLotU + "foloubi");
+                            }
+                            if (F_FolLotU > 0) {
+                                out.println("<script>alert ('La clave:  " + Clave + "  \\nlote:  " + Lote + "  \\nUbicacion:  " + Ubicacion + " \\n\\n\\tDato existente')</script>");
+                                out.println("<script>window.history.back()</script>");
+                            }
+
+                        } else {
+
+                            ResultSet Folio = con.consulta("SELECT F_IndLote FROM tb_indice");
+                            if (Folio.next()) {
+                                FolioLot = Folio.getInt(1);
+                            }
+                            FolioLote = FolioLot;
+                            FolioLot = FolioLot + 1;
+                            con.actualizar("UPDATE tb_indice SET F_IndLote='" + FolioLot + "'");
+
+                            con.actualizar("INSERT INTO TB_LOTE VALUES (0,'" + Clave + "','" + Lote + "','" + cadu + "','0','" + FolioLote + "','" + Proveedor + "','" + Ubicacion + "','" + fabri + "','" + Cb + "','" + Marca + "','" + Origen + "','" + Proveedor + "','131','" + Proyecto + "')");
+                            out.println("<script>alert ('La clave:  " + Clave + "  \\nlote:  " + Lote + "  \\nUbicacion:  " + Ubicacion + "  \\n\\n\\tFue registrada con existo')</script>");
+                            out.println("<script>window.location='facturacion/AltaLote.jsp?DesProyecto=" + DesProyecto + "&Proyecto=" + Proyecto + "'</script>");
                         }
-//                      else {
-//                            ResultSet rsetDatos = con.consulta("SELECT F_ClaOrg,F_FecFab,F_Cb,F_ClaMar,F_ClaPrv FROM tb_lote WHERE F_FolLot='" + F_FolLot + "'");
-//                            if (rsetDatos.next()) {
-//                                con.actualizar("INSERT INTO TB_LOTE VALUES (0,'" + Clave + "','" + Lote + "','" + Caducidad + "','0','" + F_FolLot + "','" + rsetDatos.getString(1) + "','NUEVA','" + rsetDatos.getString(2) + "','" + rsetDatos.getString(3) + "','" + rsetDatos.getString(4) + "','" + Origen + "','" + rsetDatos.getString(5) + "','131','" + Proyecto + "')");
-//                            }
-//                            out.println("<script>window.location='facturacion/AltaLote.jsp?DesProyecto=" + DesProyecto + "&Proyecto=" + Proyecto + "'</script>");
-//                       }
                     } else {
-
-                        ResultSet Folio = con.consulta("SELECT F_IndLote FROM tb_indice");
-                        if (Folio.next()) {
-                            FolioLot = Folio.getInt(1);
-                        }
-                        FolioLote = FolioLot;
-                        FolioLot = FolioLot + 1;
-                        con.actualizar("UPDATE tb_indice SET F_IndLote='" + FolioLot + "'");
-
-                        con.actualizar("INSERT INTO TB_LOTE VALUES (0,'" + Clave + "','" + Lote + "','" + Caducidad + "','0','" + FolioLote + "','" + Proveedor + "','NUEVA','" + Caducidad + "','" + Cb + "','10372','" + Origen + "','" + Proveedor + "','131','" + Proyecto + "')");
-                        out.println("<script>alert ('La clave:  " +  Clave + "  \\nlote:  " + Lote + " \\n\\n\\tFue registrada con existo')</script>");                           
-                        out.println("<script>window.location='facturacion/AltaLote.jsp?DesProyecto=" + DesProyecto + "&Proyecto=" + Proyecto + "'</script>");
+                        out.println("<script>alert ('La clave no existe en catalogo')</script>");
+                    out.println("<script>window.location='facturacion/AltaLote.jsp?DesProyecto=" + DesProyecto + "&Proyecto=" + Proyecto + "'</script>");
+                        
                     }
-
                     con.cierraConexion();
 
-                } catch (Exception e) {
+                } catch (SQLException | ParseException e) {
+                    e.getMessage();
                 }
             }
 
