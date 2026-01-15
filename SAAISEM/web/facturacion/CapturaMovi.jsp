@@ -204,20 +204,7 @@
                                 <button class="btn btn-block btn-info" name="accion" value="SeleccionaLoteTMovi" onclick="return validaSeleccionar();">Seleccionar</button>
                             </div>
                         </div>
-                        <div class="row">
-                            <div class="col-sm-2">                                
-                                <h4>Selecciona Ubicación:</h4>
-                            </div>
-                            <div class="col-sm-2">
-                                <select id="UbicaN3" name="UbicaN3" class="form-control">
-                                    
-                                    <option value=""> </option>
-                                    
-                                </select>
-                                
-                            </div>    
-                            
-                        </div>
+                        
 
                     </div>
                 </div>

@@ -28,7 +28,7 @@
     <div class="container">
         <div class="navbar-header">
             <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
-                <span clss="icon-bar"></span>
+                <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
@@ -67,10 +67,10 @@
                     <ul class="dropdown-menu">
                         <li><a href="/SIALSS_MULTI/DevolucionesFacturas?Accion=ListaRemision">Devoluciones Facturas</a></li>
                         <li class="divider"></li>
-                       <!-- <li><a href="/SIALSS_MULTI/facturaAtomatica.jsp">Facturación Automática Enseres</a></li>>-->
+                       <!-- <li><a href="/SIALSS_MULTI/facturaAtomatica.jsp">Facturación Automática Enseres(APAGADO)</a></li>>-->
                         <li><a href="/SIALSS_MULTI/facturaAtomaticaMich.jsp">Facturación Automática</a></li>
-                        <!--<li><a href="/SIALSS_MULTI/facturaAtomaticaPorMes.jsp">Facturación Automática AGO-DIC-2021</a></li>-->
-                        <!--<li><a href="/SIALSS_MULTI/facturaAtomaticaMich.jsp?PedidoEspecial=true">Facturación Automática Especial</a></li>-->
+                        <!--<li><a href="/SIALSS_MULTI/facturaAtomaticaPorMes.jsp">Facturación Automática AGO-DIC-2021(APAGADO)</a></li>-->
+                        <!--<li><a href="/SIALSS_MULTI/facturaAtomaticaMich.jsp?PedidoEspecial=true">Facturación Automática Especial(APAGADO)</a></li>-->
                         <li><a href="/SIALSS_MULTI/facturacionManual.jsp">Facturación Manual</a></li>
                         <li class="divider"></li>
                         <li><a href="/SIALSS_MULTI/ModificarFolio?Accion=ListaRemision">Modificar Folio</a></li>
@@ -87,9 +87,9 @@
                         <li class="divider"></li>  
                         <li><a href="/SIALSS_MULTI/hh/ExistenciaProyecto.jsp">Existencias por Proyecto</a></li>
                         <!-- 
-                     <li><a href="#"  onclick="window.open('/SIALSS_MULTI/modula/modulaHistorico.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Histórico Modula</a></li>
-                     <li><a href="#"  onclick="window.open('/SIALSS_MULTI/modula/avisosIngreso.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Modula - Avisos de Ingreso</a></li>
-                     <li><a href="#"  onclick="window.open('/SIALSS_MULTI/modula/reabastecerModula.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Modula - Max - Min</a></li>
+                     <li><a href="#"  onclick="window.open('/SIALSS_MULTI/modula/modulaHistorico.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Histórico Modula(APAGADO)</a></li>
+                     <li><a href="#"  onclick="window.open('/SIALSS_MULTI/modula/avisosIngreso.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Modula - Avisos de Ingreso(APAGADO)</a></li>
+                     <li><a href="#"  onclick="window.open('/SIALSS_MULTI/modula/reabastecerModula.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Modula - Max - Min(APAGADO)</a></li>
                         -->
                         <li class="divider"></li>  
                         <li><a href="/SIALSS_MULTI/kardex/kardex.jsp">Kardex Claves</a></li>
@@ -99,7 +99,7 @@
                         <li class="divider"></li>
                         <li><a href="/SIALSS_MULTI/productotransferencia.jsp">Transferencias Productos</a></li>
                         <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/hh/insumoNuevoRedist.jsp">Redistribución HH</a></li>
+                        <li><a href="/SIALSS_MULTI/hh/insumoNuevoRedist.jsp">Redistribución HH(APAGADO)</a></li>
 
                     </ul>
                 </li>
@@ -115,7 +115,7 @@
                         <li><a href="/SIALSS_MULTI/CostosRemisiones?Accion=ListaRemision">Costos Remisiones</a></li>
                         <li class="divider"></li>
                         <li><a href="/SIALSS_MULTI/marbete.jsp">Marbete Manual</a></li>
-                        <li><a href="/SIALSS_MULTI/Marbetes/genMarbete.jsp">Marbetes Surtido</a></li>
+                        <li><a href="/SIALSS_MULTI/Marbetes/genMarbete.jsp">Marbetes Surtido (APAGADO)</a></li>
                         <li><a href="/SIALSS_MULTI/Marbetes/genMarbeteSur.jsp">Marbetes Surtido Juris (APAGADO)</a></li>
                         <li><a href="/SIALSS_MULTI/facturacion/cambioFechas.jsp">Multiples Remisiones / Recalendarizar</a></li>
                         <li class="divider"></li>
@@ -134,7 +134,7 @@
                         <li><a href="/SIALSS_MULTI/facturacion/Concentradoxdia.jsp">Concentrado Requerido por día</a></li>
                          <li class="divider"></li>
                         
-                        <!--  <li><a href="/SIALSS_MULTI/reportes/InvUnidades.jsp">Inventarios Unidades</a></li>--> 
+                        <!--  <li><a href="/SIALSS_MULTI/reportes/InvUnidades.jsp">Inventarios Unidades(APAGADO)</a></li>--> 
                         <li><a href="/SIALSS_MULTI/reportes/ConsultasExiInv.jsp">Inventario por mes Cedis</a></li>
                         <li class="divider"></li>
                         <li><a href="/SIALSS_MULTI/facturacion/ReqvsSurt.jsp">Nivel Abasto Diario</a></li>
@@ -144,13 +144,13 @@
 
                         
                         
-                        <!--<li><a href="/SIALSS_MULTI/asf/asf.jsp?proyecto=2&nombre=Michoacan">ASF</a></li>
-                        <li><a href="/SIALSS_MULTI/javascript:void(0)">Documentación</a>
+                        <!--<li><a href="/SIALSS_MULTI/asf/asf.jsp?proyecto=2&nombre=Michoacan">ASF(APAGADO)</a></li>
+                        <li><a href="/SIALSS_MULTI/javascript:void(0)">Documentación(APAGADO)</a>
                             <ul class="nav" style="background-color: white; border: 1px solid #E7E7E7; ">
-                                <li><a href=" http: //187.176.10.53:3000/#/healthRecords/2504" style="color:black;">Medicamentos</a></li>
-                                <li><a href=" http: //187.176.10.53:3000/#/healthRecords/2505" style="color:black;">Material de curación</a></li>
-                                <li><a href=" http: //187.176.10.53:3000/#/certificates" style="color:black;">Certificados</a></li>
-                                <li><a href=" http: //187.176.10.53:3000/#/devices" style="color:black;">Dispositivos Exentos</a></li>
+                                <li><a href=" http: //187.176.10.53:3000/#/healthRecords/2504" style="color:black;">Medicamentos(APAGADO)</a></li>
+                                <li><a href=" http: //187.176.10.53:3000/#/healthRecords/2505" style="color:black;">Material de curación(APAGADO)</a></li>
+                                <li><a href=" http: //187.176.10.53:3000/#/certificates" style="color:black;">Certificados(APAGADO)</a></li>
+                                <li><a href=" http: //187.176.10.53:3000/#/devices" style="color:black;">Dispositivos Exentos(APAGADO)</a></li>
                             </ul>
                         </li>-->
                     </ul>
@@ -227,7 +227,7 @@
                        <li><a href="#"  onclick="window.open('/SIALSS_MULTI/modula/reabastecerModula.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Modula - Max - Min</a></li>
                         -->
                         <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/hh/insumoNuevoRedist.jsp">Redistribución HH</a></li>    
+                        <!--<li><a href="/SIALSS_MULTI/hh/insumoNuevoRedist.jsp">Redistribución HH</a></li>  -->  
                         <li class="divider"></li>
                         <li><a href="/SIALSS_MULTI/hh/ubicacionesConsultas.jsp">Ubicaciones</a></li>
                        
@@ -289,7 +289,7 @@
                          <li><a href="#"  onclick="window.open('/SIALSS_MULTI/ordenesCompra.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Órdenes de Compras</a></li>
                         <li><a href="/SIALSS_MULTI/ordenesCompra/BajaOrdenCerrada.jsp">OC ENTREGADAS</a></li>
                        <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/hh/insumoNuevoRedist.jsp">Redistribución HH</a></li>
+                       <!--<li><a href="/SIALSS_MULTI/hh/insumoNuevoRedist.jsp">Redistribución HH</a></li>  -->  
                         <li><a href="#" onclick="window.open('/SIALSS_MULTI/reimpresion.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Reimpresión de Remisiones</a></li>
                        <li class="divider"></li>
                         <li><a href="#"  onclick="window.open('/SIALSS_MULTI/semaforo.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Semaforización</a></li>
@@ -351,8 +351,8 @@
                         <li><a href="/SIALSS_MULTI/hh/compraAuto3.jsp">Entrada Automática ORI</a></li>
                         <li><a href="/SIALSS_MULTI/captura.jsp">Entrada Manual</a></li>
                         <li><a href="/SIALSS_MULTI/hh/ExistenciaProyecto.jsp">Existencias por Proyecto</a></li>
-                        <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/Marbetes/genMarbete.jsp">Generar Marbetes Surtido</a></li>
+                        
+                        <!--<li><a href="/SIALSS_MULTI/Marbetes/genMarbete.jsp">Generar Marbetes Surtido</a></li>-->
                         <li class="divider"></li>
                         <li><a href="/SIALSS_MULTI/kardex/kardex.jsp">Kardex Claves</a></li>
                         <li><a href="/SIALSS_MULTI/kardex/kardexPorDia.jsp">Kardex por día</a></li>
@@ -393,7 +393,8 @@
                         <li><a href="/SIALSS_MULTI/kardex/kardex.jsp">Kardex Claves</a></li>
                         <li><a href="/SIALSS_MULTI/kardex/kardexPorDia.jsp">Kardex por día</a></li>
                         <li><a href="/SIALSS_MULTI/marbete.jsp">Marbete Manual</a></li>
-                        <li><a href="/SIALSS_MULTI/Marbetes/genMarbete.jsp">Generar Marbetes Surtido</a></li>
+                        
+                        <!--<li><a href="/SIALSS_MULTI/Marbetes/genMarbete.jsp">Generar Marbetes Surtido</a></li>-->
                         <li><a href="/SIALSS_MULTI/hh/ubicacionesConsultas.jsp">Ubicaciones</a></li>
                         <li><a href="/SIALSS_MULTI/hh/ExistenciaProyecto.jsp">Existencias por Proyecto</a></li>
 
@@ -562,7 +563,8 @@
                         <li><a href="/SIALSS_MULTI/hh/ubicacionesConsultasCross.jsp">Ubicaciones</a></li>
                         <!--<li><a href="/SIALSS_MULTI/hh/leerInsRedistClaveCross.jsp">Redistribución HH</a></li>-->
                         <li><a href="/SIALSS_MULTI/marbete.jsp">Marbete Manual</a></li>
-                        <li><a href="/SIALSS_MULTI/Marbetes/genMarbete.jsp">Generar Marbetes Surtido</a></li>
+                        
+                        <!--<li><a href="/SIALSS_MULTI/Marbetes/genMarbete.jsp">Generar Marbetes Surtido</a></li>-->
                         <li><a href="/SIALSS_MULTI/kardex/kardex.jsp">Kardex Claves</a></li>
                         <li><a href="/SIALSS_MULTI/kardex/kardexPorDia.jsp">Kardex por día</a></li>
 
@@ -610,8 +612,9 @@
                         <li><a href="/SIALSS_MULTI/hh/ubicacionesConsultas.jsp">Ubicaciones</a></li>
                         <li><a href="/SIALSS_MULTI/hh/ExistenciaProyecto.jsp">Existencias por Proyecto</a></li>
                         <li><a href="/SIALSS_MULTI/marbete.jsp">Marbete Manual</a></li>
-                        <li><a href="/SIALSS_MULTI/Marbetes/genMarbete.jsp">Generar Marbetes Surtido</a></li>
-                        <li><a href="/SIALSS_MULTI/hh/insumoNuevoRedist.jsp">Redistribución HH</a></li>
+                        
+                        <!--<li><a href="/SIALSS_MULTI/Marbetes/genMarbete.jsp">Generar Marbetes Surtido</a></li>-->
+                         <!--<li><a href="/SIALSS_MULTI/hh/insumoNuevoRedist.jsp">Redistribución HH</a></li>  -->  
                         <li class="divider"></li>
                         <!--
                         <li><a href="#"  onclick="window.open('/SIALSS_MULTI/modula/avisosIngreso.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Modula - Avisos de Ingreso</a></li>
@@ -683,7 +686,8 @@
                         <li><a href="#"  onclick="window.open('/SIALSS_MULTI/kardex/kardex.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Kardex Claves</a></li>
                         <li><a href="/SIALSS_MULTI/kardex/kardexPorDia.jsp">Kardex por día</a></li>
                         <li><a href="/SIALSS_MULTI/marbete.jsp">Marbete Manual</a></li>
-                        <li><a href="/SIALSS_MULTI/Marbetes/genMarbete.jsp">Generar Marbetes Surtido</a></li>
+                        
+                        <!--<li><a href="/SIALSS_MULTI/Marbetes/genMarbete.jsp">Generar Marbetes Surtido</a></li>-->
                         <li><a href="#"  onclick="window.open('/SIALSS_MULTI/hh/ubicacionesConsultas.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Ubicaciones</a></li>
                         <li><a href="/SIALSS_MULTI/hh/ExistenciaProyecto.jsp">Existencias por Proyecto</a></li>
 
@@ -730,7 +734,7 @@
                         <li><a href="/SIALSS_MULTI/hh/ubicacionesConsultas.jsp">Ubicaciones</a></li>
                         <li><a href="/SIALSS_MULTI/hh/ExistenciaProyecto.jsp">Existencias por Proyecto</a></li>
                         <li><a href="/SIALSS_MULTI/marbete.jsp">Marbete Manual</a></li>
-                        <li><a href="/SIALSS_MULTI/hh/insumoNuevoRedist.jsp">Redistribución HH</a></li>
+                      <!--<li><a href="/SIALSS_MULTI/hh/insumoNuevoRedist.jsp">Redistribución HH</a></li>  -->  
 
                     </ul>
                 <li class="dropdown">
@@ -912,7 +916,8 @@
                         <li><a href="#"  onclick="window.open('/SIALSS_MULTI/kardex/kardex.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Kardex Claves</a></li>
                         <li><a href="/SIALSS_MULTI/kardex/kardexPorDia.jsp">Kardex por día</a></li>
                         <li><a href="/SIALSS_MULTI/marbete.jsp">Marbete Manual</a></li>
-                        <li><a href="/SIALSS_MULTI/Marbetes/genMarbete.jsp">Generar Marbetes Surtido</a></li>
+                        
+                        <!--<li><a href="/SIALSS_MULTI/Marbetes/genMarbete.jsp">Generar Marbetes Surtido</a></li>-->
                         <li><a href="#"  onclick="window.open('/SIALSS_MULTI/hh/ubicacionesConsultas.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Ubicaciones</a></li>
                         <li><a href="/SIALSS_MULTI/hh/ExistenciaProyecto.jsp">Existencias por Proyecto</a></li>
                         <!--<li><a href="/SIALSS_MULTI/hh/insumoNuevoRedist.jsp">Redistribución HH</a></li>-->
@@ -988,7 +993,8 @@
                     <ul class="dropdown-menu">
 
                         <li><a href="/SIALSS_MULTI/marbete.jsp">Marbete Manual</a></li>
-                        <li><a href="/SIALSS_MULTI/Marbetes/genMarbete.jsp">Generar Marbetes Surtido</a></li>
+                       
+                        <!--<li><a href="/SIALSS_MULTI/Marbetes/genMarbete.jsp">Generar Marbetes Surtido</a></li>-->
 
                     </ul>
                 </li>
@@ -1011,7 +1017,8 @@
                         <li><a href="/SIALSS_MULTI/hh/ubicacionesConsultas.jsp">Ubicaciones</a></li>
                         <li><a href="/SIALSS_MULTI/hh/ExistenciaProyecto.jsp">Existencias por Proyecto</a></li>
                         <li><a href="/SIALSS_MULTI/marbete.jsp">Marbete Manual</a></li>
-                        <li><a href="/SIALSS_MULTI/Marbetes/genMarbete.jsp">Generar Marbetes Surtido</a></li>
+                       
+                        <!--<li><a href="/SIALSS_MULTI/Marbetes/genMarbete.jsp">Generar Marbetes Surtido</a></li>-->
                         <li><a href="/SIALSS_MULTI/Reporte_incidencia.jsp">Reporte Incidencia Farmacia</a></li>
                         <li class="divider"></li>
                         <li><a href="/SIALSS_MULTI/Almacen/Proximos.jsp">Reporte Proximos a Caducar</a></li>
@@ -1168,11 +1175,11 @@
                         <li><a href="/SIALSS_MULTI/kardex/kardexPorDia.jsp">Kardex por día</a></li>
                         <li><a href="/SIALSS_MULTI/hh/ubicacionesConsultas.jsp">Ubicaciones</a></li>
                         <li><a href="/SIALSS_MULTI/hh/ExistenciaProyecto.jsp">Existencias por Proyecto</a></li>
-                        <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/hh/insumoNuevoRedist.jsp">Redistribución HH</a></li>
+                        <!--<li><a href="/SIALSS_MULTI/hh/insumoNuevoRedist.jsp">Redistribución HH</a></li>  -->  
                         <li class="divider"></li>
                         <li><a href="/SIALSS_MULTI/marbete.jsp">Marbete Manual</a></li>
-                        <li><a href="/SIALSS_MULTI/Marbetes/genMarbete.jsp">Generar Marbetes Surtido</a></li>
+                       
+                        <!--<li><a href="/SIALSS_MULTI/Marbetes/genMarbete.jsp">Generar Marbetes Surtido</a></li>-->
                     </ul>
                 </li>
 
@@ -1208,8 +1215,7 @@
                         <li><a href="/SIALSS_MULTI/kardex/kardexPorDia.jsp">Kardex por día</a></li>
                         <li><a href="/SIALSS_MULTI/hh/ubicacionesConsultas.jsp">Ubicaciones</a></li>
                         <li><a href="/SIALSS_MULTI/hh/ExistenciaProyecto.jsp">Existencias por Proyecto</a></li>
-                        <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/hh/insumoNuevoRedist.jsp">Redistribución HH</a></li>
+                       <!--<li><a href="/SIALSS_MULTI/hh/insumoNuevoRedist.jsp">Redistribución HH</a></li>  -->  
 
                     </ul>
                 </li>
@@ -1259,8 +1265,9 @@
                         <li><a href="/SIALSS_MULTI/hh/ubicacionesConsultas.jsp">Ubicaciones</a></li>
                         <li><a href="/SIALSS_MULTI/hh/ExistenciaProyecto.jsp">Existencias por Proyecto</a></li>
                         <li><a href="/SIALSS_MULTI/marbete.jsp">Marbete Manual</a></li>
-                        <li><a href="/SIALSS_MULTI/Marbetes/genMarbete.jsp">Generar Marbetes Surtido</a></li>
-                        <li><a href="/SIALSS_MULTI/hh/insumoNuevoRedist.jsp">Redistribución HH</a></li>
+                       
+                        <!--<li><a href="/SIALSS_MULTI/Marbetes/genMarbete.jsp">Generar Marbetes Surtido</a></li>-->
+                        <!--<li><a href="/SIALSS_MULTI/hh/insumoNuevoRedist.jsp">Redistribución HH</a></li>  -->  
                         <!--
                         <li class="divider"></li>
                         <li><a href="#"  onclick="window.open('/SIALSS_MULTI/modula/avisosIngreso.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Modula - Avisos de Ingreso</a></li>
@@ -1341,8 +1348,9 @@
                         <li><a href="/SIALSS_MULTI/hh/ubicacionesConsultas.jsp">Ubicaciones</a></li>
                         <li><a href="/SIALSS_MULTI/hh/ExistenciaProyecto.jsp">Existencias por Proyecto</a></li>
                         <li><a href="/SIALSS_MULTI/marbete.jsp">Marbete Manual</a></li>
-                        <li><a href="/SIALSS_MULTI/Marbetes/genMarbete.jsp">Generar Marbetes Surtido</a></li>
-                        <li><a href="/SIALSS_MULTI/hh/insumoNuevoRedist.jsp">Redistribución HH</a></li>
+                       
+                        <!--<li><a href="/SIALSS_MULTI/Marbetes/genMarbete.jsp">Generar Marbetes Surtido</a></li>-->
+                         <!--<li><a href="/SIALSS_MULTI/hh/insumoNuevoRedist.jsp">Redistribución HH</a></li>  -->  
                         <!--
                         <li class="divider"></li>
                         <li><a href="#"  onclick="window.open('/SIALSS_MULTI/modula/avisosIngreso.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Modula - Avisos de Ingreso</a></li>
