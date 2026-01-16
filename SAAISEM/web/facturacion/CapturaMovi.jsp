@@ -107,7 +107,7 @@
 
             <div class="row">
                 <div class="col-sm-12">
-                    <h2>Captura Moviento al Inventario proyecto <%=Desproyecto%></h2>
+                    <h2>Captura Movimiento al Inventario proyecto <%=Desproyecto%></h2>
                 </div>
             </div>
             <hr/>
@@ -130,7 +130,7 @@
                     </div>
                     <div class="col-sm-5">
                         <select class="form-control" name="ClaCli" id="ClaCli">
-                            <option value="">-Seleccione Movimiento-</option>
+                            <option selected disabled>-Seleccione Movimiento-</option>
                             <%
                                 try {
                                     con.conectar();
@@ -209,31 +209,33 @@
                     </div>
                 </div>
                             <table class="table table-condensed table-striped table-bordered table-responsive" id="tablaMovimiento">
-                    <tr>
-                        <td>Clave</td>
-                        <td>Lote</td>
-                        <td>Caducidad</td>
-                        <td>Ubicación</td>
-                        <td>Marca</td>
-                        <td>Cantidad</td>
-                        <td>Remover</td>
-                    </tr>
-                    <%
+                     <thead>
+                        <th class="text-center">Clave</th>
+                        <th class="text-center">Lote</th>
+                        <th class="text-center">Caducidad</th>
+                        <th class="text-center">Ubicación</th>
+                        <th class="text-center">Marca</th>
+                        <th class="text-center">Cantidad</th>
+                        <th class="text-center">Fabricación</th>
+                        <th class="text-center">Remover</th>
+                    </thead>
+                       <%
                         int banBtn = 0;
                         try {
                             con.conectar();
-                            ResultSet rset = con.consulta("SELECT l.F_ClaPro, l.F_ClaLot, DATE_FORMAT(l.F_FecCad, '%d/%m/%Y'), f.F_Cant, l.F_Ubica, f.F_IdFact, mar.F_DesMar, f.F_Id FROM tb_capmovtemp f, tb_lote l, tb_medica m, tb_marca mar WHERE m.F_ClaPro = l.F_ClaPro and l.F_ClaMar = mar.F_ClaMar and f.F_IdLot = l.F_IdLote and F_ClaCli = '" + ClaCli + "' and F_StsFact=3 and F_User='"+usua+"';");
+                            ResultSet rset = con.consulta("SELECT l.F_ClaPro, l.F_ClaLot, DATE_FORMAT(l.F_FecCad, '%d/%m/%Y'), f.F_Cant, l.F_Ubica, f.F_IdFact, mar.F_DesMar, f.F_Id, l.F_FecFab FROM tb_capmovtemp f, tb_lote l, tb_medica m, tb_marca mar WHERE m.F_ClaPro = l.F_ClaPro and l.F_ClaMar = mar.F_ClaMar and f.F_IdLot = l.F_IdLote and F_ClaCli = '" + ClaCli + "' and F_StsFact=3 and F_User='"+usua+"';");
                             while (rset.next()) {
                                 banBtn = 1;
                     %>
                     <tr>
-                        <td><%=rset.getString(1)%></td>
-                        <td><%=rset.getString(2)%></td>
-                        <td><%=rset.getString(3)%></td>
-                        <td><%=rset.getString(5)%></td>
-                        <td><%=rset.getString("F_DesMar")%></td>
-                        <td><%=rset.getString(4)%></td>
-                        <td>
+                        <td class="text-center"><%=rset.getString(1)%></td>
+                        <td class="text-center"><%=rset.getString(2)%></td>
+                        <td class="text-center"><%=rset.getString(3)%></td>
+                        <td class="text-center"><%=rset.getString(5)%></td>
+                        <td class="text-center"><%=rset.getString("F_DesMar")%></td>
+                        <td class="text-center"><%=rset.getString(4)%></td>
+                        <td class="text-center"><%=rset.getString(9)%></td>
+                        <td class="text-center">
                             <button class="btn btn-block btn-info" name="accionEliminarMov" value="<%=rset.getString("F_Id")%>" onclick="return confirm('Seguro que desea eliminar esta clave?')"><span class="glyphicon glyphicon-remove"></span></button>
                         </td>
                     </tr>
@@ -256,6 +258,7 @@
                         <textarea class="form-control" name="obs" id="obs"></textarea>
                     </div>
                 </div>
+                <br>
                 <div class="row">
                     <div class="col-sm-6">
                         <button class="btn btn-block btn-primary" name="accion" value="ConfirmarMovimiento" onclick="return validaRemision()">Confirmar Movimiento</button>

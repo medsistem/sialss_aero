@@ -1694,7 +1694,7 @@ public class FacturacionManual extends HttpServlet {
                         }
 
                         con.insertar("insert into tb_obsmov values ('" + idFact + "','" + Obs + "',0,'', 'ORDINARIO')");
-                        out.println("<script>window.open('reportes/reimpMovimiento.jsp?fol_gnkl=" + idFact + "&Mov=" + F_ClaCli + "&Proyecto=" + proyecto + "','_blank')</script>");
+                        out.println("<script>window.open('reportes/reimpMovimiento.jsp?fol_Mov=" + idFact + "&concepto=" + F_ClaCli + "&proyecto=" + proyecto + "','_blank')</script>");
                         //Finaliza
                         //consql.cierraConexion();
                     }

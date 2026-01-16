@@ -48,11 +48,11 @@
         <link href="../css/dataTables.bootstrap.css" rel="stylesheet" type="text/css" >
         <link href="../css/select2.css" rel="stylesheet" type="text/css"/>
         <!---->
-        <title>SIALSS IMSS</title>
+        <title>SIALSS_MULTI</title>
     </head>
     <body onload="muestraCalendario()" >
         <div class="container">
-            <h1>SIALSS IMSS</h1>
+            <h1>SIALSS_MULTI</h1>
             <h4>SISTEMA INTEGRAL DE ADMINISTRACIÓN Y LOGÍSTICA PARA SERVICIOS DE SALUD</h4>
             <hr/>
 
@@ -67,24 +67,6 @@
                                 <label for="Clave" class="col-xs-2 control-label">Clave*</label>
                                 <div class="col-xs-2">
                                     <input type="text" class="form-control" id="clave" name="clave" placeholder="Clave" value="<%=clave%>" onKeyPress="return tabular(event, this)" readonly >
-                               
-                                   <!--select id="clave" name="clave" >
-                                       <option value="< %=clave%>" disabled>< %=clave%></option>                                    
-                                        < %
-                                            try {
-                                                con.conectar();
-                                                ResultSet rset = con.consulta("SELECT F_ClaPro FROM tb_medica;");
-                                                while (rset.next()) {
-                                        %>
-                                        <option value="< %=rset.getString(1)%>">< %=rset.getString(1)%></option>                                        
-                                        < %
-                                                }
-                                                con.cierraConexion();
-                                            } catch (Exception e) {
-                                                out.println(e.getMessage());
-                                            }
-                                        %>
-                                    </select-->
                                 </div>
                                 <label for="Lote" class="col-xs-1 control-label">Lote*</label>
                                 <div class="col-xs-3">

@@ -1,16 +1,44 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="factura" language="groovy" pageWidth="612" pageHeight="792" columnWidth="572" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="1d36d56d-e705-43d8-bec6-461dd4e714a4">
 	<property name="ireport.zoom" value="2.253944402704733"/>
-	<property name="ireport.x" value="127"/>
+	<property name="ireport.x" value="0"/>
 	<property name="ireport.y" value="0"/>
 	<parameter name="Folfact" class="java.lang.String">
 		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
 	</parameter>
-	<parameter name="fecha" class="java.lang.String"/>
-	<parameter name="concepto" class="java.lang.String"/>
+	<parameter name="Mov" class="java.lang.String"/>
+	<parameter name="proyecto" class="java.lang.String"/>
 	<queryString>
-		<![CDATA[SELECT CONCAT("Documento [ ",M.F_DocMov," ]") AS F_ClaDoc,CONCAT("Fecha [ ",DATE_FORMAT(M.F_FecMov,'%d/%m/%Y')," ]") AS F_FecEnt, CONCAT("[ ",M.F_ConMov," ] ",C.F_DesCon) AS F_NomCli ,L.F_ClaPro,MD.F_DesPro,FORMAT(SUM(M.F_CantMov),0) AS F_CantSur,FORMAT(M.F_CostMov,2) AS F_Costo,FORMAT(M.F_TotMov,2) AS F_Monto,F_ClaLot, date_format(F_FecCad,'%d/%m/%Y') AS F_FecCad,O.F_Obser FROM tb_movinv m INNER JOIN tb_lote l on m.F_ProMov=l.F_ClaPro AND m.F_LotMov=l.F_FolLot AND m.F_UbiMov=l.F_Ubica INNER JOIN tb_coninv C ON M.F_ConMov=C.F_IdCon INNER JOIN tb_medica MD ON M.F_ProMov=MD.F_ClaPro LEFT JOIN tb_obsmov O ON M.F_DocMov=O.F_IdFact  WHERE F_DocMov=$P{Folfact} AND F_FecMov=$P{fecha} AND F_ConMov=$P{concepto}
-GROUP BY l.F_ClaLot ORDER BY m.F_ProMov]]>
+		<![CDATA[SELECT
+	CONCAT( "Documento [ ", M.F_DocMov, " ]" ) AS F_ClaDoc,
+	CONCAT( "Fecha [ ", DATE_FORMAT( M.F_FecMov, '%d/%m/%Y' ), " ]" ) AS F_FecEnt, CONCAT( "[ ", M.F_ConMov, " ] ", C.F_DesCon ) AS F_NomCli,
+	L.F_ClaPro,
+	MD.F_DesPro,
+	FORMAT( M.F_CantMov, 0 ) AS F_CantSur,
+	FORMAT( M.F_CostMov, 2 ) AS F_Costo,
+	FORMAT( M.F_TotMov, 2 ) AS F_Monto,
+	F_ClaLot,
+	date_format( l.F_FecCad, '%d/%m/%Y' ) AS F_FecCad,
+	O.F_Obser,
+date_format( l.F_FecFab, '%d/%m/%Y' ) AS F_FecFab,
+mr.F_DesMar
+FROM
+	tb_movinv m
+	INNER JOIN tb_lote l ON m.F_ProMov = l.F_ClaPro
+	AND m.F_LotMov = l.F_FolLot
+	AND m.F_UbiMov = l.F_Ubica
+	INNER JOIN tb_coninv C ON M.F_ConMov = C.F_IdCon
+	INNER JOIN tb_medica MD ON M.F_ProMov = MD.F_ClaPro
+	LEFT JOIN tb_obsmov O ON M.F_DocMov = O.F_IdFact
+	INNER JOIN tb_marca mr ON l.F_ClaMar = mr.F_ClaMar
+WHERE
+	F_DocMov = $P{Folfact}
+	AND F_ConMov = $P{Mov}
+	AND F_Proyecto = $P{proyecto}
+GROUP BY
+	O.F_IdFact,
+	m.F_ProMov,
+	l.F_ClaLot;]]>
 	</queryString>
 	<field name="F_ClaDoc" class="java.lang.String"/>
 	<field name="F_FecEnt" class="java.lang.String"/>
@@ -31,6 +59,8 @@ GROUP BY l.F_ClaLot ORDER BY m.F_ProMov]]>
 	<field name="F_Obser" class="java.lang.String">
 		<fieldDescription><![CDATA[]]></fieldDescription>
 	</field>
+	<field name="F_FecFab" class="java.lang.String"/>
+	<field name="F_DesMar" class="java.lang.String"/>
 	<background>
 		<band/>
 	</background>
@@ -41,7 +71,7 @@ GROUP BY l.F_ClaLot ORDER BY m.F_ProMov]]>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial" isBold="true"/>
 				</textElement>
-				<text><![CDATA[SIALSS]]></text>
+				<text><![CDATA[SIALSS dev]]></text>
 			</staticText>
 			<staticText>
 				<reportElement uuid="83580f10-239f-4474-871d-820c698eb6c9" x="90" y="-60" width="198" height="20"/>
@@ -64,12 +94,6 @@ GROUP BY l.F_ClaLot ORDER BY m.F_ProMov]]>
 				</textElement>
 				<text><![CDATA[Documento Movimiento al Inventario]]></text>
 			</staticText>
-			<line>
-				<reportElement uuid="940e8add-a502-4690-9b7b-b6e9f03c2bfd" x="0" y="46" width="572" height="1"/>
-				<graphicElement>
-					<pen lineWidth="0.25"/>
-				</graphicElement>
-			</line>
 			<textField>
 				<reportElement uuid="6f36e6e4-70ab-4b66-b3da-caaf3fd5ba47" x="145" y="30" width="273" height="14"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
@@ -78,23 +102,26 @@ GROUP BY l.F_ClaLot ORDER BY m.F_ProMov]]>
 				<textFieldExpression><![CDATA[$F{F_FecEnt}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement uuid="b40b3b97-ec17-4621-be85-eb1ee0fcb023" x="0" y="47" width="80" height="14"/>
+				<reportElement uuid="b40b3b97-ec17-4621-be85-eb1ee0fcb023" x="64" y="46" width="81" height="14"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Arial" size="7"/>
+					<paragraph leftIndent="1"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{F_ClaDoc}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement uuid="df98ec4c-73c4-4a39-8862-3ff9a67e1e42" x="0" y="61" width="227" height="10"/>
-				<textElement>
+				<reportElement uuid="df98ec4c-73c4-4a39-8862-3ff9a67e1e42" x="64" y="60" width="507" height="13" isPrintWhenDetailOverflows="true"/>
+				<textElement verticalAlignment="Middle">
 					<font fontName="Arial" size="6"/>
+					<paragraph leftIndent="2"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{F_Obser}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement uuid="50121826-4182-47bf-a629-411ffbbbddb6" x="80" y="47" width="391" height="14"/>
+				<reportElement uuid="50121826-4182-47bf-a629-411ffbbbddb6" x="220" y="46" width="351" height="14"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Arial" size="7"/>
+					<paragraph leftIndent="1"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{F_NomCli}]]></textFieldExpression>
 			</textField>
@@ -122,118 +149,171 @@ GROUP BY l.F_ClaLot ORDER BY m.F_ProMov]]>
 				<reportElement uuid="5b6aa15d-34b2-4023-abee-3280ab4ec1a8" x="0" y="0" width="80" height="44"/>
 				<imageExpression><![CDATA["image/sialss.png"]]></imageExpression>
 			</image>
+			<staticText>
+				<reportElement uuid="16971a04-fc1a-4aa0-a9d5-bdb89cf47b24" x="0" y="60" width="64" height="14"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[Comentarios:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="3246dac3-5ebb-4ab9-af4a-b00207f21f05" x="0" y="46" width="64" height="14"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[No. Documento:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="7b9d1301-8277-4fe8-b09d-e6ae75f3d943" x="145" y="46" width="75" height="14"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[Tipo de Movimiento:]]></text>
+			</staticText>
 		</band>
 	</pageHeader>
 	<columnHeader>
-		<band height="17">
-			<staticText>
-				<reportElement uuid="3a65b5d0-d6b7-4996-9dff-621e0d180045" x="0" y="1" width="64" height="11"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" size="6"/>
-				</textElement>
-				<text><![CDATA[Clave]]></text>
-			</staticText>
+		<band height="14">
 			<line>
-				<reportElement uuid="3ea387a8-1af0-4f44-8913-b916ef8fd97f" x="0" y="15" width="572" height="1"/>
+				<reportElement uuid="3ea387a8-1af0-4f44-8913-b916ef8fd97f" x="0" y="13" width="572" height="1"/>
 				<graphicElement>
 					<pen lineWidth="0.25"/>
 				</graphicElement>
 			</line>
 			<staticText>
-				<reportElement uuid="ceec9380-762b-4b34-94bf-c8c458c6a69c" x="64" y="0" width="240" height="12"/>
+				<reportElement uuid="5dc819f2-d561-43ad-9385-48a44c436fc0" x="267" y="1" width="105" height="12"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" size="6"/>
+					<font fontName="Arial" size="8" isBold="true"/>
 				</textElement>
-				<text><![CDATA[Descripción]]></text>
+				<text><![CDATA[Marca]]></text>
 			</staticText>
 			<staticText>
-				<reportElement uuid="a7e9d7aa-21b6-4747-9a43-c14469950920" x="304" y="1" width="41" height="11"/>
+				<reportElement uuid="ba112335-bfde-4f9f-8856-d277d220d183" x="188" y="1" width="79" height="12"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" size="6"/>
+					<font fontName="Arial" size="8" isBold="true"/>
 				</textElement>
-				<text><![CDATA[Cantidad]]></text>
+				<text><![CDATA[Fecha de Caducidad]]></text>
 			</staticText>
 			<staticText>
-				<reportElement uuid="c86f6916-2d63-48fe-a432-cd5e39c3029a" x="345" y="1" width="49" height="11"/>
+				<reportElement uuid="adc6893f-2edc-43b7-a2cf-011a17c9201c" x="372" y="1" width="92" height="12"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" size="6"/>
+					<font fontName="Arial" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Fecha de Fabricación]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="2645fb6c-bd88-4995-8c6c-4ce054fe0101" x="0" y="1" width="90" height="12"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Clave]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="476ff044-6bae-4919-8bf5-24aa6265034d" x="505" y="1" width="34" height="12"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Costo]]></text>
 			</staticText>
 			<staticText>
-				<reportElement uuid="030173f7-5030-431f-bf57-fe3e673077d9" x="394" y="1" width="41" height="11"/>
+				<reportElement uuid="7802a61b-e2cc-408e-a1a1-48c804cc9471" x="464" y="1" width="41" height="12"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" size="6"/>
+					<font fontName="Arial" size="8" isBold="true"/>
 				</textElement>
-				<text><![CDATA[Importe]]></text>
+				<text><![CDATA[Cantidad]]></text>
 			</staticText>
 			<staticText>
-				<reportElement uuid="9f89caae-01b2-4eaa-b2fc-48278e79c824" x="435" y="1" width="60" height="11"/>
+				<reportElement uuid="ad9c627c-a807-4444-9b41-a98192951369" x="90" y="1" width="98" height="12"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" size="6"/>
+					<font fontName="Arial" size="8" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Lote]]></text>
 			</staticText>
 			<staticText>
-				<reportElement uuid="1366ab2f-a92f-42d4-b0a0-dfffe10d78e8" x="495" y="1" width="76" height="11"/>
+				<reportElement uuid="9d2f925d-5f9b-46d7-ac3c-668f425d19d7" x="539" y="1" width="33" height="12"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" size="6"/>
+					<font fontName="Arial" size="8" isBold="true"/>
 				</textElement>
-				<text><![CDATA[Fecha de Caducidad]]></text>
+				<text><![CDATA[Importe]]></text>
 			</staticText>
 		</band>
 	</columnHeader>
 	<detail>
-		<band height="13">
-			<textField>
-				<reportElement uuid="8e8c58ef-7e73-49f6-bfe4-1c134630e138" x="0" y="2" width="64" height="11"/>
-				<textElement verticalAlignment="Middle">
-					<font fontName="Arial" size="6"/>
+		<band height="37">
+			<staticText>
+				<reportElement uuid="fc7fd153-2aa9-4a74-9b29-334d7aa50a7f" x="0" y="13" width="76" height="23"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{F_ClaPro}]]></textFieldExpression>
-			</textField>
+				<text><![CDATA[Descripción]]></text>
+			</staticText>
 			<textField>
-				<reportElement uuid="5651ab7a-c740-4f3f-9573-3c3fd4456c26" x="64" y="2" width="240" height="11"/>
-				<textElement verticalAlignment="Middle">
-					<font fontName="Arial" size="6"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{F_DesPro}]]></textFieldExpression>
-			</textField>
-			<textField>
-				<reportElement uuid="329f7d5f-4905-4824-a996-339fee0f0d31" x="304" y="2" width="41" height="11"/>
+				<reportElement uuid="93b61aa7-88d3-4aec-88e8-ed49f012c1b7" x="267" y="1" width="105" height="12"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial" size="6"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{F_CantSur}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{F_DesMar}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement uuid="c4b8a489-9226-4bff-ae46-ed1eb5597b38" x="345" y="2" width="49" height="11"/>
+				<reportElement uuid="6a9b7bf3-befb-4e8d-867e-12d93e2b88db" x="188" y="1" width="79" height="12"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{F_FecCad}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="d19fb4ef-d4fd-4e0e-beab-d4b997be6ac4" x="505" y="1" width="34" height="12"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial" size="6"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{F_Costo}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement uuid="28d753f5-8330-4247-95f9-59ecf6fc6fc3" x="394" y="2" width="41" height="11"/>
+				<reportElement uuid="dc36ab1a-39a4-4b64-b20e-ee22e8e816a3" x="0" y="1" width="90" height="12"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial" size="6"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{F_Monto}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{F_ClaPro}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement uuid="61da94fb-b2ba-4a9e-aa11-9cd716673957" x="435" y="2" width="60" height="11"/>
+				<reportElement uuid="9028dfd8-72d1-4d5d-835c-3b2e26ae033c" x="76" y="13" width="495" height="23" isPrintWhenDetailOverflows="true"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="6"/>
+					<paragraph leftIndent="2"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{F_DesPro}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="1862cf16-b4e4-43ec-8b1f-a4b2b7fb07d8" x="90" y="1" width="98" height="12"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial" size="6"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{F_ClaLot}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement uuid="512112d1-907a-4517-8891-c9d6871c07f0" x="495" y="2" width="76" height="11"/>
+				<reportElement uuid="0fa7ad7d-5d4d-445b-8f7c-90e689c1519d" x="464" y="1" width="41" height="12"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial" size="6"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{F_FecCad}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{F_CantSur}]]></textFieldExpression>
 			</textField>
+			<textField>
+				<reportElement uuid="c7f5cbab-611d-41da-9afd-2c7a67991099" x="539" y="1" width="32" height="12"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{F_Monto}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="bd2e0099-7922-4a2a-ab07-9e750222ceea" x="372" y="1" width="92" height="12"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{F_FecFab}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement uuid="538b255a-2cc2-4606-b8e9-0f731699e5c2" x="0" y="36" width="571" height="1"/>
+			</line>
 		</band>
 	</detail>
 	<pageFooter>
@@ -267,7 +347,4 @@ GROUP BY l.F_ClaLot ORDER BY m.F_ProMov]]>
 			</line>
 		</band>
 	</pageFooter>
-	<summary>
-		<band height="21"/>
-	</summary>
 </jasperReport>

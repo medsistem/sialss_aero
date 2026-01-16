@@ -52,7 +52,7 @@
         <script src="${pageContext.request.contextPath}/ValidaPass/script.js"></script>
         <link href="${pageContext.request.contextPath}/css/select2.css" rel="stylesheet" type="text/css"/>
         <link href="${pageContext.request.contextPath}/css/bootstrap-switch.css" rel="stylesheet" type="text/css"/>
-        <title>MEDALFA</title>
+        <title>SIALSS_MULTI</title>
     </head>
     <body>
         <div class="container">
