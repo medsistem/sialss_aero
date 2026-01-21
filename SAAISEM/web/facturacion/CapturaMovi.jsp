@@ -1,9 +1,3 @@
-<%-- 
-    Document   : generaTransferencias
-    Created on : 20/04/2015, 04:43:45 PM
-    Author     : Americo
---%>
-
 
 <%@page import="java.util.Date"%>
 <%@page import="java.sql.ResultSet"%>
@@ -24,10 +18,10 @@
         response.sendRedirect("index.jsp");
     }
     ConectionDB con = new ConectionDB();
-    
-    String ClaCli = "", FechaEnt = "", ClaPro = "", DesPro = "", Desproyecto="";
+
+    String ClaCli = "", FechaEnt = "", ClaPro = "", DesPro = "", Desproyecto = "";
     int Proyecto = 0, UbicaModu = 0;
-    
+
     try {
         ClaCli = (String) sesion.getAttribute("ClaCliFM");
         FechaEnt = (String) sesion.getAttribute("FechaEntFM");
@@ -36,7 +30,7 @@
     } catch (Exception e) {
         System.out.println(e);
     }
-    
+
     if (ClaCli == null) {
         ClaCli = "";
     }
@@ -60,8 +54,8 @@
             Proyecto = UbiMod.getInt(2);
             Desproyecto = UbiMod.getString(3);
         }
-        
-        ResultSet rset = con.consulta("select F_IdFact, F_StsFact, F_ClaCli, F_FecEnt from tb_capmovtemp WHERE F_User='"+usua+"' AND F_StsFact='3';");
+
+        ResultSet rset = con.consulta("select F_IdFact, F_StsFact, F_ClaCli, F_FecEnt from tb_capmovtemp WHERE F_User='" + usua + "' AND F_StsFact='3';");
         try {
             rset.last();
             //while (rset.next()) {
@@ -79,13 +73,15 @@
         if (request.getParameter("accion").equals("nuevoFolio")) {
             sesion.setAttribute("F_IndFolMov", fact.dameIndMov() + "");
             F_IndFolMov = (String) sesion.getAttribute("F_IndFolMov");
-            System.out.println("Ind: "+F_IndFolMov);
+            System.out.println("Ind: " + F_IndFolMov);
+             ClaCli = "";
+             FechaEnt = "";
         }
         con.cierraConexion();
     } catch (Exception e) {
         System.out.println(e);
     }
-   
+
 %>
 <html>
     <head>
@@ -93,12 +89,14 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <!-- Estilos CSS -->
         <link href="../css/bootstrap.css" rel="stylesheet">
-        <link rel="stylesheet" href="../css/cupertino/jquery-ui-1.10.3.custom.css" />
-        <link href="../css/navbar-fixed-top.css" rel="stylesheet">
+        <link href="../css/cupertino/jquery-ui-1.10.3.custom.css" rel="stylesheet" />
+        <link href="../css/dataTables.bootstrap.css" rel="stylesheet" type="text/css"/>
+        <link href="../css/jquery.dataTables.css" rel="stylesheet" type="text/css"/>
+       <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
         <!---->
         <title>SIALSS_MULTI</title>
     </head>
-    <body onLoad="foco();">
+    <body ">
         <div class="container">
             <h1>SIALSS_MULTI</h1>
             <h4>Módulo - Sistema de Administración de Almacenes (SAA)</h4>
@@ -111,13 +109,13 @@
                 </div>
             </div>
             <hr/>
-            <%                
+            <%
                 if (F_IndFolMov == null) {
             %>
             <form action="CapturaMovi.jsp" method="post">
                 <button class="btn btn-block btn-primary" name="accion" value="nuevoFolio">Nuevo Folio</button>
             </form>
-            <%    
+            <%
             } else {
             %>
             <form action="../FacturacionManual" method="post" name="formulario1" id="formulario1">
@@ -198,75 +196,80 @@
                                 <h4>Ingresé Cantidad:</h4>
                             </div>
                             <div class="col-sm-2">
-                                <input class="form-control" name="Cantidad" id="Cantidad" onKeyPress="return justNumbers(event);"/>
+                                <input class="form-control" type="number" min="1" max="1000" maxlength="4" minlength="1" name="Cantidad" id="Cantidad" onKeyPress="return justNumbers(event);"/>
                             </div>
                             <div class="col-sm-2">
                                 <button class="btn btn-block btn-info" name="accion" value="SeleccionaLoteTMovi" onclick="return validaSeleccionar();">Seleccionar</button>
                             </div>
                         </div>
-                        
+
 
                     </div>
                 </div>
-                            <table class="table table-condensed table-striped table-bordered table-responsive" id="tablaMovimiento">
-                     <thead>
-                        <th class="text-center">Clave</th>
-                        <th class="text-center">Lote</th>
-                        <th class="text-center">Caducidad</th>
-                        <th class="text-center">Ubicación</th>
-                        <th class="text-center">Marca</th>
-                        <th class="text-center">Cantidad</th>
-                        <th class="text-center">Fabricación</th>
-                        <th class="text-center">Remover</th>
-                    </thead>
-                       <%
-                        int banBtn = 0;
-                        try {
-                            con.conectar();
-                            ResultSet rset = con.consulta("SELECT l.F_ClaPro, l.F_ClaLot, DATE_FORMAT(l.F_FecCad, '%d/%m/%Y'), f.F_Cant, l.F_Ubica, f.F_IdFact, mar.F_DesMar, f.F_Id, l.F_FecFab FROM tb_capmovtemp f, tb_lote l, tb_medica m, tb_marca mar WHERE m.F_ClaPro = l.F_ClaPro and l.F_ClaMar = mar.F_ClaMar and f.F_IdLot = l.F_IdLote and F_ClaCli = '" + ClaCli + "' and F_StsFact=3 and F_User='"+usua+"';");
-                            while (rset.next()) {
-                                banBtn = 1;
-                    %>
-                    <tr>
-                        <td class="text-center"><%=rset.getString(1)%></td>
-                        <td class="text-center"><%=rset.getString(2)%></td>
-                        <td class="text-center"><%=rset.getString(3)%></td>
-                        <td class="text-center"><%=rset.getString(5)%></td>
-                        <td class="text-center"><%=rset.getString("F_DesMar")%></td>
-                        <td class="text-center"><%=rset.getString(4)%></td>
-                        <td class="text-center"><%=rset.getString(9)%></td>
-                        <td class="text-center">
-                            <button class="btn btn-block btn-info" name="accionEliminarMov" value="<%=rset.getString("F_Id")%>" onclick="return confirm('Seguro que desea eliminar esta clave?')"><span class="glyphicon glyphicon-remove"></span></button>
-                        </td>
-                    </tr>
+                <div class="panel panel-body">
+                    <div class="panel panel-info">
+                        <table class="table table-condensed table-striped table-bordered table-responsive" id="tablaMovimiento">
+                            <thead>
+                            <th class="text-center">Clave</th>
+                            <th class="text-center">Lote</th>
+                            <th class="text-center">Caducidad</th>
+                            <th class="text-center">Ubicación</th>
+                            <th class="text-center">Marca</th>
+                            <th class="text-center">Cantidad</th>
+                            <th class="text-center">Fabricación</th>
+                            <th class="text-center">Remover</th>
+                            </thead>
+                            <%
+                                int banBtn = 0;
+                                try {
+                                    con.conectar();
+                                    ResultSet rset = con.consulta("SELECT l.F_ClaPro, l.F_ClaLot, DATE_FORMAT(l.F_FecCad, '%d/%m/%Y'), f.F_Cant, l.F_Ubica, f.F_IdFact, mar.F_DesMar, f.F_Id, l.F_FecFab FROM tb_capmovtemp f, tb_lote l, tb_medica m, tb_marca mar WHERE m.F_ClaPro = l.F_ClaPro and l.F_ClaMar = mar.F_ClaMar and f.F_IdLot = l.F_IdLote and F_ClaCli = '" + ClaCli + "' and F_StsFact=3 and F_User='" + usua + "';");
+                                    while (rset.next()) {
+                                        banBtn = 1;
+                            %>
+                            <tr>
+                                <td class="text-center"><%=rset.getString(1)%></td>
+                                <td class="text-center"><%=rset.getString(2)%></td>
+                                <td class="text-center"><%=rset.getString(3)%></td>
+                                <td class="text-center"><%=rset.getString(5)%></td>
+                                <td class="text-center"><%=rset.getString("F_DesMar")%></td>
+                                <td class="text-center"><%=rset.getString(4)%></td>
+                                <td class="text-center"><%=rset.getString(9)%></td>
+                                <td class="text-center">
+                                    <button class="btn btn-block btn-info" name="accionEliminarMov" value="<%=rset.getString("F_Id")%>" onclick="return confirm('Seguro que desea eliminar esta clave?')"><span class="glyphicon glyphicon-remove"></span></button>
+                                </td>
+                            </tr>
+                            <%
+                                    }
+                                    con.cierraConexion();
+                                } catch (Exception e) {
+                                    out.println(e.getMessage());
+                                }
+                            %>
+                        </table>
+                    </div>
+                    <br>
                     <%
-                            }
-                            con.cierraConexion();
-                        } catch (Exception e) {
-                            out.println(e.getMessage());
-                        }
+                        if (banBtn == 1) {
                     %>
-                </table>
-                <%
-                    if (banBtn == 1) {
-                %>
-                <div class="row">
-                    <h4 class="col-sm-2">
-                        Observaciones:
-                    </h4>
-                    <div class="col-sm-10">
-                        <textarea class="form-control" name="obs" id="obs"></textarea>
+                    <div class="row">
+                        <h4 class="col-sm-2">
+                            Observaciones:
+                        </h4>
+                        <div class="col-sm-10">
+                            <textarea class="form-control" name="obs" id="obs"></textarea>
+                        </div>
                     </div>
-                </div>
-                <br>
-                <div class="row">
-                    <div class="col-sm-6">
-                        <button class="btn btn-block btn-primary" name="accion" value="ConfirmarMovimiento" onclick="return validaRemision()">Confirmar Movimiento</button>
+                    <br>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <button class="btn btn-block btn-primary" name="accion" value="ConfirmarMovimiento" onclick="return validaRemision()">Confirmar Movimiento</button>
+                        </div>
+                        <div class="col-sm-6">
+                            <button class="btn btn-block btn-info" name="accion" value="CancelarMovimiento" onclick="return confirm('Seguro de CANCELAR?')">Cancelar Movimiento</button>
+                        </div>
                     </div>
-                    <div class="col-sm-6">
-                        <button class="btn btn-block btn-info" name="accion" value="CancelarMovimiento" onclick="return confirm('Seguro de CANCELAR?')">Cancelar Movimiento</button>
-                    </div>
-                </div>
+                </div>   
                 <%
                     }
                 %>
@@ -280,95 +283,14 @@
     ================================================== -->
         <!-- Se coloca al final del documento para que cargue mas rapido -->
         <!-- Se debe de seguir ese orden al momento de llamar los JS -->
-        <script src="../js/jquery-1.9.1.js"></script>
+        <script src="../js/jquery-1.9.1.js" type="text/javascript"></script>
         <script src="../js/bootstrap.js"></script>
         <script src="../js/jquery-ui-1.10.3.custom.js"></script>
         <script src="../js/funcIngresos.js"></script>
-        <script>
-                            function justNumbers(e)
-                            {
-                                var keynum = window.event ? window.event.keyCode : e.which;
-                                if ((keynum === 8) || (keynum === 46))
-                                    return true;
-                                return /\d/.test(String.fromCharCode(keynum));
-                            }
-                            
-                            function cambiaLoteCadu(elemento) {
-                                var indice = elemento.selectedIndex;
-                                document.getElementById('SelectCadu').selectedIndex = indice;
-                            }
-                            
-                            function validaBuscar() {
-                                var Unidad = document.getElementById('ClaCli').value;
-                                if (Unidad === "") {
-                                    alert('Seleccione Movimiento');
-                                    return false;
-                                }
-                                
-                                var FechaEnt = document.getElementById('FechaEnt').value;
-                                if (FechaEnt === "") {
-                                    alert('Seleccione Fecha de Entrega');
-                                    return false;
-                                }
-                                var clave = document.getElementById('ClaPro').value;
-                                if (clave === "") {
-                                    alert('Escriba una Clave');
-                                    return false;
-                                }
-                            }
-                            
-                            
-                            function validaSeleccionar() {
-                                var DesSel = document.getElementById('DesSel').value;
-                                if (DesSel === "") {
-                                    alert('Favor de Capturar Toda la información');
-                                    return false;
-                                }
-                                var cantidad = document.getElementById('Cantidad').value;
-                                if (cantidad === "") {
-                                    alert('Escriba una cantidad');
-                                    return false;
-                                }
-                                
-                            }
-                            
-                            
-       function foco() {
-                        document.formulario1.ClaPro.focus();
-                        var ClaveSel = document.formulario1.ClaveSel.value;
-                        if (ClaveSel !== "") {
-                            document.formulario1.Cantidad.focus();
-                            window.scrollTo(0, 380);
-                        }else{
-                            document.formulario1.ClaPro.focus();
-                        }
-                        
-                    }
-                            
-    function validaRemision() {
-            var confirmacion = confirm('Seguro que desea generar');
-            var obs = $('#obs').val();
-            if (confirmacion === true) {
-                if(obs !=""){
-                $('#btnGeneraFolio').prop('disabled', true);                
-                return true;
-                }else{
-                    alert("Favor de agregar Observación");
-                    return false;
-                }
-            } else {
-                return false;
-            }
-        }
-        
-        $(document).ready(function () {
-                $('#tablaMovimiento').dataTable();
-            });
-        
-        
-        </script>
-        
-        
+        <script src="../js/asf/jquery.dataTables.js" type="text/javascript"></script>
+        <script src="../js/capturamovi/capturamovi.js" type="text/javascript"></script>
+
+
     </body>
 
 </html>

@@ -33,7 +33,6 @@
         <link href="css/bootstrap.css" rel="stylesheet">
         <link href="css/datepicker3.css" rel="stylesheet">
         <link rel="stylesheet" href="css/cupertino/jquery-ui-1.10.3.custom.css" />
-        <link href="css/navbar-fixed-top.css" rel="stylesheet">
         <link href="css/sweetalert.css" rel="stylesheet" type="text/css"/>
         
         <!--<link href="css/navbar-fixed-top.css" rel="stylesheet">
@@ -108,7 +107,7 @@
         <!-- Se debe de seguir ese orden al momento de llamar los JS -->
         <script src="js/jquery-1.9.1.js"></script>
         <script src="js/bootstrap.js"></script>
-        <script src="js/jquery-ui-1.10.3.custom.js"></script
+        <script src="js/jquery-ui-1.10.3.custom.js"></script>
         <%
         String message = (String) sesion.getAttribute("mensaje");
         if (message != null) {

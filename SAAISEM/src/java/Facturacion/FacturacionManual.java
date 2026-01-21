@@ -177,8 +177,9 @@ public class FacturacionManual extends HttpServlet {
                 out.println("<script>alert('Clave Eliminada Correctamente')</script>");
                 out.println("<script>window.location='facturacion/generaTransferencias.jsp'</script>");
             }
-        } catch (Exception e) {
+       } catch (Exception e) {
         }
+        
         try {
             if (!request.getParameter("accionEliminarMov").equals("")) {
                 System.out.println("Eliminar Movimiento Clave");
@@ -194,7 +195,6 @@ public class FacturacionManual extends HttpServlet {
                 out.println("<script>window.location='facturacion/CapturaMovi.jsp'</script>");
             }
         } catch (Exception e) {
-
         }
 
         try {
@@ -252,6 +252,8 @@ public class FacturacionManual extends HttpServlet {
                 sesion.setAttribute("F_IndGlobal", null);
                 response.sendRedirect("reimp_factura.jsp");
             }
+            
+            
             if (request.getParameter("accion").equals("devolucion")) {
                 String idFact = request.getParameter("IdFact");
                 try {
@@ -1559,9 +1561,12 @@ public class FacturacionManual extends HttpServlet {
             if (request.getParameter("accion").equals("AgregarClaveTMov")) {
                 try {
                     con.conectar();
+                    System.out.println("Idolot: " + request.getParameter("IdLot"));
+                    System.out.println("cant: " + request.getParameter("Cant"));
                     con.insertar("insert into tb_capmovtemp values('" + (String) sesion.getAttribute("F_IndFolMov") + "','" + (String) sesion.getAttribute("ClaCliFM") + "','" + request.getParameter("IdLot") + "','" + request.getParameter("Cant") + "','" + (String) sesion.getAttribute("FechaEntFM") + "','3','0','" + (String) sesion.getAttribute("nombre") + "','" + request.getParameter("Cant") + "','0','')");
                     con.cierraConexion();
                     sesion.setAttribute("ClaProFM", "");
+                    sesion.setAttribute("DesProFM", "");
                     response.sendRedirect("facturacion/CapturaMovi.jsp");
                 } catch (Exception e) {
                     System.out.println(e.getMessage());
@@ -1757,7 +1762,7 @@ public class FacturacionManual extends HttpServlet {
                     String cadu = df3.format(df2.parse(Caducidad));
                     String fabri = df3.format(df2.parse(Fec_Fac));
 
-                   ResultSet rsetClave = con.consulta("SELECT m.F_ClaPro FROM tb_medica as m where m.F_ClaPro = '" + Clave + "'");
+                    ResultSet rsetClave = con.consulta("SELECT m.F_ClaPro FROM tb_medica as m where m.F_ClaPro = '" + Clave + "'");
 
                     if (rsetClave.next()) {
 
@@ -1793,8 +1798,8 @@ public class FacturacionManual extends HttpServlet {
                         }
                     } else {
                         out.println("<script>alert ('La clave no existe en catalogo')</script>");
-                    out.println("<script>window.location='facturacion/AltaLote.jsp?DesProyecto=" + DesProyecto + "&Proyecto=" + Proyecto + "'</script>");
-                        
+                        out.println("<script>window.location='facturacion/AltaLote.jsp?DesProyecto=" + DesProyecto + "&Proyecto=" + Proyecto + "'</script>");
+
                     }
                     con.cierraConexion();
 
