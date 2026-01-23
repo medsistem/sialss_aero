@@ -267,7 +267,6 @@
     <!-- Se coloca al final del documento para que cargue mas rapido -->
     <!-- Se debe de seguir ese orden al momento de llamar los JS -->
     <script src="js/jquery-1.9.1.js" type="text/javascript"></script>
-    <script src="js/bootstrap.js"></script>
     <script src="js/bootstrap.js" type="text/javascript"></script>
     <script src="js/jquery-ui-1.10.3.custom.js"></script>
     <script src="js/jquery.dataTables.js"></script>

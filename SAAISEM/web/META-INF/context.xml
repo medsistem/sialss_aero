@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Context antiJARLocking="true" path="/SIALSS_MULTI">
   <!--LOCAL-->
-  <!--
+ 
   <Resource auth="Container" driverClassName="org.mariadb.jdbc.Driver" maxIdle="3" maxTotal="8" name="jdbc/recepcion_saa" password="C3n+05re3cEp" removeAbandoned="true" removeAbandonedTimeout="60" type="javax.sql.DataSource" url="jdbc:mariadb://127.0.0.1:3306/sialss_multi?rewriteBatchedStatements=true" username="recepcion_saa" validationQuery="SELECT 1"/>
   <Resource auth="Container" driverClassName="org.mariadb.jdbc.Driver" maxIdle="3" maxTotal="8" name="jdbc/auditoria_saa" password="C3n+05ad1toR" removeAbandoned="true" removeAbandonedTimeout="60" type="javax.sql.DataSource" url="jdbc:mariadb://127.0.0.1:3306/sialss_multi?rewriteBatchedStatements=true" username="auditoria_saa" validationQuery="SELECT 1"/>
   <Resource auth="Container" driverClassName="org.mariadb.jdbc.Driver" maxIdle="3" maxTotal="8" name="jdbc/almacen_saa" password="C3n+05alM4" removeAbandoned="true" removeAbandonedTimeout="60" type="javax.sql.DataSource" url="jdbc:mariadb://127.0.0.1:3306/sialss_multi?rewriteBatchedStatements=true" username="almacen_saa" validationQuery="SELECT 1"/>
   <Resource auth="Container" driverClassName="org.mariadb.jdbc.Driver" maxIdle="3" maxTotal="8" name="jdbc/facturacion_saa" password="C3n+05faCt" removeAbandoned="true" removeAbandonedTimeout="60" type="javax.sql.DataSource" url="jdbc:mariadb://127.0.0.1:3306/sialss_multi?rewriteBatchedStatements=true" username="facturacion_saa" validationQuery="SELECT 1"/>
-  -->
+
   <!--Produccion-->
    <!--
   <Resource auth="Container" driverClassName="org.mariadb.jdbc.Driver" maxIdle="3" maxTotal="8" name="jdbc/recepcion_saa" password="C3n+05re3cEp" removeAbandoned="true" removeAbandonedTimeout="60" type="javax.sql.DataSource" url="jdbc:mariadb://192.168.0.180:3306/sialss_multi?rewriteBatchedStatements=true" username="recepcion_saa" validationQuery="SELECT 1"/>
@@ -16,11 +16,11 @@
 -->
 
   <!-- Pruebas -->
-  
+   <!--
    <Resource auth="Container" driverClassName="org.mariadb.jdbc.Driver" maxIdle="3" maxTotal="8" name="jdbc/recepcion_saa" password="C3n+05re3cEp" removeAbandoned="true" removeAbandonedTimeout="60" type="javax.sql.DataSource" url="jdbc:mariadb://192.168.0.184:3306/sialss_multi?rewriteBatchedStatements=true" username="recepcion_saa" validationQuery="SELECT 1"/>
   <Resource auth="Container" driverClassName="org.mariadb.jdbc.Driver" maxIdle="3" maxTotal="8" name="jdbc/auditoria_saa" password="C3n+05ad1toR" removeAbandoned="true" removeAbandonedTimeout="60" type="javax.sql.DataSource" url="jdbc:mariadb://192.168.0.184:3306/sialss_multi?rewriteBatchedStatements=true" username="auditoria_saa" validationQuery="SELECT 1"/>
   <Resource auth="Container" driverClassName="org.mariadb.jdbc.Driver" maxIdle="3" maxTotal="8" name="jdbc/almacen_saa" password="C3n+05alM4" removeAbandoned="true" removeAbandonedTimeout="60" type="javax.sql.DataSource" url="jdbc:mariadb://192.168.0.184:3306/sialss_multi?rewriteBatchedStatements=true" username="almacen_saa" validationQuery="SELECT 1"/>
   <Resource auth="Container" driverClassName="org.mariadb.jdbc.Driver" maxIdle="3" maxTotal="8" name="jdbc/facturacion_saa" password="C3n+05faCt" removeAbandoned="true" removeAbandonedTimeout="60" type="javax.sql.DataSource" url="jdbc:mariadb://192.168.0.184:3306/sialss_multi?rewriteBatchedStatements=true" username="facturacion_saa" validationQuery="SELECT 1"/> 
-  
+  -->
     
 </Context>
