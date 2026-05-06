@@ -13,6 +13,7 @@ import java.sql.SQLException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
 
 /**
@@ -43,6 +44,8 @@ public class ComprasService
                     json.put("existenciaTotal", rs.getInt("existenciaTotal"));
                     informacion.put(json);
                 }
+            } catch (JSONException ex) {
+                Logger.getLogger(ComprasService.class.getName()).log(Level.SEVERE, null, ex);
             }            
             
         } catch (SQLException ex) {

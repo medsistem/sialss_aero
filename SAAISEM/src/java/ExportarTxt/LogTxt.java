@@ -48,7 +48,7 @@ public class LogTxt {
             String Articulo = "";
             archivo = new File("C:\\SecuencialesLOGTXT\\SecLog.txt");
             Class.forName("org.mariadb.jdbc.Driver").newInstance();
-            Connection conn = DriverManager.getConnection("jdbc:mariadb://localhost:3306/sialss_multi","saa_sialss", "C3n+05@2605@2022");
+            Connection conn = DriverManager.getConnection("jdbc:mariadb://localhost:3306/SIALSS_AERO","sialss_aero", "C3n+05@2605@2026");
 
             FileWriter fw = new FileWriter(archivo, true);
             fw.write("");
@@ -84,7 +84,7 @@ public class LogTxt {
             String Unidad = "";
             archivo = new File("C:\\SecuencialesLOGTXT\\SecLog.txt");
             Class.forName("org.mariadb.jdbc.Driver").newInstance();
-            Connection conn = DriverManager.getConnection("jdbc:mariadb://localhost:3306/sialss_multi", "saa_sialss", "C3n+05@2605@2022");
+            Connection conn = DriverManager.getConnection("jdbc:mariadb://localhost:3306/SIALSS_AERO", "sialss_aero", "C3n+05@2605@2026");
             //BufferedWriter fw = new BufferedWriter(new FileWriter(archivo));
             FileWriter fw = new FileWriter(archivo, true);
             String query = "Select F_ClaUniIS FROM tb_unidis   WHERE F_ClaInt1 = '" + F_Cliente + "' OR  F_ClaInt2 = '" + F_Cliente + "' OR  F_ClaInt3 = '" + F_Cliente + "' "

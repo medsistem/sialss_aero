@@ -13,6 +13,7 @@ import java.sql.SQLException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
 
 /**
@@ -21,7 +22,7 @@ import org.json.JSONObject;
  */
 public class KardexService {
 
-    public JSONObject kardexInformation(Connection conn, String clave, String fechaInicial, String fechaFinal) {
+    public JSONObject kardexInformation(Connection conn, String clave, String fechaInicial, String fechaFinal) throws JSONException {
         JSONArray information = new JSONArray();
         JSONArray informationRedistribucion = new JSONArray();
         JSONObject json;
@@ -178,6 +179,8 @@ public class KardexService {
                     information.put(json);
 
                 }
+            } catch (JSONException ex) {
+                Logger.getLogger(KardexService.class.getName()).log(Level.SEVERE, null, ex);
             }
             PreparedStatement psRedistribucion = conn.prepareStatement(queryRedistribucion);
 
@@ -208,12 +211,16 @@ public class KardexService {
                     json.put("comentarios", rsRedistribucion.getString("comentarios"));
                     informationRedistribucion.put(json);
                 }
+            } catch (JSONException ex) {
+                Logger.getLogger(KardexService.class.getName()).log(Level.SEVERE, null, ex);
             }
 
             result.put("movimeintos", information);
             result.put("reabastecimiento", informationRedistribucion);
 
         } catch (SQLException ex) {
+            Logger.getLogger(KardexService.class.getName()).log(Level.SEVERE, null, ex);
+        } catch (JSONException ex) {
             Logger.getLogger(KardexService.class.getName()).log(Level.SEVERE, null, ex);
         }
 
@@ -265,6 +272,8 @@ public class KardexService {
                     information.put(json);
 
                 }
+            } catch (JSONException ex) {
+                Logger.getLogger(KardexService.class.getName()).log(Level.SEVERE, null, ex);
             }
 
             PreparedStatement psRedistribucion = conn.prepareStatement(kardexQuerys.OBTENER_KARDEX_REDISTRIBUCION_POR_FECHA);
@@ -288,12 +297,16 @@ public class KardexService {
                     json.put("comentarios", rsRedistribucion.getString("comentarios"));
                     informationRedistribucion.put(json);
                 }
+            } catch (JSONException ex) {
+                Logger.getLogger(KardexService.class.getName()).log(Level.SEVERE, null, ex);
             }
 
             result.put("movimeintos", information);
             result.put("reabastecimiento", informationRedistribucion);
 
         } catch (SQLException ex) {
+            Logger.getLogger(KardexService.class.getName()).log(Level.SEVERE, null, ex);
+        } catch (JSONException ex) {
             Logger.getLogger(KardexService.class.getName()).log(Level.SEVERE, null, ex);
         }
 

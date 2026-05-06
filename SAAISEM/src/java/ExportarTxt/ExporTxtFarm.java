@@ -32,7 +32,7 @@ public class ExporTxtFarm {
 
             archivo = new File("C:\\TXTISEM\\TF_" + fecha1 + "_al_" + fecha2 + ".txt");
             Class.forName("org.mariadb.jdbc.Driver").newInstance();
-            Connection conn = DriverManager.getConnection("jdbc:mariadb://localhost:3306/sialss_multi","saa_sialss", "C3n+05@2605@2022");
+            Connection conn = DriverManager.getConnection("jdbc:mariadb://localhost:3306/SIALSS_AERO","sialss_aero", "C3n+05@2605@2026");
             BufferedWriter fw = new BufferedWriter(new FileWriter(archivo));
 
             String query = "SELECT F_Secuencial,F_Cvepro,F_Cvemun,F_CveLoc,F_CveJur,F_Cveuni,F_CveCie,F_CveCie2,F_Cvemed,"

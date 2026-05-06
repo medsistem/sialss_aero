@@ -44,11 +44,11 @@
         <link rel="stylesheet" href="../css/cupertino/jquery-ui-1.10.3.custom.css" />
         <link rel="stylesheet" type="text/css" href="../css/jquery.dataTables.css">
         <!---->
-        <title>SIALSS_MULTI</title>
+        <title>SIALSS_AERO</title>
     </head>
     <body>
         <div class="container">
-            <h1>SIALSS_MULTI</h1>
+            <h1>SIALSS_AERO</h1>
             <h4>M&oacute;dulo - Sistema de Administración de Almacenes (SAA)</h4>
 
             <%@include file="../jspf/menuPrincipalCompra.jspf"%>

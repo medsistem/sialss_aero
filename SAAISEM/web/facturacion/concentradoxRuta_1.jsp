@@ -45,7 +45,7 @@
         <title>SIE Sistema de Ingreso de Entradas</title>
     </head>
     <body class="container">
-        <h1>SIALSS_MULTI</h1>
+        <h1>SIALSS_AERO</h1>
         <%@include file="../jspf/menuPrincipal.jspf" %>
 
         <h4>Concentrados por Ruta</h4>

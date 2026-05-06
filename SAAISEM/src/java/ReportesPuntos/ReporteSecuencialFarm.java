@@ -255,7 +255,7 @@ public class ReporteSecuencialFarm extends HttpServlet {
                              * SISTEMA GNKLITE
                              * SQL*****************************************
                              */
-                        } else {/*SISTEMA SCR SIALSS_MULTI SQL*/
+                        } else {/*SISTEMA SCR SIALSS_AERO SQL*/
 
 //                            ContratoCli = ISEM.consulta("select F_Contrato,F_Cvepro from TB_TXTIS group by f_contrato,F_Cvepro");
                             if (ContratoCli.next()) {
@@ -447,7 +447,7 @@ public class ReporteSecuencialFarm extends HttpServlet {
 
                             /**
                              * ****************************************FIN
-                             * SISTEMA SCR SIALSS_MULTI
+                             * SISTEMA SCR SIALSS_AERO
                              * SQL*****************************************
                              */
                         }
@@ -648,7 +648,7 @@ public class ReporteSecuencialFarm extends HttpServlet {
                          * GNKLITE
                          * MYSQL*****************************************
                          */
-                    } else {/*SISTEMA SCR SIALSS_MULTI MYSQL*/
+                    } else {/*SISTEMA SCR SIALSS_AERO MYSQL*/
                         ContratoCli = con.consulta("SELECT F_Contrato,F_CvCliente FROM tb_contratocliente");
                         if (ContratoCli.next()) {
                             Contrato = ContratoCli.getString(1);
@@ -839,7 +839,7 @@ public class ReporteSecuencialFarm extends HttpServlet {
                     }
                     /**
                      * ****************************************FIN SISTEMA SCR
-                     * SIALSS_MULTI MYSQL*****************************************
+                     * SIALSS_AERO MYSQL*****************************************
                      */
                     /**
                      * ****************************************FIN BASE DE

@@ -32,7 +32,7 @@
         <link rel="stylesheet" href="css/cupertino/jquery-ui-1.10.3.custom.css" />
          <!--<link href="css/navbar-fixed-top.css" rel="stylesheet">-->
         <!---->
-        <title>SIALSS_MULTI</title>
+        <title>SIALSS_AERO</title>
     </head>
     <body>
         <div class="container">
@@ -43,7 +43,7 @@
 
             <div class="text-center">
                 <br /><br /><br />
-                <img src="imagenes/LogoMarbete.png" width="200" height="100" alt="SIALSS_MULTI"/>
+                <img src="imagenes/LogoMarbete.png" width="200" height="100" alt="SIALSS_AERO"/>
                 <br/><br/>
 
             </div>

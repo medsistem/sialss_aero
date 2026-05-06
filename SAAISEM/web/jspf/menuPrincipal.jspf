@@ -28,12 +28,12 @@
     <div class="container">
         <div class="navbar-header">
             <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
-                <span class="icon-bar"></span>
+                <span clss="icon-bar"></span>
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
             </button>
-            <a class="navbar-brand" href="/SIALSS_MULTI/main_menu.jsp"><span class="glyphicon glyphicon-home"></span></a>
+            <a class="navbar-brand" href="/SIALSS_AERO/main_menu.jsp"><span class="glyphicon glyphicon-home"></span></a>
         </div>
         <div class="navbar-collapse collapse">
 
@@ -45,82 +45,74 @@
                 <li class="dropdown">
                     <a href="#" class="dropdown-toggle" data-toggle="dropdown">ENTRADA<b class="caret"></b></a>
                     <ul class="dropdown-menu">
-                        <li><a href="/SIALSS_MULTI/cargacaducos.jsp">CARGAR CADUCOS</a></li>
-                        <li><a href="/SIALSS_MULTI/cargaInventario.jsp" >CARGAR INV</a></li>
-                        <li><a href="/SIALSS_MULTI/requerimiento.jsp">CARGAR REQUERIMIENTO</a></li>
-                        <li><a href="/SIALSS_MULTI/cargarecibo.jsp">CARGAR OC</a></li>
-                        <li><a href="/SIALSS_MULTI/ordenesCompra/cerrarOrden.jsp">CERRAR OC MANUAL</a></li>
+                        <li><a href="/SIALSS_AERO/cargacaducos.jsp">CARGAR CADUCOS</a></li>
+                        <li><a href="/SIALSS_AERO/cargaInventario.jsp" >CARGAR INV</a></li>
+                        <li><a href="/SIALSS_AERO/requerimiento.jsp">CARGAR REQUERIMIENTO</a></li>
+                        <li><a href="/SIALSS_AERO/cargarecibo.jsp">CARGAR OC</a></li>
+                        <li><a href="/SIALSS_AERO/ordenesCompra/cerrarOrden.jsp">CERRAR OC MANUAL</a></li>
                         <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/hh/compraAuto3.jsp">INGRESO AUTOMATICO</a></li>
-                        <li><a href="/SIALSS_MULTI/captura.jsp">INGRESO MANUAL</a></li>  
-                        <li><a href="/SIALSS_MULTI/capturaProyecto.jsp">INGRESO MANUAL BIOSS</a></li>
+                        <li><a href="/SIALSS_AERO/hh/compraAuto3.jsp">INGRESO AUTOMATICO</a></li>
+                        <li><a href="/SIALSS_AERO/captura.jsp">INGRESO MANUAL</a></li>  
+                        <li><a href="/SIALSS_AERO/capturaProyecto.jsp">INGRESO MANUAL BIOSS</a></li>
                         <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/ordenesCompra/BajaOrdenCerrada.jsp">OC ENTREGADAS</a></li>
+                        <li><a href="/SIALSS_AERO/ordenesCompra/BajaOrdenCerrada.jsp">OC ENTREGADAS</a></li>
                         <li class="divider"></li>
-                        <li><a href="#"  onclick="window.open('/SIALSS_MULTI/ordenesCompra.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Órdenes de Compras</a></li>
-                        <li><a href="#"  onclick="window.open('/SIALSS_MULTI/verFoliosMCompras.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">VER OC</a></li>
-                        <li><a href="/SIALSS_MULTI/verificarCompraAuto.jsp">VERIFICAR OC</a></li>
+                        <li><a href="#"  onclick="window.open('/SIALSS_AERO/ordenesCompra.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Órdenes de Compras</a></li>
+                        <li><a href="#"  onclick="window.open('/SIALSS_AERO/verFoliosMCompras.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">VER OC</a></li>
+                        <li><a href="/SIALSS_AERO/verificarCompraAuto.jsp">VERIFICAR OC</a></li>
                     </ul>
                 </li>
                 <li class="dropdown">
                     <a href="#" class="dropdown-toggle" data-toggle="dropdown">FACTURACIÓN<b class="caret"></b></a>
                     <ul class="dropdown-menu">
-                        <li><a href="/SIALSS_MULTI/DevolucionesFacturas?Accion=ListaRemision">Devoluciones Facturas</a></li>
+                        <li><a href="/SIALSS_AERO/DevolucionesFacturas?Accion=ListaRemision">Devoluciones Facturas</a></li>
                         <li class="divider"></li>
-                       <!-- <li><a href="/SIALSS_MULTI/facturaAtomatica.jsp">Facturación Automática Enseres(APAGADO)</a></li>>-->
-                        <li><a href="/SIALSS_MULTI/facturaAtomaticaMich.jsp">Facturación Automática</a></li>
-                        <!--<li><a href="/SIALSS_MULTI/facturaAtomaticaPorMes.jsp">Facturación Automática AGO-DIC-2021(APAGADO)</a></li>-->
-                        <!--<li><a href="/SIALSS_MULTI/facturaAtomaticaMich.jsp?PedidoEspecial=true">Facturación Automática Especial(APAGADO)</a></li>-->
-                        <li><a href="/SIALSS_MULTI/facturacionManual.jsp">Facturación Manual</a></li>
+                        <li><a href="/SIALSS_AERO/facturaAtomaticaMich.jsp">Facturación Automática</a></li>
+                        <li><a href="/SIALSS_AERO/facturacionManual.jsp">Facturación Manual</a></li>
                         <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/ModificarFolio?Accion=ListaRemision">Modificar Folio</a></li>
+                        <li><a href="/SIALSS_AERO/ModificarFolio?Accion=ListaRemision">Modificar Folio</a></li>
                     </ul>
                 </li>
-
                 <li class="dropdown"> 
                     <a href="#" class="dropdown-toggle" data-toggle="dropdown">INVENTARIO<b class="caret"></b></a>
                     <ul class="dropdown-menu"> 
-                        <li><a href="/SIALSS_MULTI/facturacion/CapturaMovi.jsp">Captura Movimiento</a></li>
+                        <li><a href="/SIALSS_AERO/facturacion/CapturaMovi.jsp">Captura Movimiento</a></li>
                         <li class="divider"></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/ConMov.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Concepto Movimiento</a></li>
-                        <li><a href="/SIALSS_MULTI/ConcentradoxRuta">Concentrados por Ruta</a></li>
+                        <li><a href="#" onclick="window.open('/SIALSS_AERO/ConMov.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Concepto Movimiento</a></li>
+                        <li><a href="/SIALSS_AERO/ConcentradoxRuta">Concentrados por Ruta</a></li>
                         <li class="divider"></li>  
-                        <li><a href="/SIALSS_MULTI/hh/ExistenciaProyecto.jsp">Existencias por Proyecto</a></li>
-                        <!-- 
-                     <li><a href="#"  onclick="window.open('/SIALSS_MULTI/modula/modulaHistorico.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Histórico Modula(APAGADO)</a></li>
-                     <li><a href="#"  onclick="window.open('/SIALSS_MULTI/modula/avisosIngreso.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Modula - Avisos de Ingreso(APAGADO)</a></li>
-                     <li><a href="#"  onclick="window.open('/SIALSS_MULTI/modula/reabastecerModula.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Modula - Max - Min(APAGADO)</a></li>
-                        -->
+                        <li><a href="/SIALSS_AERO/hh/ExistenciaProyecto.jsp">Existencias por Proyecto</a></li>
+                       
                         <li class="divider"></li>  
-                        <li><a href="/SIALSS_MULTI/kardex/kardex.jsp">Kardex Claves</a></li>
-                        <li><a href="/SIALSS_MULTI/kardex/kardexPorDia.jsp">Kardex por día</a></li>
+                        <li><a href="/SIALSS_AERO/kardex/kardex.jsp">Kardex Claves</a></li>
+                        <li><a href="/SIALSS_AERO/kardex/kardexPorDia.jsp">Kardex por día</a></li>
                         <li class="divider"></li>  
-                        <li><a href="/SIALSS_MULTI/hh/ubicacionesConsultas.jsp">Ubicaciones</a></li>
+                        <li><a href="/SIALSS_AERO/hh/ubicacionesConsultas.jsp">Ubicaciones</a></li>
                         <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/productotransferencia.jsp">Transferencias Productos</a></li>
+                        <li><a href="/SIALSS_AERO/productotransferencia.jsp">Transferencias Productos</a></li>
                         <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/hh/insumoNuevoRedist.jsp">Redistribución HH(APAGADO)</a></li>
+                        <li><a href="/SIALSS_AERO/hh/insumoNuevoRedist.jsp">Redistribución HH</a></li>
 
                     </ul>
                 </li>
                 <li class="dropdown"> 
                     <a href="#" class="dropdown-toggle" data-toggle="dropdown">PDF<b class="caret"></b></a>
                     <ul class="dropdown-menu">  
-                        <li><a href="/SIALSS_MULTI/DevolucionesFacturas?Accion=ListaDevolucion">Administrar Devoluciones</a></li>
-                        <li><a href="/SIALSS_MULTI/facturacion/reimp_movimientos.jsp">Administrar Movimientos</a></li>
-                        <li><a href="/SIALSS_MULTI/Transferenciasentreproyectos?Accion=ListaTranferencia">Administrar Transferencias Productos</a></li>
-                        <li><a href="/SIALSS_MULTI/AdministraRemisiones?Accion=ListaRemision">Administrar Remisiones</a></li>
-                        <li><a href="/SIALSS_MULTI/AdministraRemisionesProvisionales?Accion=ListaRemision">Administrar Remisiones Provisionales</a></li>
+                        <li><a href="/SIALSS_AERO/DevolucionesFacturas?Accion=ListaDevolucion">Administrar Devoluciones</a></li>
+                        <li><a href="/SIALSS_AERO/facturacion/reimp_movimientos.jsp">Administrar Movimientos</a></li>
+                        <li><a href="/SIALSS_AERO/Transferenciasentreproyectos?Accion=ListaTranferencia">Administrar Transferencias Productos</a></li>
+                        <li><a href="/SIALSS_AERO/AdministraRemisiones?Accion=ListaRemision">Administrar Remisiones</a></li>
+                        <li><a href="/SIALSS_AERO/AdministraRemisionesProvisionales?Accion=ListaRemision">Administrar Remisiones Provisionales</a></li>
                         <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/CostosRemisiones?Accion=ListaRemision">Costos Remisiones</a></li>
+                        <li><a href="/SIALSS_AERO/CostosRemisiones?Accion=ListaRemision">Costos Remisiones</a></li>
                         <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/marbete.jsp">Marbete Manual</a></li>
-                        <li><a href="/SIALSS_MULTI/Marbetes/genMarbete.jsp">Marbetes Surtido (APAGADO)</a></li>
-                        <li><a href="/SIALSS_MULTI/Marbetes/genMarbeteSur.jsp">Marbetes Surtido Juris (APAGADO)</a></li>
-                        <li><a href="/SIALSS_MULTI/facturacion/cambioFechas.jsp">Multiples Remisiones / Recalendarizar</a></li>
+                        <li><a href="/SIALSS_AERO/marbete.jsp">Marbete Manual</a></li>
+                        <li><a href="/SIALSS_AERO/Marbetes/genMarbete.jsp">Marbetes Surtido</a></li>
+                        <li><a href="/SIALSS_AERO/Marbetes/genMarbeteSur.jsp">Marbetes Surtido Juris (APAGADO)</a></li>
+                        <li><a href="/SIALSS_AERO/facturacion/cambioFechas.jsp">Multiples Remisiones / Recalendarizar</a></li>
                         <li class="divider"></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/reimpresion.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Reimpresión Remisiones</a></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/reimpresionseco.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Reimpresión Remisiones Resguardo seco</a></li>
+                        <li><a href="#" onclick="window.open('/SIALSS_AERO/reimpresion.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Reimpresión Remisiones</a></li>
+                        <li><a href="#" onclick="window.open('/SIALSS_AERO/reimpresionseco.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Reimpresión Remisiones Resguardo seco</a></li>
 
                     </ul>
                 </li>
@@ -128,29 +120,29 @@
                     <a href="#" class="dropdown-toggle" data-toggle="dropdown">CONSULTA<b class="caret"></b></a>
                     <ul class="dropdown-menu">
                        
-                        <li><a href="/SIALSS_MULTI/monitorIncidenciaPicking.jsp">Incidencias Picking</a></li>
-                        <li><a href="/SIALSS_MULTI/reportes/ConsultasExi.jsp">Consulta Existencia en Cedis</a></li>
-                        <li><a href="/SIALSS_MULTI/facturacion/ConsultasMovi.jsp">Consulta Movimiento</a></li>
-                        <li><a href="/SIALSS_MULTI/facturacion/Concentradoxdia.jsp">Concentrado Requerido por día</a></li>
+                        <li><a href="/SIALSS_AERO/monitorIncidenciaPicking.jsp">Incidencias Picking</a></li>
+                        <li><a href="/SIALSS_AERO/reportes/ConsultasExi.jsp">Consulta Existencia en Cedis</a></li>
+                        <li><a href="/SIALSS_AERO/facturacion/ConsultasMovi.jsp">Consulta Movimiento</a></li>
+                        <li><a href="/SIALSS_AERO/facturacion/Concentradoxdia.jsp">Concentrado Requerido por día</a></li>
                          <li class="divider"></li>
                         
-                        <!--  <li><a href="/SIALSS_MULTI/reportes/InvUnidades.jsp">Inventarios Unidades(APAGADO)</a></li>--> 
-                        <li><a href="/SIALSS_MULTI/reportes/ConsultasExiInv.jsp">Inventario por mes Cedis</a></li>
+                        <!--  <li><a href="/SIALSS_AERO/reportes/InvUnidades.jsp">Inventarios Unidades</a></li>--> 
+                        <li><a href="/SIALSS_AERO/reportes/ConsultasExiInv.jsp">Inventario por mes Cedis</a></li>
                         <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/facturacion/ReqvsSurt.jsp">Nivel Abasto Diario</a></li>
+                        <li><a href="/SIALSS_AERO/facturacion/ReqvsSurt.jsp">Nivel Abasto Diario</a></li>
                        <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/facturacion/Reporteador.jsp">Requerido Vs. Surtido</a></li> 
-                        <li><a href="#"  onclick="window.open('/SIALSS_MULTI/semaforo.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Semaforización</a></li>                                              
+                        <li><a href="/SIALSS_AERO/facturacion/Reporteador.jsp">Requerido Vs. Surtido</a></li> 
+                        <li><a href="#"  onclick="window.open('/SIALSS_AERO/semaforo.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Semaforización</a></li>                                              
 
                         
                         
-                        <!--<li><a href="/SIALSS_MULTI/asf/asf.jsp?proyecto=2&nombre=Michoacan">ASF(APAGADO)</a></li>
-                        <li><a href="/SIALSS_MULTI/javascript:void(0)">Documentación(APAGADO)</a>
+                        <!--<li><a href="/SIALSS_AERO/asf/asf.jsp?proyecto=2&nombre=Michoacan">ASF</a></li>
+                        <li><a href="/SIALSS_AERO/javascript:void(0)">Documentación</a>
                             <ul class="nav" style="background-color: white; border: 1px solid #E7E7E7; ">
-                                <li><a href=" http: //187.176.10.53:3000/#/healthRecords/2504" style="color:black;">Medicamentos(APAGADO)</a></li>
-                                <li><a href=" http: //187.176.10.53:3000/#/healthRecords/2505" style="color:black;">Material de curación(APAGADO)</a></li>
-                                <li><a href=" http: //187.176.10.53:3000/#/certificates" style="color:black;">Certificados(APAGADO)</a></li>
-                                <li><a href=" http: //187.176.10.53:3000/#/devices" style="color:black;">Dispositivos Exentos(APAGADO)</a></li>
+                                <li><a href=" http: //187.176.10.53:3000/#/healthRecords/2504" style="color:black;">Medicamentos</a></li>
+                                <li><a href=" http: //187.176.10.53:3000/#/healthRecords/2505" style="color:black;">Material de curación</a></li>
+                                <li><a href=" http: //187.176.10.53:3000/#/certificates" style="color:black;">Certificados</a></li>
+                                <li><a href=" http: //187.176.10.53:3000/#/devices" style="color:black;">Dispositivos Exentos</a></li>
                             </ul>
                         </li>-->
                     </ul>
@@ -159,1255 +151,576 @@
                     <a href="#" class="dropdown-toggle" data-toggle="dropdown">REPORTE<b class="caret"></b></a>
                     <ul class="dropdown-menu">
                         
-                        <li><a href="/SIALSS_MULTI/Reporte_incidencia.jsp">Reporte Incidencia Farmacia</a></li>
+                        <li><a href="/SIALSS_AERO/Reporte_incidencia.jsp">Reporte Incidencia Farmacia</a></li>
                         <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/ReporteProveedor/ReporteF.jsp">Reporte Fecha Proveedor</a></li>
+                        <li><a href="/SIALSS_AERO/ReporteProveedor/ReporteF.jsp">Reporte Fecha Proveedor</a></li>
                         <li class="divider"></li> 
-                        <li><a href="/SIALSS_MULTI/reportes/Reporteador.jsp">Reporteador Estadística de Entrega</a></li> 
+                        <li><a href="/SIALSS_AERO/reportes/Reporteador.jsp">Reporteador Estadística de Entrega</a></li> 
                         <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/Almacen/Proximos.jsp">Reporte Proximos a Caducar</a></li>
-                        <li class="divider"></li>
-                        <!--<li><a href="/SIALSS_MULTI/RedFria.jsp">Reporte Red Fría</a></li>-->
-
-
+                        <li><a href="/SIALSS_AERO/Almacen/Proximos.jsp">Reporte Proximos a Caducar</a></li>
                     </ul> 
                 </li>
-
                 <li class="dropdown">
                     <a href="#" class="dropdown-toggle" data-toggle="dropdown">CATALOGOS<b class="caret"></b></a>
                     <ul class="dropdown-menu">
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/modula/catalogoCB.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de CB</a></li>
-                        <li><a href="/SIALSS_MULTI/facturacion/catalogoArtIS.jsp">Catálogo de Insumo</a></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/marcas.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Marcas</a></li>
+                        <li><a href="#" onclick="window.open('/SIALSS_AERO/modula/catalogoCB.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de CB</a></li>
+                        <li><a href="/SIALSS_AERO/facturacion/catalogoArtIS.jsp">Catálogo de Insumo</a></li>
+                        <li><a href="#" onclick="window.open('/SIALSS_AERO/marcas.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Marcas</a></li>
                         <li class="divider"></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/medicamento.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Medicamento</a></li>
-
+                        <li><a href="#" onclick="window.open('/SIALSS_AERO/medicamento.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Medicamento</a></li>
                         <li><a href="medicamentoUnidad.jsp">Catálogo de Medicamento por Unidad</a></li>
-                        <!--<li><a href="/SIALSS_MULTI/CatalogoUnidad.jsp">Catálogo de Medicamento por Unidad Michoacán</a></li>-->
-                        <li><a href="/SIALSS_MULTI/CatalogoUnidadCargar.jsp">Carga de Medicamento por Unidad</a></li>
+                        <li><a href="/SIALSS_AERO/CatalogoUnidadCargar.jsp">Carga de Medicamento por Unidad</a></li>
                         <li class="divider"></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/catalogoProveedor.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Proveedores</a></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/catalogoUnidades.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Unidades</a></li>
+                        <li><a href="#" onclick="window.open('/SIALSS_AERO/catalogoProveedor.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Proveedores</a></li>
+                        <li><a href="#" onclick="window.open('/SIALSS_AERO/catalogoUnidades.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Unidades</a></li>
                         <li><a href="facturacion/catalogoUniDis.jsp">Cargar de Unidades</a></li>
                     </ul>
                 </li>
                 <li class="dropdown">
                     <a href="#" class="dropdown-toggle" data-toggle="dropdown">FARMACIA<b class="caret"></b></a>
                     <ul class="dropdown-menu">
-                        <!--li><a href="Requerimientos/ExportarRequeLocal.jsp">Exportar</a></li-->
-
-                        <li><a href="/SIALSS_MULTI/Requerimientos/ProcesarRequeFarmacia.jsp">Procesar Farmacia</a></li>
+                        <li><a href="/SIALSS_AERO/Requerimientos/ProcesarRequeFarmacia.jsp">Procesar Farmacia</a></li>
                     </ul>
                 </li>
                 <li class="dropdown">
                     <a href="#" class="dropdown-toggle" data-toggle="dropdown">USUARIO<b class="caret"></b></a>
                     <ul class="dropdown-menu">
-                        <li><a href="/SIALSS_MULTI/ListaUsuario?Accion=Listausuario">Cambio Contraseña</a></li>
-                        <li><a href="/SIALSS_MULTI/NuevoUsuario.jsp">Nuevo Usuario</a></li>
+                        <li><a href="/SIALSS_AERO/ListaUsuario?Accion=Listausuario">Cambio Contraseña</a></li>
+                        <li><a href="/SIALSS_AERO/NuevoUsuario.jsp">Nuevo Usuario</a></li>
                         <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/ParametrofacturaU.jsp">Parametro de Usuario</a></li>
-                        <li><a href="/SIALSS_MULTI/ListaUsuario?Accion=ListaSuspendido">Reporte Usuario Suspendidos</a></li>
+                        <li><a href="/SIALSS_AERO/ParametrofacturaU.jsp">Parametro de Usuario</a></li>
+                        <li><a href="/SIALSS_AERO/ListaUsuario?Accion=ListaSuspendido">Reporte Usuario Suspendidos</a></li>
                     </ul>
                 </li>
                 <%
                 } else if (tipo.equals("2")) {
-                    //Usuario AUXILIAR DE ALMACEN 
+                    //Usuario JEFE DE C.S
                 %>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">ENTRADAS<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                        <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/hh/ExistenciaProyecto.jsp">Existencias por Proyecto</a></li>
-                        <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/kardex/kardex.jsp">Kardex Claves</a></li>
-                        <li><a href="/SIALSS_MULTI/kardex/kardexPorDia.jsp">Kardex por día</a></li>
-                        <li class="divider"></li>                        
-                        <li><a href="/SIALSS_MULTI/marbete.jsp">Marbete Manual</a></li>
-                         <!--
-                       <li><a href="#"  onclick="window.open('/SIALSS_MULTI/modula/reabastecerModula.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Modula - Max - Min</a></li>
-                        -->
-                        <li class="divider"></li>
-                        <!--<li><a href="/SIALSS_MULTI/hh/insumoNuevoRedist.jsp">Redistribución HH</a></li>  -->  
-                        <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/hh/ubicacionesConsultas.jsp">Ubicaciones</a></li>
-                       
-
-                    </ul>
-                </li>
-
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">CONSULTAS<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                        <!--                        <li><a href="/SIALSS_MULTI/RedFria.jsp">Reporte Red Fría</a></li> -->
-                       
-                        <li><a href="/SIALSS_MULTI/AdministraRemisiones?Accion=ListaRemision">Administrar Remisiones</a></li>
-                        <li class="divider"></li>
-                         <li><a href="/SIALSS_MULTI/reportes/ConsultasExiInv.jsp">Inventario por mes Cedis</a></li>
-                        <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/Almacen/Proximos.jsp">Reporte Proximos a Caducar</a></li>
-                        <li><a href="/SIALSS_MULTI/Reporte_incidencia.jsp">Reporte Incidencia Farmacia</a></li>
-                        
-                    </ul>
-                </li>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">CATÁLOGOS<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/modula/catalogoCB.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de CB</a></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/medicamento.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Medicamento</a></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/catalogoProveedor.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Proveedores</a></li>
-                        
-                    </ul>
-                </li>
-                <%
-                } else if (tipo.equals("3")) {
-                    //Usuario AUDITORIA
-                %>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">ENTRADAS<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                        <% 
-                            if (usua.equals("ICuellarB")) {
-                                
-                        %>
-                        <li><a href="/SIALSS_MULTI/hh/compraAuto3.jsp">INGRESO AUTOMATICO</a></li>
-                        <li><a href="/SIALSS_MULTI/captura.jsp">INGRESO MANUAL</a></li>  
-                        <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/verificarCompraAuto.jsp">VERIFICAR OC</a></li>
-                        <li class="divider"></li>
-                        <% 
-                          }
-                        %>
-                        <li><a href="/SIALSS_MULTI/ordenesCompra/cerrarOrden.jsp">Cerrar ordenes de compra</a></li>
-                        <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/hh/ExistenciaProyecto.jsp">Existencias por Proyecto</a></li>
-                        <li class="divider"></li>
-                         <li><a href="/SIALSS_MULTI/kardex/kardex.jsp">Kardex Claves</a></li>
-                        <li><a href="/SIALSS_MULTI/kardex/kardexPorDia.jsp">Kardex por día</a></li>
-                        <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/marbete.jsp">Marbete Manual</a></li>
-                        <li class="divider"></li>
-                         <li><a href="#"  onclick="window.open('/SIALSS_MULTI/ordenesCompra.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Órdenes de Compras</a></li>
-                        <li><a href="/SIALSS_MULTI/ordenesCompra/BajaOrdenCerrada.jsp">OC ENTREGADAS</a></li>
-                       <li class="divider"></li>
-                       <!--<li><a href="/SIALSS_MULTI/hh/insumoNuevoRedist.jsp">Redistribución HH</a></li>  -->  
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/reimpresion.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Reimpresión de Remisiones</a></li>
-                       <li class="divider"></li>
-                        <li><a href="#"  onclick="window.open('/SIALSS_MULTI/semaforo.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Semaforización</a></li>
-                        <li class="divider"></li>
-                         <li><a href="/SIALSS_MULTI/hh/ubicacionesConsultas.jsp">Ubicaciones</a></li>
-                         <li class="divider"></li>
-                          <li><a href="/SIALSS_MULTI/verificarCompraAuto.jsp">Verificar OC (ORI)</a></li>
-                        
-                    </ul>
-                </li>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">FACTURACIÓN<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                        <li><a href="/SIALSS_MULTI/AdministraRemisiones?Accion=ListaRemision">Administrar Remisiones</a></li>
-                        <li><a href="/SIALSS_MULTI/facturacion/reimp_movimientos.jsp">Administrar Movimientos</a></li>
-                        <!--                        <li><a href="/SIALSS_MULTI/DevolucionesFacturas?Accion=ListaDevolucion">Administrar Devoluciones</a></li>-->
-                        <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/facturacion/CapturaMovi.jsp">Captura Movimiento</a></li>
-                        <li><a href="/SIALSS_MULTI/facturacion/ConsultasMovi.jsp">Consulta Movimiento</a></li>
-                        
-                        <li><a href="/SIALSS_MULTI/ParametrofacturaU.jsp">Parametro Facturación por usuario Proyecto</a></li>
-                    </ul>
-                </li>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">CATÁLOGOS<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                         <li><a href="#" onclick="window.open('/SIALSS_MULTI/modula/catalogoCB.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de CB</a></li>
-                         <li><a href="#" onclick="window.open('/SIALSS_MULTI/marcas.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Marcas</a></li>
-                         <li><a href="#" onclick="window.open('/SIALSS_MULTI/medicamento.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Medicamento</a></li>                                             
-                       <li><a href="#" onclick="window.open('/SIALSS_MULTI/catalogoProveedor.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Proveedores</a></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/catalogoUnidades.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Unidades</a></li>
-                        <li><a href="/SIALSS_MULTI/medicamentoUnidad.jsp">Catálogo de Medicamento por Unidad</a></li>
-                    </ul>
-                </li>
-
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">CONSULTAS<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                       <li><a href="/SIALSS_MULTI/reportes/ConsultasExi.jsp">Consulta Existencia en Cedis</a></li>
-                       <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/reportes/ConsultasExiInv.jsp">Inventario por mes Cedis</a></li>
-                        <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/ReporteProveedor/ReporteF.jsp">Reporte por Fecha Proveedor</a></li>                       
-                        <li><a href="/SIALSS_MULTI/Reporte_incidencia.jsp">Reporte Incidencia Farmacia</a></li>
-                         <li><a href="/SIALSS_MULTI/reportes/Reporteador.jsp">Reporteador Estadística de Entrega</a></li>
-                         <!--                        <li><a href="/SIALSS_MULTI/RedFria.jsp">Reporte Red Fría</a></li> -->
-                    </ul>
-                </li>
-                <%
-                } else if (tipo.equals("4")) {
-                    //Usuario RECIBO
-                %>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">ENTRADAS<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                        <li><a href="/SIALSS_MULTI/cargarecibo.jsp">CARGAR OC</a></li>
-                        <li><a href="/SIALSS_MULTI/cargacaducos.jsp">CARGAR CADUCOS</a></li>
-                        <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/hh/compraAuto3.jsp">Entrada Automática ORI</a></li>
-                        <li><a href="/SIALSS_MULTI/captura.jsp">Entrada Manual</a></li>
-                        <li><a href="/SIALSS_MULTI/hh/ExistenciaProyecto.jsp">Existencias por Proyecto</a></li>
-                        
-                        <!--<li><a href="/SIALSS_MULTI/Marbetes/genMarbete.jsp">Generar Marbetes Surtido</a></li>-->
-                        <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/kardex/kardex.jsp">Kardex Claves</a></li>
-                        <li><a href="/SIALSS_MULTI/kardex/kardexPorDia.jsp">Kardex por día</a></li>
-                        <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/marbete.jsp">Marbete Manual</a></li>
-                        <li class="divider"></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/reimpresion.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Reimpresión de Remisiones</a></li>
-                        <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/hh/ubicacionesConsultas.jsp">Ubicaciones</a></li>
-
-                    </ul>
-                </li>
-
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">CONSULTAS<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                        <!--                        <li><a href="/SIALSS_MULTI/RedFria.jsp">Reporte Red Fría</a></li> -->
-                        <li><a href="/SIALSS_MULTI/ReporteProveedor/ReporteF.jsp">Reporte por Fecha Proveedor</a></li>
-                        <li><a href="/SIALSS_MULTI/reportes/Reporteador.jsp">Reporteador Estadística de Entrega</a></li>
-                    </ul>
-                </li>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">CATÁLOGOS<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/medicamento.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Medicamento</a></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/catalogoProveedor.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Proveedores</a></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/marcas.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Marcas</a></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/modula/catalogoCB.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de CB</a></li>
-                    </ul>
-                </li>
-                <%
-                } else if (tipo.equals("5")) {
-                    //Usuario SURTIDO
-                %>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">ENTRADAS<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                        <li><a href="/SIALSS_MULTI/kardex/kardex.jsp">Kardex Claves</a></li>
-                        <li><a href="/SIALSS_MULTI/kardex/kardexPorDia.jsp">Kardex por día</a></li>
-                        <li><a href="/SIALSS_MULTI/marbete.jsp">Marbete Manual</a></li>
-                        
-                        <!--<li><a href="/SIALSS_MULTI/Marbetes/genMarbete.jsp">Generar Marbetes Surtido</a></li>-->
-                        <li><a href="/SIALSS_MULTI/hh/ubicacionesConsultas.jsp">Ubicaciones</a></li>
-                        <li><a href="/SIALSS_MULTI/hh/ExistenciaProyecto.jsp">Existencias por Proyecto</a></li>
-
-
-                    </ul>
-                </li>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">FACTURACIÓN<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                        <li><a href="/SIALSS_MULTI/AdministraRemisiones?Accion=ListaRemision">Administrar Remisiones</a></li>
-                        <!--                        <li><a href="/SIALSS_MULTI/DevolucionesFacturas?Accion=ListaDevolucion">Administrar Devoluciones</a></li>-->
-
-                    </ul>
-                </li>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">CONSULTAS<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                        <!--                        <li><a href="/SIALSS_MULTI/RedFria.jsp">Reporte Red Fría</a></li> -->
-                        <li><a href="/SIALSS_MULTI/facturacion/Reporteador.jsp">Requerido Vs. Surtido</a></li> 
-
-                        <li><a href="/SIALSS_MULTI/Reporte_incidencia.jsp">Reporte Incidencia Farmacia</a></li>
-                    </ul>
-                </li>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">CATÁLOGOS<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/medicamento.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Medicamento</a></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/modula/catalogoCB.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de CB</a></li>
-
-                        <li><a href="/SIALSS_MULTI/medicamentoUnidad.jsp">Catálogo de Medicamento por Unidad</a></li>
-                    </ul>
-                </li>
-                <%
-                } else if (tipo.equals("6")) {
-                    //Usuario EMBARQUES
-                %>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">ENTRADAS<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                        <li><a href="/SIALSS_MULTI/kardex/kardex.jsp">Kardex Claves</a></li>
-                        <li><a href="/SIALSS_MULTI/kardex/kardexPorDia.jsp">Kardex por día</a></li>
-                        <li><a href="/SIALSS_MULTI/hh/ubicacionesConsultas.jsp">Ubicaciones</a></li>
-                        <li><a href="/SIALSS_MULTI/hh/ExistenciaProyecto.jsp">Existencias por Proyecto</a></li>
-                    </ul>
-                </li>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">FACTURACIÓN<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                        <li><a href="/SIALSS_MULTI/AdministraRemisiones?Accion=ListaRemision">Administrar Remisiones</a></li>
-                        <!--                        <li><a href="/SIALSS_MULTI/DevolucionesFacturas?Accion=ListaDevolucion">Administrar Devoluciones</a></li>-->
-                    </ul>
-                </li>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">CONSULTAS<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                        <!--                        <li><a href="/SIALSS_MULTI/RedFria.jsp">Reporte Red Fría</a></li> -->
-                        <li><a href="/SIALSS_MULTI/reportes/Reporteador.jsp">Reporteador Estadística de Entrega</a></li>
-                        <li><a href="/SIALSS_MULTI/Reporte_incidencia.jsp">Reporte Incidencia Farmacia</a></li>
-                    </ul>
-                </li>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">CATÁLOGOS<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/medicamento.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Medicamento</a></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/modula/catalogoCB.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de CB</a></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/catalogoUnidades.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Unidades</a></li>
-
-                    </ul>
-                </li>
-                <%
-                } else if (tipo.equals("7")) {
-                    //Usuario Facturista
-                %>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">ENTRADAS<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                        <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/kardex/kardex.jsp">Kardex Claves</a></li>
-                        <li><a href="/SIALSS_MULTI/kardex/kardexPorDia.jsp">Kardex por día</a></li>
-                        <li><a href="/SIALSS_MULTI/hh/ubicacionesConsultas.jsp">Ubicaciones</a></li>
-                        <li><a href="/SIALSS_MULTI/hh/ExistenciaProyecto.jsp">Existencias por Proyecto</a></li>
-                        <li><a href="/SIALSS_MULTI/marbete.jsp">Marbete Manual</a></li>
-                    </ul>
-                </li>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">FACTURACIÓN<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                        <li><a href="/SIALSS_MULTI/requerimiento.jsp">Carga de Requerimiento</a></li>
-                        <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/ParametrofacturaU.jsp">Parametro Facturación por usuario Proyecto</a></li>
-                        <li class="divider"></li>
-                        
-                        <li><a href="/SIALSS_MULTI/facturaAtomaticaMich.jsp">Facturación Automática</a></li>
-                        <li><a href="/SIALSS_MULTI/facturacionManual.jsp">Facturación Manual</a></li>
-                        <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/DevolucionesFacturas?Accion=ListaRemision">Devoluciones Facturas</a></li>
-                        <li><a href="/SIALSS_MULTI/DevolucionesFacturas?Accion=ListaDevolucion">Administrar Devoluciones</a></li>
-                        <!--%
-                        }
-                        %-->
-                        <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/AdministraRemisionesProvisionales?Accion=ListaRemision">Administrar Remisiones Provisionales</a></li>
-
-                        <li><a href="/SIALSS_MULTI/AdministraRemisiones?Accion=ListaRemision">Administrar Remisiones</a></li>
-
-                        <!--                       -->
-                        <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/facturacion/cambioFechas.jsp">Recalendarizar/Multiples Remisiones</a></li>
-                        <li class="divider"></li>
-                        <!--<li><a href="/SIALSS_MULTI/DevolucionesFacturas?Accion=ListaRemision">Devoluciones Facturas</a></li>-->
-                        <li><a href="/SIALSS_MULTI/ModificarFolio?Accion=ListaRemision">Modificar Folio</a></li>
-
-
-                    </ul>
-                </li>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">CONSULTAS<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                        <li><a href="/SIALSS_MULTI/facturacion/Reporteador.jsp">Requerido Vs. Surtido</a></li> 
-                        <li><a href="/SIALSS_MULTI/reportes/Reporteador.jsp">Reporteador Estadística de Entrega</a></li>
-                        <li><a href="/SIALSS_MULTI/reportes/ConsultasExiInv.jsp">Inventario por mes Cedis</a></li>
-                        <!--  <li><a href="/SIALSS_MULTI/facturacion/Concentradoxdia.jsp">Concentrado Requerido por día</a></li> -->
-                        <li><a href="/SIALSS_MULTI/reportes/ConsultasExi.jsp">Consulta Existencia en Cedis</a></li>
-                        <li><a href="/SIALSS_MULTI/facturacion/ReqvsSurt.jsp">Nivel Abasto Diario</a></li>
-                        <li><a href="/SIALSS_MULTI/facturacion/ConsultasMovi.jsp">Consulta Movimiento</a></li>
-                        <!--li><a href="javascript:void(0)">Documentación</a>
-                            <ul class="nav" style="background-color: white; border: 1px solid #E7E7E7; ">
-                                <li><a href=" http ://187.176.10.53:3000/#/healthRecords/2504" style="color:black;">Medicamentos</a></li>
-                                <li><a href="http: //187.176.10.53:3000/#/healthRecords/2505" style="color:black;">Material de curación</a></li>
-                                <li><a href="http: //187.176.10.53:3000/#/certificates" style="color:black;">Certificados</a></li>
-                                <li><a href="http: //187.176.10.53:3000/#/devices" style="color:black;">Dispositivos Exentos</a></li>
-                            </ul>
-                        </li-->
-                        <li><a href="/SIALSS_MULTI/Reporte_incidencia.jsp">Reporte Incidencia Farmacia</a></li>
-                    </ul>
-                </li>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">CATÁLOGOS<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/medicamento.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Medicamento</a></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/catalogoUnidades.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Unidades</a></li>
-                        <!--li><a href="medicamentoUnidad.jsp">Catálogo de Medicamento por Unidad</a></li-->
-                        <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/CatalogoUnidadCargar.jsp">Carga de Medicamento por Unidad</a></li>
-                        <!--<li><a href="/SIALSS_MULTI/CatalogoUnidad.jsp">Catálogo de Medicamento por Unidad Michoacán</a></li>-->
-                    </ul>
-                </li>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">REQUERIMIENTOS<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                        <!--li><a href="Requerimientos/ExportarRequeLocal.jsp">Exportar</a></li-->
-
-                        <li><a href="/SIALSS_MULTI/Requerimientos/ProcesarRequeFarmacia.jsp">Procesar Farmacia</a></li>
-                    </ul>
-                </li>
-                <%
-                } else if (tipo.equals("8")) {
-                    //Usuario CROSSDOCK
-                %>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">ENTRADAS<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                        <li><a href="/SIALSS_MULTI/capturaCross.jsp">Entrada Manual</a></li>  
-                        <li><a href="/SIALSS_MULTI/verificarCompraAutoCross.jsp">Verificar OC (ORI)</a></li>
-                        <li><a href="/SIALSS_MULTI/reimpresionCross.jsp">Reimpresión de Remisiones</a></li>
-                        <li><a href="/SIALSS_MULTI/hh/ubicacionesConsultasCross.jsp">Ubicaciones</a></li>
-                        <!--<li><a href="/SIALSS_MULTI/hh/leerInsRedistClaveCross.jsp">Redistribución HH</a></li>-->
-                        <li><a href="/SIALSS_MULTI/marbete.jsp">Marbete Manual</a></li>
-                        
-                        <!--<li><a href="/SIALSS_MULTI/Marbetes/genMarbete.jsp">Generar Marbetes Surtido</a></li>-->
-                        <li><a href="/SIALSS_MULTI/kardex/kardex.jsp">Kardex Claves</a></li>
-                        <li><a href="/SIALSS_MULTI/kardex/kardexPorDia.jsp">Kardex por día</a></li>
-
-                    </ul>
-                </li>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">FACTURACIÓN<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                        <li><a href="/SIALSS_MULTI/facturacionManual.jsp">Facturación Manual</a></li>
-                        <li><a href="/SIALSS_MULTI/AdministraRemisiones?Accion=ListaRemision">Administrar Remisiones</a></li>
-                    </ul>
-                </li>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">CATÁLOGOS<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/medicamento.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Medicamento</a></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/catalogoProveedor.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Proveedores</a></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/marcas.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Marcas</a></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/modula/catalogoCB.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de CB</a></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/catalogoUnidades.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Unidades</a></li>
-                        <!--<li><a href="/SIALSS_MULTI/facturacion/catalogoArtIS.jsp">Catálogo de Insumo</a></li>
-                        <li><a href="facturacion/catalogoUniDis.jsp">Catálogo de Unidades</a></li-->
-                        <li><a href="/SIALSS_MULTI/medicamentoUnidad.jsp">Catálogo de Medicamento por Unidad</a></li>
-                    </ul>
-                </li>
-
-                <%
-                } else if (tipo.equals("9")) {
-                    //Jefe de Almacen
-                %>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">ENTRADAS<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-
-                        <li><a href="/SIALSS_MULTI/ordenesCompra/BajaOrdenCerrada.jsp">OC ENTREGADAS</a></li>   
-                        <li><a href="#"  onclick="window.open('/SIALSS_MULTI/verFoliosMCompras.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">VER OC</a></li>
-                        <li class="divider"></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/ConMov.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Concepto Movimiento</a></li>
-                        <li><a href="#"  onclick="window.open('/SIALSS_MULTI/semaforo.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Semaforización</a></li>                                              
-                        <li class="divider"></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/reimpresion.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Reimpresión de Remisiones</a></li>
-                        <li class="divider"></li>
-                        <li><a href="#"  onclick="window.open('/SIALSS_MULTI/kardex/kardex.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Kardex Claves</a></li>
-                        <li><a href="/SIALSS_MULTI/kardex/kardexPorDia.jsp">Kardex por día</a></li>
-                        <li><a href="/SIALSS_MULTI/hh/ubicacionesConsultas.jsp">Ubicaciones</a></li>
-                        <li><a href="/SIALSS_MULTI/hh/ExistenciaProyecto.jsp">Existencias por Proyecto</a></li>
-                        <li><a href="/SIALSS_MULTI/marbete.jsp">Marbete Manual</a></li>
-                        
-                        <!--<li><a href="/SIALSS_MULTI/Marbetes/genMarbete.jsp">Generar Marbetes Surtido</a></li>-->
-                         <!--<li><a href="/SIALSS_MULTI/hh/insumoNuevoRedist.jsp">Redistribución HH</a></li>  -->  
-                        <li class="divider"></li>
-                        <!--
-                        <li><a href="#"  onclick="window.open('/SIALSS_MULTI/modula/avisosIngreso.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Modula - Avisos de Ingreso</a></li>
-                        <li><a href="#"  onclick="window.open('/SIALSS_MULTI/modula/reabastecerModula.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Modula - Max - Min</a></li>
-                        -->
-                    </ul>
-                </li>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">FACTURACIÓN<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-
-                        <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/ParametrofacturaU.jsp">Parametro Facturación por usuario Proyecto</a></li>
-                        <li><a href="/SIALSS_MULTI/facturacion/CapturaMovi.jsp">Captura Movimiento</a></li>
-                        <li class="divider"></li>
-                        <!--
-                           <li><a href="#"  onclick="window.open('/SIALSS_MULTI/modula/modulaHistorico.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Histórico Modula</a></li>
-                        -->
-                      
-                        <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/AdministraRemisiones?Accion=ListaRemision">Administrar Remisiones</a></li>
-                        <li><a href="/SIALSS_MULTI/DevolucionesFacturas?Accion=ListaDevolucion">Administrar Devoluciones</a></li>
-
-
-
-
-                    </ul>
-                </li>
-
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">CONSULTAS<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                        <!--                        <li><a href="/SIALSS_MULTI/RedFria.jsp">Reporte Red Fría</a></li> -->
-                        <li><a href="/SIALSS_MULTI/facturacion/Reporteador.jsp">Requerido Vs. Surtido</a></li> 
-                        <!--  <li><a href="/SIALSS_MULTI/reportes/InvUnidades.jsp">Inventarios Unidades</a></li>-->  
-                        <li><a href="/SIALSS_MULTI/reportes/Reporteador.jsp">Reporteador Estadística de Entrega</a></li>
-                        <li><a href="/SIALSS_MULTI/reportes/ConsultasExiInv.jsp">Inventario por mes Cedis</a></li>
-                        <!--  <li><a href="/SIALSS_MULTI/facturacion/Concentradoxdia.jsp">Concentrado Requerido por día</a></li> -->
-                        <li><a href="/SIALSS_MULTI/ReporteProveedor/ReporteF.jsp">Reporte por Fecha Proveedor</a></li>
-                        <li><a href="/SIALSS_MULTI/reportes/ConsultasExi.jsp">Consulta Existencia en Cedis</a></li>
-                        <li class="divider"></li>
-                        <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/Almacen/Proximos.jsp">Reporte Proximos a Caducar</a></li>
-                        <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/Reporte_incidencia.jsp">Reporte Incidencia Farmacia</a></li>
-
-                    </ul>
-                </li>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">CATÁLOGOS<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/medicamento.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Medicamento</a></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/catalogoProveedor.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Proveedores</a></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/marcas.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Marcas</a></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/modula/catalogoCB.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de CB</a></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/catalogoUnidades.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Unidades</a></li>
-
-                        <!--li><a href="facturacion/catalogoUniDis.jsp">Catálogo de Unidades</a></li-->
-                    </ul>
-                </li>
-
-                <%
-                } else if (tipo.equals("10")) {
-                    //Usuario jefe SURTIDO
-                %>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">ENTRADAS<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                        <li><a href="#"  onclick="window.open('/SIALSS_MULTI/kardex/kardex.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Kardex Claves</a></li>
-                        <li><a href="/SIALSS_MULTI/kardex/kardexPorDia.jsp">Kardex por día</a></li>
-                        <li><a href="/SIALSS_MULTI/marbete.jsp">Marbete Manual</a></li>
-                        
-                        <!--<li><a href="/SIALSS_MULTI/Marbetes/genMarbete.jsp">Generar Marbetes Surtido</a></li>-->
-                        <li><a href="#"  onclick="window.open('/SIALSS_MULTI/hh/ubicacionesConsultas.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Ubicaciones</a></li>
-                        <li><a href="/SIALSS_MULTI/hh/ExistenciaProyecto.jsp">Existencias por Proyecto</a></li>
-
-                    </ul>
-                </li>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">FACTURACIÓN<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                        <li><a href="/SIALSS_MULTI/AdministraRemisiones?Accion=ListaRemision">Administrar Remisiones</a></li>
-
-
-                    </ul>
-                </li>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">CONSULTAS<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                        <!--                        <li><a href="/SIALSS_MULTI/RedFria.jsp">Reporte Red Fría</a></li> -->
-                        <li><a href="/SIALSS_MULTI/facturacion/Reporteador.jsp">Requerido Vs. Surtido</a></li> 
-                        <li><a href="/SIALSS_MULTI/reportes/Reporteador.jsp">Reporteador Estadística de Entrega</a></li>
-                    </ul>
-                </li>
-
-                <%
-                } else if (tipo.equals("11")) {
-                    //Usuario JEFE DE RECIBO
-                %>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">ENTRADAS<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                        <li><a href="/SIALSS_MULTI/cargarecibo.jsp">CARGAR OC</a></li>
-                        <li><a href="/SIALSS_MULTI/cargacaducos.jsp">CARGAR CADUCOS</a></li>
-                        <li><a href="/SIALSS_MULTI/hh/compraAuto3.jsp">Entrada Automática ORI</a></li> 
-                        <li><a href="/SIALSS_MULTI/captura.jsp">Entrada Manual</a></li>
-                        <li><a href="/SIALSS_MULTI/verificarCompraAuto.jsp">Verificar OC (ORI)</a></li>
-
-                        <li><a href="#"  onclick="window.open('/SIALSS_MULTI/verFoliosMCompras.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">VER OC</a></li>
-
-                        <li><a href="#"  onclick="window.open('/SIALSS_MULTI/ordenesCompra.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Órdenes de Compras</a></li>
-                        <li><a href="#"  onclick="window.open('/SIALSS_MULTI/kardex/kardex.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Kardex Claves</a></li>
-                        <li><a href="/SIALSS_MULTI/kardex/kardexPorDia.jsp">Kardex por día</a></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/reimpresion.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Reimpresión de Remisiones</a></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/reimpresionseco.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Reimpresión Remisiones Resguardo seco</a></li>
-
-                        <li><a href="/SIALSS_MULTI/hh/ubicacionesConsultas.jsp">Ubicaciones</a></li>
-                        <li><a href="/SIALSS_MULTI/hh/ExistenciaProyecto.jsp">Existencias por Proyecto</a></li>
-                        <li><a href="/SIALSS_MULTI/marbete.jsp">Marbete Manual</a></li>
-                      <!--<li><a href="/SIALSS_MULTI/hh/insumoNuevoRedist.jsp">Redistribución HH</a></li>  -->  
-
-                    </ul>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">CONSULTAS<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                        <li><a href="/SIALSS_MULTI/Reporte_incidencia.jsp">Reporte Incidencia Farmacia</a></li>
-                        <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/ReporteProveedor/ReporteF.jsp">Reporte por Fecha Proveedor</a></li>
-                    </ul>
-                </li>
-                <%
-                    if (usua.equals("CDavid") || usua.equals("robert") || usua.equals("AArriaga") || usua.equals("MVelazquez")) {
-                        //Usuario JEFE DE PROYECTO
-                %>
-                <li class="dropdown"> 
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">INVENTARIO<b class="caret"></b></a>
-                    <ul class="dropdown-menu"> 
-                        <li><a href="/SIALSS_MULTI/facturacion/CapturaMovi.jsp">Captura Movimiento</a></li>
-                        <li><a href="/SIALSS_MULTI/DevolucionesFacturas?Accion=ListaRemision">Devoluciones Facturas</a></li>
-                        <li><a href="/SIALSS_MULTI/DevolucionesFacturas?Accion=ListaDevolucion">Administrar Devoluciones</a></li>
-                    </ul>
-                </li>
-                <%
-                    }
-                %>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">CATÁLOGOS<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/medicamento.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Medicamento</a></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/catalogoProveedor.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Proveedores</a></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/marcas.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Marcas</a></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/modula/catalogoCB.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de CB</a></li>
-
-                    </ul>
-                </li>
-
-                <%
-                } else if (tipo.equals("12")) {
-                    //Usuario JEFE DE PROYECTO
-                %>
-                <li class="dropdown">
+                 <li class="dropdown">
                     <a href="#" class="dropdown-toggle" data-toggle="dropdown">ENTRADA<b class="caret"></b></a>
                     <ul class="dropdown-menu">
-                        <li><a href="/SIALSS_MULTI/ordenesCompra/cerrarOrden.jsp">CERRAR OC MANUAL</a></li>
+                        <li><a href="/SIALSS_AERO/cargacaducos.jsp">CARGAR CADUCOS</a></li>
+                        <li><a href="/SIALSS_AERO/requerimiento.jsp">CARGAR REQUERIMIENTO</a></li>
+                        <li><a href="/SIALSS_AERO/cargarecibo.jsp">CARGAR OC</a></li>
+                        <li><a href="/SIALSS_AERO/ordenesCompra/cerrarOrden.jsp">CERRAR OC MANUAL</a></li>
                         <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/ordenesCompra/BajaOrdenCerrada.jsp">OC ENTREGADAS</a></li>
+                        <li><a href="/SIALSS_AERO/hh/compraAuto3.jsp">INGRESO AUTOMATICO</a></li>
+                        <li><a href="/SIALSS_AERO/captura.jsp">INGRESO MANUAL</a></li>  
                         <li class="divider"></li>
-                        <li><a href="#"  onclick="window.open('/SIALSS_MULTI/ordenesCompra.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Órdenes de Compras</a></li>
-                        <li><a href="#"  onclick="window.open('/SIALSS_MULTI/verFoliosMCompras.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">VER OC</a></li>
-
+                        <li><a href="/SIALSS_AERO/ordenesCompra/BajaOrdenCerrada.jsp">OC ENTREGADAS</a></li>
+                        <li class="divider"></li>
+                        <li><a href="#"  onclick="window.open('/SIALSS_AERO/ordenesCompra.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Órdenes de Compras</a></li>
+                        <li><a href="#"  onclick="window.open('/SIALSS_AERO/verFoliosMCompras.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">VER OC</a></li>
+                        <li><a href="/SIALSS_AERO/verificarCompraAuto.jsp">VERIFICAR OC</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">FACTURACIÓN<b class="caret"></b></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="/SIALSS_AERO/DevolucionesFacturas?Accion=ListaRemision">Devoluciones Facturas</a></li>
+                        <li class="divider"></li>
+                        <li><a href="/SIALSS_AERO/facturaAtomaticaMich.jsp">Facturación Automática</a></li>
+                        <li><a href="/SIALSS_AERO/facturacionManual.jsp">Facturación Manual</a></li>
+                        <li class="divider"></li>
+                        <li><a href="/SIALSS_AERO/ModificarFolio?Accion=ListaRemision">Modificar Folio</a></li>
                     </ul>
                 </li>
 
                 <li class="dropdown"> 
                     <a href="#" class="dropdown-toggle" data-toggle="dropdown">INVENTARIO<b class="caret"></b></a>
                     <ul class="dropdown-menu"> 
-
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/ConMov.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Concepto Movimiento</a></li>
-
-                        <li><a href="/SIALSS_MULTI/hh/ExistenciaProyecto.jsp">Existencias por Proyecto</a></li>
-                        <li class="divider"></li> 
-                        <!--
-                       <li><a href="#"  onclick="window.open('/SIALSS_MULTI/modula/modulaHistorico.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Histórico Modula</a></li>
-                       <li><a href="#"  onclick="window.open('/SIALSS_MULTI/modula/avisosIngreso.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Modula - Avisos de Ingreso</a></li>
-                       <li><a href="#"  onclick="window.open('/SIALSS_MULTI/modula/reabastecerModula.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Modula - Max - Min</a></li>
-                       <li class="divider"></li>  
-                        -->
-                        <li><a href="/SIALSS_MULTI/kardex/kardex.jsp">Kardex Claves</a></li>
-                        <li><a href="/SIALSS_MULTI/kardex/kardexPorDia.jsp">Kardex por día</a></li>
+                        <li><a href="/SIALSS_AERO/facturacion/CapturaMovi.jsp">Captura Movimiento</a></li>
+                        <li class="divider"></li>
+                        <li><a href="#" onclick="window.open('/SIALSS_AERO/ConMov.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Concepto Movimiento</a></li>
+                        <li><a href="/SIALSS_AERO/ConcentradoxRuta">Concentrados por Ruta</a></li>
                         <li class="divider"></li>  
-                        <li><a href="/SIALSS_MULTI/hh/ubicacionesConsultas.jsp">Ubicaciones</a></li>
-
+                        <li><a href="/SIALSS_AERO/hh/ExistenciaProyecto.jsp">Existencias por Proyecto</a></li>
+                       
+                        <li class="divider"></li>  
+                        <li><a href="/SIALSS_AERO/kardex/kardex.jsp">Kardex Claves</a></li>
+                        <li><a href="/SIALSS_AERO/kardex/kardexPorDia.jsp">Kardex por día</a></li>
+                        <li class="divider"></li>  
+                        <li><a href="/SIALSS_AERO/hh/ubicacionesConsultas.jsp">Ubicaciones</a></li>
 
                     </ul>
                 </li>
                 <li class="dropdown"> 
                     <a href="#" class="dropdown-toggle" data-toggle="dropdown">PDF<b class="caret"></b></a>
                     <ul class="dropdown-menu">  
-                        <!-- <li><a href="/SIALSS_MULTI/DevolucionesFacturas?Accion=ListaDevolucion">Administrar Devoluciones</a></li>-->
-
-                        <li><a href="/SIALSS_MULTI/facturacion/reimp_movimientos.jsp">Administrar Movimientos</a></li>
-
-                        <li><a href="/SIALSS_MULTI/AdministraRemisiones?Accion=ListaRemision">Administrar Remisiones</a></li>
+                        <li><a href="/SIALSS_AERO/DevolucionesFacturas?Accion=ListaDevolucion">Administrar Devoluciones</a></li>
+                        <li><a href="/SIALSS_AERO/facturacion/reimp_movimientos.jsp">Administrar Movimientos</a></li>
+                        <li><a href="/SIALSS_AERO/AdministraRemisiones?Accion=ListaRemision">Administrar Remisiones</a></li>
                         <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/CostosRemisiones?Accion=ListaRemision">Costos Remisiones</a></li>
+                        <li><a href="/SIALSS_AERO/marbete.jsp">Marbete Manual</a></li>
+                        <li><a href="/SIALSS_AERO/Marbetes/genMarbete.jsp">Marbetes Surtido</a></li>
+                        <li><a href="/SIALSS_AERO/facturacion/cambioFechas.jsp">Multiples Remisiones / Recalendarizar</a></li>
                         <li class="divider"></li>
+                        <li><a href="#" onclick="window.open('/SIALSS_AERO/reimpresion.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Reimpresión Remisiones</a></li>
 
-                        <li class="divider"></li>
-
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/reimpresion.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Reimpresión Remisiones</a></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/reimpresionseco.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Reimpresión Remisiones Resguardo seco</a></li>
                     </ul>
                 </li>
                 <li class="dropdown">
                     <a href="#" class="dropdown-toggle" data-toggle="dropdown">CONSULTA<b class="caret"></b></a>
                     <ul class="dropdown-menu">
-                        <li><a href="/SIALSS_MULTI/facturacion/ConsultasMovi.jsp">Consulta Movimiento</a></li>
-                        <li><a href="/SIALSS_MULTI/facturacion/Reporteador.jsp">Requerido Vs. Surtido</a></li> 
-                        <!--  <li><a href="/SIALSS_MULTI/reportes/InvUnidades.jsp">Inventarios Unidades</a></li>--> 
-                        <li><a href="/SIALSS_MULTI/reportes/ConsultasExiInv.jsp">Inventario por mes Cedis</a></li>
-                        <!--  <li><a href="/SIALSS_MULTI/facturacion/Concentradoxdia.jsp">Concentrado Requerido por día</a></li> -->
+                       
+                        <li><a href="/SIALSS_AERO/reportes/ConsultasExi.jsp">Consulta Existencia en Cedis</a></li>
+                        <li><a href="/SIALSS_AERO/facturacion/ConsultasMovi.jsp">Consulta Movimiento</a></li>
+                        <li><a href="/SIALSS_AERO/facturacion/Concentradoxdia.jsp">Concentrado Requerido por día</a></li>
+                         <li class="divider"></li>
+                        <li><a href="/SIALSS_AERO/reportes/ConsultasExiInv.jsp">Inventario por mes Cedis</a></li>
                         <li class="divider"></li>
-
-                        <li><a href="#"  onclick="window.open('/SIALSS_MULTI/semaforo.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Semaforización</a></li>                                              
-
-                        <li><a href="/SIALSS_MULTI/reportes/ConsultasExi.jsp">Consulta Existencia en Cedis</a></li>
-                        <li><a href="/SIALSS_MULTI/facturacion/ReqvsSurt.jsp">Nivel Abasto Diario</a></li>
-                        <!--<li><a href="/SIALSS_MULTI/asf/asf.jsp?proyecto=2&nombre=Michoacan">ASF</a></li>-->
+                        <li><a href="/SIALSS_AERO/facturacion/ReqvsSurt.jsp">Nivel Abasto Diario</a></li>
+                       <li class="divider"></li>
+                        <li><a href="/SIALSS_AERO/facturacion/Reporteador.jsp">Requerido Vs. Surtido</a></li> 
+                        <li><a href="#"  onclick="window.open('/SIALSS_AERO/semaforo.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Semaforización</a></li>                                              
 
                     </ul>
                 </li>
                 <li class="dropdown">
                     <a href="#" class="dropdown-toggle" data-toggle="dropdown">REPORTE<b class="caret"></b></a>
                     <ul class="dropdown-menu">
-                        <li><a href="/SIALSS_MULTI/Reporte_incidencia.jsp">Reporte Incidencia Farmacia</a></li>
+                        
+                        <li><a href="/SIALSS_AERO/Reporte_incidencia.jsp">Reporte Incidencia Farmacia</a></li>
                         <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/ReporteProveedor/ReporteF.jsp">Reporte Fecha Proveedor</a></li>
+                        <li><a href="/SIALSS_AERO/ReporteProveedor/ReporteF.jsp">Reporte Fecha Proveedor</a></li>
                         <li class="divider"></li> 
-                        <li><a href="/SIALSS_MULTI/reportes/Reporteador.jsp">Reporteador Estadística de Entrega</a></li> 
+                        <li><a href="/SIALSS_AERO/reportes/Reporteador.jsp">Reporteador Estadística de Entrega</a></li> 
                         <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/Almacen/Proximos.jsp">Reporte Proximos a Caducar</a></li>
-                        <li class="divider"></li>
-                        <!--                       <li><a href="/SIALSS_MULTI/RedFria.jsp">Reporte Red Fría</a></li>-->
-
-
+                        <li><a href="/SIALSS_AERO/Almacen/Proximos.jsp">Reporte Proximos a Caducar</a></li>
                     </ul> 
                 </li>
 
                 <li class="dropdown">
                     <a href="#" class="dropdown-toggle" data-toggle="dropdown">CATALOGOS<b class="caret"></b></a>
                     <ul class="dropdown-menu">
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/modula/catalogoCB.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de CB</a></li>
-                        <li><a href="/SIALSS_MULTI/facturacion/catalogoArtIS.jsp">Catálogo de Insumo</a></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/marcas.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Marcas</a></li>
+                        <li><a href="#" onclick="window.open('/SIALSS_AERO/modula/catalogoCB.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de CB</a></li>
+                        <li><a href="#" onclick="window.open('/SIALSS_AERO/marcas.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Marcas</a></li>
                         <li class="divider"></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/medicamento.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Medicamento</a></li>
-
-                        <li><a href="medicamentoUnidad.jsp">Catálogo de Medicamento por Unidad</a></li>
-                        <!--<li><a href="/SIALSS_MULTI/CatalogoUnidad.jsp">Catálogo de Medicamento por Unidad Michoacán</a></li>-->
-                        <li><a href="/SIALSS_MULTI/CatalogoUnidadCargar.jsp">Carga de Medicamento por Unidad</a></li>
+                        <li><a href="#" onclick="window.open('/SIALSS_AERO/medicamento.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Medicamento</a></li>
                         <li class="divider"></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/catalogoProveedor.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Proveedores</a></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/catalogoUnidades.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Unidades</a></li>
-                        <li><a href="facturacion/catalogoUniDis.jsp">Cargar de Unidades</a></li>
+                        <li><a href="#" onclick="window.open('/SIALSS_AERO/catalogoProveedor.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Proveedores</a></li>
+                        <li><a href="#" onclick="window.open('/SIALSS_AERO/catalogoUnidades.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Unidades</a></li>
                     </ul>
                 </li>
-
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">FARMACIA<b class="caret"></b></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="/SIALSS_AERO/Requerimientos/ProcesarRequeFarmacia.jsp">Procesar Farmacia</a></li>
+                    </ul>
+                </li>
                 <li class="dropdown">
                     <a href="#" class="dropdown-toggle" data-toggle="dropdown">USUARIO<b class="caret"></b></a>
                     <ul class="dropdown-menu">
-
-                        <li><a href="/SIALSS_MULTI/ParametrofacturaU.jsp">Parametro de Usuario</a></li>
-                        <li><a href="/SIALSS_MULTI/ListaUsuario?Accion=ListaSuspendido">Reporte Usuario Suspendidos</a></li>
+                        <li><a href="/SIALSS_AERO/Password/EditaPasswordUsuario.jsp">Cambio Contraseña</a></li>
+                        <li><a href="/SIALSS_AERO/ParametrofacturaU.jsp">Parametro de Usuario</a></li>
                     </ul>
                 </li>
                 <%
-                } else if (tipo.equals("15")) {
-                    //Usuario CONSULTAS
+                } else if (tipo.equals("3")) {
+                    //Usuario COORDINADOR DE C.S
                 %>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">Catalogo<b class="caret"></b></a>
+               <li class="dropdown">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">ENTRADA<b class="caret"></b></a>
                     <ul class="dropdown-menu">
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/medicamento.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Medicamento</a></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/catalogoUnidades.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Unidades</a></li>
-                        <!--li><a href="medicamentoUnidad.jsp">Catálogo de Medicamento por Unidad</a></li-->
+                        <li><a href="/SIALSS_AERO/cargacaducos.jsp">CARGAR CADUCOS</a></li>
+                        <li><a href="/SIALSS_AERO/requerimiento.jsp">CARGAR REQUERIMIENTO</a></li>
+                        <li><a href="/SIALSS_AERO/cargarecibo.jsp">CARGAR OC</a></li>
+                        <li><a href="/SIALSS_AERO/ordenesCompra/cerrarOrden.jsp">CERRAR OC MANUAL</a></li>
                         <li class="divider"></li>
-
-                        <!--<li><a href="/SIALSS_MULTI/CatalogoUnidad.jsp">Catálogo de Medicamento por Unidad Michoacán</a></li>-->
+                        <li><a href="/SIALSS_AERO/hh/compraAuto3.jsp">INGRESO AUTOMATICO</a></li>
+                        <li><a href="/SIALSS_AERO/captura.jsp">INGRESO MANUAL</a></li>  
+                        <li class="divider"></li>
+                        <li><a href="/SIALSS_AERO/ordenesCompra/BajaOrdenCerrada.jsp">OC ENTREGADAS</a></li>
+                        <li class="divider"></li>
+                        <li><a href="#"  onclick="window.open('/SIALSS_AERO/ordenesCompra.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Órdenes de Compras</a></li>
+                        <li><a href="#"  onclick="window.open('/SIALSS_AERO/verFoliosMCompras.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">VER OC</a></li>
+                        <li><a href="/SIALSS_AERO/verificarCompraAuto.jsp">VERIFICAR OC</a></li>
                     </ul>
                 </li>
-                <%
-                } else if (tipo.equals("16")) {
-                    //Usuario modula surtido
-                %>
                 <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">ENTRADAS<b class="caret"></b></a>
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">FACTURACIÓN<b class="caret"></b></a>
                     <ul class="dropdown-menu">
-                        <li><a href="#"  onclick="window.open('/SIALSS_MULTI/kardex/kardex.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Kardex Claves</a></li>
-                        <li><a href="/SIALSS_MULTI/kardex/kardexPorDia.jsp">Kardex por día</a></li>
-                        <li><a href="/SIALSS_MULTI/marbete.jsp">Marbete Manual</a></li>
+                        <li><a href="/SIALSS_AERO/DevolucionesFacturas?Accion=ListaRemision">Devoluciones Facturas</a></li>
+                        <li class="divider"></li>
+                        <li><a href="/SIALSS_AERO/facturaAtomaticaMich.jsp">Facturación Automática</a></li>
+                        <li><a href="/SIALSS_AERO/facturacionManual.jsp">Facturación Manual</a></li>
+                        <li class="divider"></li>
+                        <li><a href="/SIALSS_AERO/ModificarFolio?Accion=ListaRemision">Modificar Folio</a></li>
+                    </ul>
+                </li>
+
+                <li class="dropdown"> 
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">INVENTARIO<b class="caret"></b></a>
+                    <ul class="dropdown-menu"> 
+                        <li><a href="/SIALSS_AERO/facturacion/CapturaMovi.jsp">Captura Movimiento</a></li>
+                        <li class="divider"></li>
+                        <li><a href="#" onclick="window.open('/SIALSS_AERO/ConMov.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Concepto Movimiento</a></li>
+                        <li><a href="/SIALSS_AERO/ConcentradoxRuta">Concentrados por Ruta</a></li>
+                        <li class="divider"></li>  
+                        <li><a href="/SIALSS_AERO/hh/ExistenciaProyecto.jsp">Existencias por Proyecto</a></li>
+                       
+                        <li class="divider"></li>  
+                        <li><a href="/SIALSS_AERO/kardex/kardex.jsp">Kardex Claves</a></li>
+                        <li><a href="/SIALSS_AERO/kardex/kardexPorDia.jsp">Kardex por día</a></li>
+                        <li class="divider"></li>  
+                        <li><a href="/SIALSS_AERO/hh/ubicacionesConsultas.jsp">Ubicaciones</a></li>
+
+                    </ul>
+                </li>
+                <li class="dropdown"> 
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">PDF<b class="caret"></b></a>
+                    <ul class="dropdown-menu">  
+                        <li><a href="/SIALSS_AERO/DevolucionesFacturas?Accion=ListaDevolucion">Administrar Devoluciones</a></li>
+                        <li><a href="/SIALSS_AERO/facturacion/reimp_movimientos.jsp">Administrar Movimientos</a></li>
+                        <li><a href="/SIALSS_AERO/AdministraRemisiones?Accion=ListaRemision">Administrar Remisiones</a></li>
+                        <li class="divider"></li>
+                        <li><a href="/SIALSS_AERO/marbete.jsp">Marbete Manual</a></li>
+                        <li><a href="/SIALSS_AERO/Marbetes/genMarbete.jsp">Marbetes Surtido</a></li>
+                        <li><a href="/SIALSS_AERO/facturacion/cambioFechas.jsp">Multiples Remisiones / Recalendarizar</a></li>
+                        <li class="divider"></li>
+                        <li><a href="#" onclick="window.open('/SIALSS_AERO/reimpresion.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Reimpresión Remisiones</a></li>
+
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">CONSULTA<b class="caret"></b></a>
+                    <ul class="dropdown-menu">
+                       
+                        <li><a href="/SIALSS_AERO/reportes/ConsultasExi.jsp">Consulta Existencia en Cedis</a></li>
+                        <li><a href="/SIALSS_AERO/facturacion/ConsultasMovi.jsp">Consulta Movimiento</a></li>
+                        <li><a href="/SIALSS_AERO/facturacion/Concentradoxdia.jsp">Concentrado Requerido por día</a></li>
+                         <li class="divider"></li>
+                        <li><a href="/SIALSS_AERO/reportes/ConsultasExiInv.jsp">Inventario por mes Cedis</a></li>
+                        <li class="divider"></li>
+                        <li><a href="/SIALSS_AERO/facturacion/ReqvsSurt.jsp">Nivel Abasto Diario</a></li>
+                       <li class="divider"></li>
+                        <li><a href="/SIALSS_AERO/facturacion/Reporteador.jsp">Requerido Vs. Surtido</a></li> 
+                        <li><a href="#"  onclick="window.open('/SIALSS_AERO/semaforo.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Semaforización</a></li>                                              
+
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">REPORTE<b class="caret"></b></a>
+                    <ul class="dropdown-menu">
                         
-                        <!--<li><a href="/SIALSS_MULTI/Marbetes/genMarbete.jsp">Generar Marbetes Surtido</a></li>-->
-                        <li><a href="#"  onclick="window.open('/SIALSS_MULTI/hh/ubicacionesConsultas.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Ubicaciones</a></li>
-                        <li><a href="/SIALSS_MULTI/hh/ExistenciaProyecto.jsp">Existencias por Proyecto</a></li>
-                        <!--<li><a href="/SIALSS_MULTI/hh/insumoNuevoRedist.jsp">Redistribución HH</a></li>-->
+                        <li><a href="/SIALSS_AERO/Reporte_incidencia.jsp">Reporte Incidencia Farmacia</a></li>
+                        <li class="divider"></li>
+                        <li><a href="/SIALSS_AERO/ReporteProveedor/ReporteF.jsp">Reporte Fecha Proveedor</a></li>
+                        <li class="divider"></li> 
+                        <li><a href="/SIALSS_AERO/reportes/Reporteador.jsp">Reporteador Estadística de Entrega</a></li> 
+                        <li class="divider"></li>
+                        <li><a href="/SIALSS_AERO/Almacen/Proximos.jsp">Reporte Proximos a Caducar</a></li>
+                    </ul> 
+                </li>
 
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">CATALOGOS<b class="caret"></b></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#" onclick="window.open('/SIALSS_AERO/modula/catalogoCB.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de CB</a></li>
+                        <li><a href="#" onclick="window.open('/SIALSS_AERO/marcas.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Marcas</a></li>
+                        <li class="divider"></li>
+                        <li><a href="#" onclick="window.open('/SIALSS_AERO/medicamento.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Medicamento</a></li>
+                        <li class="divider"></li>
+                        <li><a href="#" onclick="window.open('/SIALSS_AERO/catalogoProveedor.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Proveedores</a></li>
+                        <li><a href="#" onclick="window.open('/SIALSS_AERO/catalogoUnidades.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Unidades</a></li>
                     </ul>
                 </li>
                 <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">FACTURACIÓN<b class="caret"></b></a>
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">FARMACIA<b class="caret"></b></a>
                     <ul class="dropdown-menu">
-                        <li><a href="/SIALSS_MULTI/AdministraRemisiones?Accion=ListaRemision">Administrar Remisiones</a></li>
-                        <!--<li><a href="/SIALSS_MULTI/DevolucionesFacturas?Accion=ListaDevolucion">Administrar Devoluciones</a></li>-->
-
+                        <li><a href="/SIALSS_AERO/Requerimientos/ProcesarRequeFarmacia.jsp">Procesar Farmacia</a></li>
                     </ul>
                 </li>
                 <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">CONSULTAS<b class="caret"></b></a>
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">USUARIO<b class="caret"></b></a>
                     <ul class="dropdown-menu">
-                        <!--                        <li><a href="/SIALSS_MULTI/RedFria.jsp">Reporte Red Fría</a></li> -->
-                        <li><a href="/SIALSS_MULTI/facturacion/Reporteador.jsp">Requerido Vs. Surtido</a></li> 
+                          <li><a href="/SIALSS_AERO/Password/EditaPasswordUsuario.jsp">Cambio Contraseña</a></li>
+                        <li><a href="/SIALSS_AERO/ParametrofacturaU.jsp">Parametro de Usuario</a></li>
                     </ul>
                 </li>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">CATÁLOGOS<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/medicamento.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Medicamento</a></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/modula/catalogoCB.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de CB</a></li>
-                        <li><a href="/SIALSS_MULTI/facturacion/catalogoArtIS.jsp">Catálogo de Insumo</a></li> 
-                    </ul>
-                </li>
-
-
                 <%
-                } else if (tipo.equals("17")) {
-                    //Usuario Master
+                } else if (tipo.equals("4")) {
+                    //Usuario IES
                 %>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">ENTRADAS<b class="caret"></b></a>
+               
+                  <li class="dropdown">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">ENTRADA<b class="caret"></b></a>
                     <ul class="dropdown-menu">
+                        <li><a href="/SIALSS_AERO/ordenesCompra/cerrarOrden.jsp">CERRAR OC MANUAL</a></li>
                         <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/reimpresionCliente.jsp">Reimpresión de Remisiones</a></li>
+                        <li><a href="/SIALSS_AERO/ordenesCompra/BajaOrdenCerrada.jsp">OC ENTREGADAS</a></li>
                         <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/kardexClaveCliente.jsp">Kardex Claves</a></li>
-                        <li><a href="/SIALSS_MULTI/hh/ExistenciaProyectoCliente.jsp">Existencias por Proyecto</a></li>
-                        <!--<li><a href="hh/ExistenciaProyecto.jsp">Existencias por Todos Proyecto</a></li>-->
+                        <li><a href="#"  onclick="window.open('/SIALSS_AERO/ordenesCompra.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Órdenes de Compras</a></li>
+                        <li><a href="#"  onclick="window.open('/SIALSS_AERO/verFoliosMCompras.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">VER OC</a></li>
                     </ul>
                 </li>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">FACTURACIÓN<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                        <li><a href="/SIALSS_MULTI/AdministraRemisionesClientes?Accion=ListaRemision">Administrar Remisiones</a></li>
-                    </ul>
-                </li>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">CONSULTAS<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                        <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/hh/ExistenciaProyectoCompraDisp.jsp">Existencia Disponible</a></li>
-                    </ul>
-                </li>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">CATÁLOGOS<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                        <li><a href="/SIALSS_MULTI/medicamentoCliente.jsp">Catálogo</a></li>
-                    </ul>
-                </li>
+               
 
-                <%
-                } else if (tipo.equals("18")) {
-                    //Usuario MARBETES
-                %>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">ENTRADAS<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
+                <li class="dropdown"> 
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">INVENTARIO<b class="caret"></b></a>
+                    <ul class="dropdown-menu">   
+                        <li><a href="/SIALSS_AERO/hh/ExistenciaProyecto.jsp">Existencias por Proyecto</a></li>                       
+                        <li class="divider"></li>  
+                        <li><a href="/SIALSS_AERO/kardex/kardex.jsp">Kardex Claves</a></li>
+                        <li><a href="/SIALSS_AERO/kardex/kardexPorDia.jsp">Kardex por día</a></li>
+                        <li class="divider"></li>  
+                        <li><a href="/SIALSS_AERO/hh/ubicacionesConsultas.jsp">Ubicaciones</a></li>
 
-                        <li><a href="/SIALSS_MULTI/marbete.jsp">Marbete Manual</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown"> 
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">PDF<b class="caret"></b></a>
+                    <ul class="dropdown-menu">  
+                        <li><a href="/SIALSS_AERO/DevolucionesFacturas?Accion=ListaDevolucion">Administrar Devoluciones</a></li>
+                        <li><a href="/SIALSS_AERO/AdministraRemisiones?Accion=ListaRemision">Administrar Remisiones</a></li>
+                        <li class="divider"></li>
+                        <li><a href="/SIALSS_AERO/CostosRemisiones?Accion=ListaRemision">Costos Remisiones</a></li>
+                        <li class="divider"></li>
+                        <li><a href="#" onclick="window.open('/SIALSS_AERO/reimpresion.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Reimpresión Remisiones</a></li>
+
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">CONSULTA<b class="caret"></b></a>
+                    <ul class="dropdown-menu">
                        
-                        <!--<li><a href="/SIALSS_MULTI/Marbetes/genMarbete.jsp">Generar Marbetes Surtido</a></li>-->
-
-                    </ul>
-                </li>
-
-
-                <%
-                } else if (tipo.equals("19")) {
-                    //Consulta Master
-                %>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">ENTRADAS<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                        <li class="divider"></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/ConMov.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Concepto Movimiento</a></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/reimpresion.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Reimpresión de Remisiones</a></li>
-
-                        <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/kardex/kardex.jsp">Kardex Claves</a></li>
-                        <li><a href="/SIALSS_MULTI/kardex/kardexPorDia.jsp">Kardex por día</a></li>
-                        <li><a href="/SIALSS_MULTI/hh/ubicacionesConsultas.jsp">Ubicaciones</a></li>
-                        <li><a href="/SIALSS_MULTI/hh/ExistenciaProyecto.jsp">Existencias por Proyecto</a></li>
-                        <li><a href="/SIALSS_MULTI/marbete.jsp">Marbete Manual</a></li>
-                       
-                        <!--<li><a href="/SIALSS_MULTI/Marbetes/genMarbete.jsp">Generar Marbetes Surtido</a></li>-->
-                        <li><a href="/SIALSS_MULTI/Reporte_incidencia.jsp">Reporte Incidencia Farmacia</a></li>
-                        <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/Almacen/Proximos.jsp">Reporte Proximos a Caducar</a></li>
-                    </ul>
-                </li>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">FACTURACIÓN<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                        <li class="divider"></li>
-                        <!--                        <li><a href="/SIALSS_MULTI/DevolucionesFacturas?Accion=ListaDevolucion">Administrar Devoluciones</a></li>-->
-                        <li><a href="/SIALSS_MULTI/AdministraRemisiones?Accion=ListaRemision">Administrar Remisiones</a></li>
-
-
-                        <li class="divider"></li>
-
-                        <li><a href="/SIALSS_MULTI/facturacion/ConsultasMovi.jsp">Consulta Movimiento</a></li>
-                        <li><a href="/SIALSS_MULTI/facturacion/reimp_movimientos.jsp">Administrar Movimientos</a></li>
-                    </ul>
-                </li>
-
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">CONSULTAS<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                        <!--                        <li><a href="/SIALSS_MULTI/RedFria.jsp">Reporte Red Fría</a></li> -->
-                        <li><a href="/SIALSS_MULTI/facturacion/Reporteador.jsp">Requerido Vs. Surtido</a></li> 
-                        <!--  <li><a href="/SIALSS_MULTI/reportes/InvUnidades.jsp">Inventarios Unidades</a></li>--> 
-                        <li><a href="/SIALSS_MULTI/reportes/Reporteador.jsp">Reporteador Estadística de Entrega</a></li>
-                        <li><a href="/SIALSS_MULTI/reportes/ConsultasExiInv.jsp">Inventario por mes Cedis</a></li>
-                        <!--  <li><a href="/SIALSS_MULTI/facturacion/Concentradoxdia.jsp">Concentrado Requerido por día</a></li> -->
-                        <li><a href="/SIALSS_MULTI/ReporteProveedor/ReporteF.jsp">Reporte por Fecha Proveedor</a></li>
-                        <li><a href="/SIALSS_MULTI/reportes/ConsultasExi.jsp">Consulta Existencia en Cedis</a></li>
-                        <li><a href="/SIALSS_MULTI/facturacion/ReqvsSurt.jsp">Nivel Abasto Diario</a></li>
-                        <!--<li><a href="/SIALSS_MULTI/asf/asf.jsp?proyecto=2&nombre=Michoacan">ASF</a></li>-->
-                        <!--li><a href="/SIALSS_MULTI/javascript:void(0)">Documentación</a>
-                            <ul class="nav" style="background-color: white; border: 1px solid #E7E7E7; ">
-                                <li><a href="http ://187.176.10.53:3000/#/healthRecords/2504" style="color:black;">Medicamentos</a></li>
-                                <li><a href="http ://187.176.10.53:3000/#/healthRecords/2505" style="color:black;">Material de curación</a></li>
-                                <li><a href="http ://187.176.10.53:3000/#/certificates" style="color:black;">Certificados</a></li>
-                                <li><a href="http ://187.176.10.53:3000/#/devices" style="color:black;">Dispositivos Exentos</a></li>
-                            </ul>
-                        </li-->
+                        <li><a href="/SIALSS_AERO/reportes/ConsultasExi.jsp">Consulta Existencia en Cedis</a></li>
+                         <li class="divider"></li>
+                        <li><a href="/SIALSS_AERO/reportes/ConsultasExiInv.jsp">Inventario por mes Cedis</a></li>
+                       <li class="divider"></li>
+                        <li><a href="/SIALSS_AERO/facturacion/Reporteador.jsp">Requerido Vs. Surtido</a></li> 
+                        <li><a href="#"  onclick="window.open('/SIALSS_AERO/semaforo.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Semaforización</a></li>                                              
 
                     </ul>
                 </li>
                 <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">CATÁLOGOS<b class="caret"></b></a>
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">REPORTE<b class="caret"></b></a>
                     <ul class="dropdown-menu">
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/medicamento.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Medicamento</a></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/catalogoProveedor.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Proveedores</a></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/marcas.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Marcas</a></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/modula/catalogoCB.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de CB</a></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/catalogoUnidades.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Unidades</a></li>
-
-                        <!--li><a href="/SIALSS_MULTI/facturacion/catalogoUniDis.jsp">Catálogo de Unidades</a></li-->
-                        <li><a href="/SIALSS_MULTI/medicamentoUnidad.jsp">Catálogo de Medicamento por Unidad</a></li>
-                    </ul>
-                </li>
-                <%
-                } else if (tipo.equals("20")) {
-                    //Usuario JEFE EMBARQUES
-                %>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">ENTRADAS<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                        <li><a href="/SIALSS_MULTI/kardex/kardex.jsp">Kardex Claves</a></li>
-                        <li><a href="/SIALSS_MULTI/kardex/kardexPorDia.jsp">Kardex por día</a></li>
-                        <li><a href="/SIALSS_MULTI/hh/ubicacionesConsultas.jsp">Ubicaciones</a></li>
-                        <li><a href="/SIALSS_MULTI/hh/ExistenciaProyecto.jsp">Existencias por Proyecto</a></li>
-                        <!--<li><a href="/SIALSS_MULTI/hh/insumoNuevoRedist.jsp">Redistribución HH</a></li>-->
-                    </ul>
-                </li>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">FACTURACIÓN<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                        <li><a href="/SIALSS_MULTI/AdministraRemisiones?Accion=ListaRemision">Administrar Remisiones</a></li>
-                        <li><a href="/SIALSS_MULTI/CostosRemisiones?Accion=ListaRemision">Costos Remisiones</a></li>
-                        <!--                        <li><a href="/SIALSS_MULTI/DevolucionesFacturas?Accion=ListaDevolucion">Administrar Devoluciones</a></li>-->
-                    </ul>
-                </li>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">CONSULTAS<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                        <!--                        <li><a href="/SIALSS_MULTI/RedFria.jsp">Reporte Red Fría</a></li> -->
-                        <li><a href="/SIALSS_MULTI/reportes/Reporteador.jsp">Reporteador Estadística de Entrega</a></li>
-                        <li><a href="/SIALSS_MULTI/Reporte_incidencia.jsp">Reporte Incidencia Farmacia</a></li>
-                    </ul>
-                </li>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">CATÁLOGOS<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/medicamento.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Medicamento</a></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/modula/catalogoCB.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de CB</a></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/catalogoUnidades.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Unidades</a></li>
-
-                    </ul>
-                </li>
-                <%
-                } else if (tipo.equals("21")) {
-                    //Usuario MESA DE AYUDA
-                %>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">ENTRADAS<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                        <li><a href="/SIALSS_MULTI/kardex/kardex.jsp">Kardex Claves</a></li>
-                        <li><a href="/SIALSS_MULTI/kardex/kardexPorDia.jsp">Kardex por día</a></li>
-                        <li><a href="/SIALSS_MULTI/hh/ubicacionesConsultas.jsp">Ubicaciones</a></li>
-                        <li><a href="/SIALSS_MULTI/hh/ExistenciaProyecto.jsp">Existencias por Proyecto</a></li>
-                    </ul>
-                </li>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">FACTURACIÓN<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                         <li><a href="/SIALSS_MULTI/AdministraRemisiones?Accion=ListaRemision">Administrar Remisiones</a></li>
-                        <!-- <li><a href="/SIALSS_MULTI/DevolucionesFacturas?Accion=ListaDevolucion">Administrar Devoluciones</a></li>-->
-                    </ul>
-                </li>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">CONSULTAS<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                        <!--  <li><a href="/SIALSS_MULTI/reportes/InvUnidades.jsp">Inventarios Unidades</a></li>--> 
-                        <li><a href="/SIALSS_MULTI/reportes/Reporteador.jsp">Reporteador Estadística de Entrega</a></li>                    
-                        <!--  <li><a href="/SIALSS_MULTI/facturacion/Concentradoxdia.jsp">Concentrado Requerido por día</a></li> -->        
-                        <!--<li><a href="/SIALSS_MULTI/asf/asf.jsp?proyecto=2&nombre=Michoacan">ASF</a></li>-->                      
-                        <li><a href="/SIALSS_MULTI/Reporte_incidencia.jsp">Reporte Incidencia Farmacia</a></li>
-                    </ul>
-                </li>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">CATÁLOGOS<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/medicamento.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Medicamento</a></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/catalogoUnidades.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Unidades</a></li>
-                        <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/CatalogoUnidadCargar.jsp">Carga de Medicamento por Unidad</a></li>
-                        <!--<li><a href="/SIALSS_MULTI/CatalogoUnidad.jsp">Catálogo de Medicamento por Unidad Michoacán</a></li>-->
-
-                    </ul>
-                </li>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">REQUERIMIENTOS<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-
-                        <li><a href="/SIALSS_MULTI/Requerimientos/ProcesarRequeFarmacia.jsp">Procesar Farmacia</a></li>
-                    </ul>
-                </li>
-
-                <%
-                } else if (tipo.equals("22")) {
-                    //Usuario BECARIO
-                %>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">ENTRADAS<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                        <li><a href="/SIALSS_MULTI/kardex/kardex.jsp">Kardex Claves</a></li>
-                        <li><a href="/SIALSS_MULTI/kardex/kardexPorDia.jsp">Kardex por día</a></li>
-                        <li><a href="/SIALSS_MULTI/hh/ubicacionesConsultas.jsp">Ubicaciones</a></li>
-                        <li><a href="/SIALSS_MULTI/hh/ExistenciaProyecto.jsp">Existencias por Proyecto</a></li>
-                        <!--<li><a href="/SIALSS_MULTI/hh/insumoNuevoRedist.jsp">Redistribución HH</a></li>  -->  
-                        <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/marbete.jsp">Marbete Manual</a></li>
-                       
-                        <!--<li><a href="/SIALSS_MULTI/Marbetes/genMarbete.jsp">Generar Marbetes Surtido</a></li>-->
-                    </ul>
-                </li>
-
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">CONSULTAS<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-
-                        <li><a href="/SIALSS_MULTI/facturacion/Reporteador.jsp">Requerido Vs. Surtido</a></li> 
-                        <li><a href="/SIALSS_MULTI/reportes/ConsultasExiInv.jsp">Inventario por mes Cedis</a></li>
-                        <!--  <li><a href="/SIALSS_MULTI/facturacion/Concentradoxdia.jsp">Concentrado Requerido por día</a></li> -->
-                        <li><a href="/SIALSS_MULTI/ReporteProveedor/ReporteF.jsp">Reporte por Fecha Proveedor</a></li>
-                        <li><a href="/SIALSS_MULTI/reportes/ConsultasExi.jsp">Consulta Existencia en Cedis</a></li>
-                        <li><a href="/SIALSS_MULTI/facturacion/ReqvsSurt.jsp">Nivel Abasto Diario</a></li>
-                    </ul>
-                </li>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">CATÁLOGOS<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/medicamento.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Medicamento</a></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/catalogoProveedor.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Proveedores</a></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/marcas.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Marcas</a></li>                      
-                    </ul>
-                </li>
-
-                <%
-                } else if (tipo.equals("23")) {
-                    //Usuario AXULIAR INVENTARIO
-                %>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">ENTRADAS<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                        <li><a href="/SIALSS_MULTI/kardex/kardex.jsp">Kardex Claves</a></li>
-                        <li><a href="/SIALSS_MULTI/kardex/kardexPorDia.jsp">Kardex por día</a></li>
-                        <li><a href="/SIALSS_MULTI/hh/ubicacionesConsultas.jsp">Ubicaciones</a></li>
-                        <li><a href="/SIALSS_MULTI/hh/ExistenciaProyecto.jsp">Existencias por Proyecto</a></li>
-                       <!--<li><a href="/SIALSS_MULTI/hh/insumoNuevoRedist.jsp">Redistribución HH</a></li>  -->  
-
-                    </ul>
-                </li>
-
-
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">CONSULTAS<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                        <!--                        <li><a href="/SIALSS_MULTI/RedFria.jsp">Reporte Red Fría</a></li> -->
-                        <li><a href="/SIALSS_MULTI/facturacion/Reporteador.jsp">Requerido Vs. Surtido</a></li> 
-                        <!--  <li><a href="/SIALSS_MULTI/reportes/InvUnidades.jsp">Inventarios Unidades</a></li>--> 
-                        <li><a href="/SIALSS_MULTI/reportes/Reporteador.jsp">Reporteador Estadística de Entrega</a></li>
-                        <li><a href="/SIALSS_MULTI/reportes/ConsultasExiInv.jsp">Inventario por mes Cedis</a></li>
-                        <!--  <li><a href="/SIALSS_MULTI/facturacion/Concentradoxdia.jsp">Concentrado Requerido por día</a></li> -->
-                        <li><a href="/SIALSS_MULTI/ReporteProveedor/ReporteF.jsp">Reporte por Fecha Proveedor</a></li>
-                        <li><a href="/SIALSS_MULTI/reportes/ConsultasExi.jsp">Consulta Existencia en Cedis</a></li>
-                        <li><a href="/SIALSS_MULTI/Almacen/Proximos.jsp">Reporte Proximos a Caducar</a></li>
-                        <li><a href="/SIALSS_MULTI/Reporte_incidencia.jsp">Reporte Incidencia Farmacia</a></li>
-                    </ul>
-                </li>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">CATÁLOGOS<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/medicamento.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Medicamento</a></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/catalogoProveedor.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Proveedores</a></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/marcas.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Marcas</a></li>                      
-                    </ul>
-                </li>
-                <%} else if (tipo.equals("25")) {
-//JEFE DE OPERACIONES
-                %>
-
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">ENTRADAS<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-
-                        <li><a href="/SIALSS_MULTI/ordenesCompra/BajaOrdenCerrada.jsp">OC ENTREGADAS</a></li>   
-                        <li><a href="#"  onclick="window.open('/SIALSS_MULTI/verFoliosMCompras.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">VER OC</a></li>
-                        <li class="divider"></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/ConMov.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Concepto Movimiento</a></li>
-                        <li><a href="#"  onclick="window.open('/SIALSS_MULTI/semaforo.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Semaforización</a></li>                                              
-                        <li class="divider"></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/reimpresion.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Reimpresión de Remisiones</a></li>
-                        <li class="divider"></li>
-                        <li><a href="#"  onclick="window.open('/SIALSS_MULTI/kardex/kardex.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Kardex Claves</a></li>
-                        <li><a href="/SIALSS_MULTI/kardex/kardexPorDia.jsp">Kardex por día</a></li>
-                        <li><a href="/SIALSS_MULTI/hh/ubicacionesConsultas.jsp">Ubicaciones</a></li>
-                        <li><a href="/SIALSS_MULTI/hh/ExistenciaProyecto.jsp">Existencias por Proyecto</a></li>
-                        <li><a href="/SIALSS_MULTI/marbete.jsp">Marbete Manual</a></li>
-                       
-                        <!--<li><a href="/SIALSS_MULTI/Marbetes/genMarbete.jsp">Generar Marbetes Surtido</a></li>-->
-                        <!--<li><a href="/SIALSS_MULTI/hh/insumoNuevoRedist.jsp">Redistribución HH</a></li>  -->  
-                        <!--
-                        <li class="divider"></li>
-                        <li><a href="#"  onclick="window.open('/SIALSS_MULTI/modula/avisosIngreso.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Modula - Avisos de Ingreso</a></li>
-                        <li><a href="#"  onclick="window.open('/SIALSS_MULTI/modula/reabastecerModula.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Modula - Max - Min</a></li>
-                        -->
-                    </ul>
-                </li>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">FACTURACIÓN<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-
-                    
-                        <li><a href="/SIALSS_MULTI/ParametrofacturaU.jsp">Parametro Facturación por usuario Proyecto</a></li>
-                        <li class="divider"></li>
-                        <!--
-                           <li><a href="#"  onclick="window.open('/SIALSS_MULTI/modula/modulaHistorico.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Histórico Modula</a></li>
-                        -->
-                       
-
-                        <!--                        <li><a href="/SIALSS_MULTI/DevolucionesFacturas?Accion=ListaDevolucion">Administrar Devoluciones</a></li>-->
-
-                        <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/AdministraRemisiones?Accion=ListaRemision">Administrar Remisiones</a></li>
-                        <li><a href="/SIALSS_MULTI/facturacion/reimp_movimientos.jsp">Administrar Movimientos</a></li>
-                        <li><a href="/SIALSS_MULTI/facturacion/ConsultasMovi.jsp">Consulta Movimiento</a></li>
-                        <li><a href="/SIALSS_MULTI/facturacion/CapturaMovi.jsp">Captura Movimiento</a></li>
                         
-
-                    </ul>
+                        <li><a href="/SIALSS_AERO/Reporte_incidencia.jsp">Reporte Incidencia Farmacia</a></li>
+                        <li class="divider"></li>
+                        <li><a href="/SIALSS_AERO/ReporteProveedor/ReporteF.jsp">Reporte Fecha Proveedor</a></li>
+                        <li class="divider"></li> 
+                        <li><a href="/SIALSS_AERO/reportes/Reporteador.jsp">Reporteador Estadística de Entrega</a></li> 
+                        <li class="divider"></li>
+                        <li><a href="/SIALSS_AERO/Almacen/Proximos.jsp">Reporte Proximos a Caducar</a></li>
+                    </ul> 
                 </li>
 
                 <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">CONSULTAS<b class="caret"></b></a>
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">CATALOGOS<b class="caret"></b></a>
                     <ul class="dropdown-menu">
-                        <!--                        <li><a href="/SIALSS_MULTI/RedFria.jsp">Reporte Red Fría</a></li> -->
-                        <li><a href="/SIALSS_MULTI/facturacion/Reporteador.jsp">Requerido Vs. Surtido</a></li> 
-                        <!--  <li><a href="/SIALSS_MULTI/reportes/InvUnidades.jsp">Inventarios Unidades</a></li>--> 
-                        <li><a href="/SIALSS_MULTI/reportes/Reporteador.jsp">Reporteador Estadística de Entrega</a></li>
-                        <li><a href="/SIALSS_MULTI/reportes/ConsultasExiInv.jsp">Inventario por mes Cedis</a></li>
-                        <!--  <li><a href="/SIALSS_MULTI/facturacion/Concentradoxdia.jsp">Concentrado Requerido por día</a></li> -->
-                        <li><a href="/SIALSS_MULTI/ReporteProveedor/ReporteF.jsp">Reporte por Fecha Proveedor</a></li>
-                        <li><a href="/SIALSS_MULTI/reportes/ConsultasExi.jsp">Consulta Existencia en Cedis</a></li>
+                        <li><a href="#" onclick="window.open('/SIALSS_AERO/modula/catalogoCB.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de CB</a></li>
+                        <li><a href="#" onclick="window.open('/SIALSS_AERO/marcas.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Marcas</a></li>
                         <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/Almacen/Proximos.jsp">Reporte Proximos a Caducar</a></li>                     
-                        <li><a href="/SIALSS_MULTI/Reporte_incidencia.jsp">Reporte Incidencia Farmacia</a></li>
-
+                        <li><a href="#" onclick="window.open('/SIALSS_AERO/medicamento.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Medicamento</a></li>
+                        <li class="divider"></li>
+                        <li><a href="#" onclick="window.open('/SIALSS_AERO/catalogoProveedor.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Proveedores</a></li>
+                        <li><a href="#" onclick="window.open('/SIALSS_AERO/catalogoUnidades.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Unidades</a></li>
                     </ul>
                 </li>
+                
                 <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">CATÁLOGOS<b class="caret"></b></a>
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">USUARIO<b class="caret"></b></a>
                     <ul class="dropdown-menu">
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/medicamento.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Medicamento</a></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/catalogoProveedor.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Proveedores</a></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/marcas.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Marcas</a></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/modula/catalogoCB.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de CB</a></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/catalogoUnidades.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Unidades</a></li>
-
-                        <!--li><a href="facturacion/catalogoUniDis.jsp">Catálogo de Unidades</a></li-->
+                          <li><a href="/SIALSS_AERO/Password/EditaPasswordUsuario.jsp">Cambio Contraseña</a></li>
                     </ul>
                 </li>
 
-                <% } else if (tipo.equals("26")) {
-                    //RESP. SANITARIO%>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">ENTRADAS<b class="caret"></b></a>
+                
+                
+                <%
+                } else if (tipo.equals("5")) {
+                    //Usuario ADMIN ALMACEN
+                %>
+                 <li class="dropdown">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">ENTRADA<b class="caret"></b></a>
                     <ul class="dropdown-menu">
+                        <li><a href="/SIALSS_AERO/ordenesCompra/cerrarOrden.jsp">CERRAR OC MANUAL</a></li>
+                        <li class="divider"></li>
+                        <li><a href="/SIALSS_AERO/ordenesCompra/BajaOrdenCerrada.jsp">OC ENTREGADAS</a></li>
+                        <li class="divider"></li>
+                        <li><a href="#"  onclick="window.open('/SIALSS_AERO/ordenesCompra.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Órdenes de Compras</a></li>
+                        <li><a href="#"  onclick="window.open('/SIALSS_AERO/verFoliosMCompras.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">VER OC</a></li>
+                    </ul>
+                </li>
+               
 
-                        <li><a href="/SIALSS_MULTI/ordenesCompra/BajaOrdenCerrada.jsp">OC ENTREGADAS</a></li>   
-                        <li><a href="#"  onclick="window.open('/SIALSS_MULTI/verFoliosMCompras.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">VER OC</a></li>
+                <li class="dropdown"> 
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">INVENTARIO<b class="caret"></b></a>
+                    <ul class="dropdown-menu"> 
+                        <li><a href="/SIALSS_AERO/facturacion/CapturaMovi.jsp">Captura Movimiento</a></li>
                         <li class="divider"></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/ConMov.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Concepto Movimiento</a></li>
-                        <li><a href="#"  onclick="window.open('/SIALSS_MULTI/semaforo.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Semaforización</a></li>                                              
-                        <li class="divider"></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/reimpresion.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Reimpresión de Remisiones</a></li>
-                        <li class="divider"></li>
-                        <li><a href="#"  onclick="window.open('/SIALSS_MULTI/kardex/kardex.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Kardex Claves</a></li>
-                        <li><a href="/SIALSS_MULTI/kardex/kardexPorDia.jsp">Kardex por día</a></li>
-                        <li><a href="/SIALSS_MULTI/hh/ubicacionesConsultas.jsp">Ubicaciones</a></li>
-                        <li><a href="/SIALSS_MULTI/hh/ExistenciaProyecto.jsp">Existencias por Proyecto</a></li>
-                        <li><a href="/SIALSS_MULTI/marbete.jsp">Marbete Manual</a></li>
+                        <li><a href="#" onclick="window.open('/SIALSS_AERO/ConMov.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Concepto Movimiento</a></li>
+                        <li><a href="/SIALSS_AERO/ConcentradoxRuta">Concentrados por Ruta</a></li>
+                        <li class="divider"></li>  
+                        <li><a href="/SIALSS_AERO/hh/ExistenciaProyecto.jsp">Existencias por Proyecto</a></li>
                        
-                        <!--<li><a href="/SIALSS_MULTI/Marbetes/genMarbete.jsp">Generar Marbetes Surtido</a></li>-->
-                         <!--<li><a href="/SIALSS_MULTI/hh/insumoNuevoRedist.jsp">Redistribución HH</a></li>  -->  
-                        <!--
-                        <li class="divider"></li>
-                        <li><a href="#"  onclick="window.open('/SIALSS_MULTI/modula/avisosIngreso.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Modula - Avisos de Ingreso</a></li>
-                        <li><a href="#"  onclick="window.open('/SIALSS_MULTI/modula/reabastecerModula.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Modula - Max - Min</a></li>
-                        -->
-                    </ul>
-                </li>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">FACTURACIÓN<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-
-                        <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/ParametrofacturaU.jsp">Parametro Facturación por usuario Proyecto</a></li>
-                        <li class="divider"></li>
-                        <!--
-                           <li><a href="#"  onclick="window.open('/SIALSS_MULTI/modula/modulaHistorico.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Histórico Modula</a></li>
-                        -->
-                        <li class="divider"></li>
-                        <li class="divider"></li>
-
-                        <!--                        <li><a href="/SIALSS_MULTI/DevolucionesFacturas?Accion=ListaDevolucion">Administrar Devoluciones</a></li>-->
-                        <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/facturacion/ConsultasMovi.jsp">Consulta Movimiento</a></li>
-                        <li><a href="/SIALSS_MULTI/facturacion/CapturaMovi.jsp">Captura Movimiento</a></li>
-                        <li><a href="/SIALSS_MULTI/facturacion/reimp_movimientos.jsp">Administrar Movimientos</a></li>
+                        <li class="divider"></li>  
+                        <li><a href="/SIALSS_AERO/kardex/kardex.jsp">Kardex Claves</a></li>
+                        <li><a href="/SIALSS_AERO/kardex/kardexPorDia.jsp">Kardex por día</a></li>
+                        <li class="divider"></li>  
+                        <li><a href="/SIALSS_AERO/hh/ubicacionesConsultas.jsp">Ubicaciones</a></li>
 
                     </ul>
                 </li>
-
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">CONSULTAS<b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                        <!--                        <li><a href="/SIALSS_MULTI/RedFria.jsp">Reporte Red Fría</a></li> -->
-                        <li><a href="/SIALSS_MULTI/facturacion/Reporteador.jsp">Requerido Vs. Surtido</a></li> 
-                        <!--  <li><a href="/SIALSS_MULTI/reportes/InvUnidades.jsp">Inventarios Unidades</a></li>--> 
-                        <li><a href="/SIALSS_MULTI/reportes/Reporteador.jsp">Reporteador Estadística de Entrega</a></li>
-                        <li><a href="/SIALSS_MULTI/reportes/ConsultasExiInv.jsp">Inventario por mes Cedis</a></li>
-                        <!--  <li><a href="/SIALSS_MULTI/facturacion/Concentradoxdia.jsp">Concentrado Requerido por día</a></li> -->
-                        <li><a href="/SIALSS_MULTI/ReporteProveedor/ReporteF.jsp">Reporte por Fecha Proveedor</a></li>
-                        <li><a href="/SIALSS_MULTI/reportes/ConsultasExi.jsp">Consulta Existencia en Cedis</a></li>
+                <li class="dropdown"> 
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">PDF<b class="caret"></b></a>
+                    <ul class="dropdown-menu">  
+                        <li><a href="/SIALSS_AERO/DevolucionesFacturas?Accion=ListaDevolucion">Administrar Devoluciones</a></li>
+                        <li><a href="/SIALSS_AERO/facturacion/reimp_movimientos.jsp">Administrar Movimientos</a></li>
+                        <li><a href="/SIALSS_AERO/AdministraRemisiones?Accion=ListaRemision">Administrar Remisiones</a></li>
                         <li class="divider"></li>
+                        <li><a href="/SIALSS_AERO/marbete.jsp">Marbete Manual</a></li>
+                        <li><a href="/SIALSS_AERO/Marbetes/genMarbete.jsp">Marbetes Surtido</a></li>
+                        <li><a href="/SIALSS_AERO/facturacion/cambioFechas.jsp">Multiples Remisiones / Recalendarizar</a></li>
                         <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/Almacen/Proximos.jsp">Reporte Proximos a Caducar</a></li>
-                        <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/Reporte_incidencia.jsp">Reporte Incidencia Farmacia</a></li>
+                        <li><a href="#" onclick="window.open('/SIALSS_AERO/reimpresion.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Reimpresión Remisiones</a></li>
+                        <li><a href="#" onclick="window.open('/SIALSS_AERO/reimpresionseco.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Reimpresión Remisiones Resguardo seco</a></li>
 
                     </ul>
                 </li>
                 <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">CATÁLOGOS<b class="caret"></b></a>
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">CONSULTA<b class="caret"></b></a>
                     <ul class="dropdown-menu">
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/medicamento.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Medicamento</a></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/catalogoProveedor.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Proveedores</a></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/marcas.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Marcas</a></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/modula/catalogoCB.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de CB</a></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/catalogoUnidades.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Unidades</a></li>
+                       
+                        <li><a href="/SIALSS_AERO/reportes/ConsultasExi.jsp">Consulta Existencia en Cedis</a></li>
+                        <li><a href="/SIALSS_AERO/facturacion/ConsultasMovi.jsp">Consulta Movimiento</a></li>
+                        <li><a href="/SIALSS_AERO/facturacion/Concentradoxdia.jsp">Concentrado Requerido por día</a></li>
+                         <li class="divider"></li>
+                        <li><a href="/SIALSS_AERO/reportes/ConsultasExiInv.jsp">Inventario por mes Cedis</a></li>
+                        <li class="divider"></li>
+                        <li><a href="/SIALSS_AERO/facturacion/ReqvsSurt.jsp">Nivel Abasto Diario</a></li>
+                       <li class="divider"></li>
+                        <li><a href="/SIALSS_AERO/facturacion/Reporteador.jsp">Requerido Vs. Surtido</a></li> 
+                        <li><a href="#"  onclick="window.open('/SIALSS_AERO/semaforo.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Semaforización</a></li>                                              
 
-                        <!--li><a href="facturacion/catalogoUniDis.jsp">Catálogo de Unidades</a></li-->
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">REPORTE<b class="caret"></b></a>
+                    <ul class="dropdown-menu">
+                        
+                        <li><a href="/SIALSS_AERO/Reporte_incidencia.jsp">Reporte Incidencia Farmacia</a></li>
+                        <li class="divider"></li>
+                        <li><a href="/SIALSS_AERO/ReporteProveedor/ReporteF.jsp">Reporte Fecha Proveedor</a></li>
+                        <li class="divider"></li> 
+                        <li><a href="/SIALSS_AERO/reportes/Reporteador.jsp">Reporteador Estadística de Entrega</a></li> 
+                        <li class="divider"></li>
+                        <li><a href="/SIALSS_AERO/Almacen/Proximos.jsp">Reporte Proximos a Caducar</a></li>
+                    </ul> 
+                </li>
+
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">CATALOGOS<b class="caret"></b></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#" onclick="window.open('/SIALSS_AERO/modula/catalogoCB.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de CB</a></li>
+                        <li><a href="#" onclick="window.open('/SIALSS_AERO/marcas.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Marcas</a></li>
+                        <li class="divider"></li>
+                        <li><a href="#" onclick="window.open('/SIALSS_AERO/medicamento.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Medicamento</a></li>
+                        <li class="divider"></li>
+                        <li><a href="#" onclick="window.open('/SIALSS_AERO/catalogoProveedor.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Proveedores</a></li>
+                        <li><a href="#" onclick="window.open('/SIALSS_AERO/catalogoUnidades.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Unidades</a></li>
+                    </ul>
+                </li>
+                
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">USUARIO<b class="caret"></b></a>
+                    <ul class="dropdown-menu">
+                         <li><a href="/SIALSS_AERO/Password/EditaPasswordUsuario.jsp">Cambio Contraseña</a></li>
+                        <li><a href="/SIALSS_AERO/ParametrofacturaU.jsp">Parametro de Usuario</a></li>
+                    </ul>
+                </li>
+                <%
+                } else if (tipo.equals("6")) {
+                    //Usuario GERENCIA
+                %>
+                 <li class="dropdown">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">ENTRADA<b class="caret"></b></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="/SIALSS_AERO/ordenesCompra/cerrarOrden.jsp">CERRAR OC MANUAL</a></li>
+                        <li class="divider"></li>
+                        <li><a href="/SIALSS_AERO/ordenesCompra/BajaOrdenCerrada.jsp">OC ENTREGADAS</a></li>
+                        <li class="divider"></li>
+                        <li><a href="#"  onclick="window.open('/SIALSS_AERO/ordenesCompra.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Órdenes de Compras</a></li>
+                        <li><a href="#"  onclick="window.open('/SIALSS_AERO/verFoliosMCompras.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">VER OC</a></li>
+                    </ul>
+                </li>
+               
+
+                <li class="dropdown"> 
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">INVENTARIO<b class="caret"></b></a>
+                    <ul class="dropdown-menu">   
+                        <li><a href="/SIALSS_AERO/hh/ExistenciaProyecto.jsp">Existencias por Proyecto</a></li>                       
+                        <li class="divider"></li>  
+                        <li><a href="/SIALSS_AERO/kardex/kardex.jsp">Kardex Claves</a></li>
+                        <li><a href="/SIALSS_AERO/kardex/kardexPorDia.jsp">Kardex por día</a></li>
+                        <li class="divider"></li>  
+                        <li><a href="/SIALSS_AERO/hh/ubicacionesConsultas.jsp">Ubicaciones</a></li>
+
+                    </ul>
+                </li>
+                <li class="dropdown"> 
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">PDF<b class="caret"></b></a>
+                    <ul class="dropdown-menu">  
+                        <li><a href="/SIALSS_AERO/DevolucionesFacturas?Accion=ListaDevolucion">Administrar Devoluciones</a></li>
+                        <li><a href="/SIALSS_AERO/facturacion/reimp_movimientos.jsp">Administrar Movimientos</a></li>
+                        <li><a href="/SIALSS_AERO/AdministraRemisiones?Accion=ListaRemision">Administrar Remisiones</a></li>
+                        <li class="divider"></li>
+                        <li><a href="/SIALSS_AERO/CostosRemisiones?Accion=ListaRemision">Costos Remisiones</a></li>
+                        <li class="divider"></li>
+                        <li><a href="#" onclick="window.open('/SIALSS_AERO/reimpresion.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Reimpresión Remisiones</a></li>
+
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">CONSULTA<b class="caret"></b></a>
+                    <ul class="dropdown-menu">
+                       
+                        <li><a href="/SIALSS_AERO/reportes/ConsultasExi.jsp">Consulta Existencia en Cedis</a></li>
+                        <li><a href="/SIALSS_AERO/facturacion/ConsultasMovi.jsp">Consulta Movimiento</a></li>
+                        <li><a href="/SIALSS_AERO/facturacion/Concentradoxdia.jsp">Concentrado Requerido por día</a></li>
+                         <li class="divider"></li>
+                        <li><a href="/SIALSS_AERO/reportes/ConsultasExiInv.jsp">Inventario por mes Cedis</a></li>
+                        <li class="divider"></li>
+                        <li><a href="/SIALSS_AERO/facturacion/ReqvsSurt.jsp">Nivel Abasto Diario</a></li>
+                       <li class="divider"></li>
+                        <li><a href="/SIALSS_AERO/facturacion/Reporteador.jsp">Requerido Vs. Surtido</a></li> 
+                        <li><a href="#"  onclick="window.open('/SIALSS_AERO/semaforo.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Semaforización</a></li>                                              
+
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">REPORTE<b class="caret"></b></a>
+                    <ul class="dropdown-menu">
+                        
+                        <li><a href="/SIALSS_AERO/Reporte_incidencia.jsp">Reporte Incidencia Farmacia</a></li>
+                        <li class="divider"></li>
+                        <li><a href="/SIALSS_AERO/ReporteProveedor/ReporteF.jsp">Reporte Fecha Proveedor</a></li>
+                        <li class="divider"></li> 
+                        <li><a href="/SIALSS_AERO/reportes/Reporteador.jsp">Reporteador Estadística de Entrega</a></li> 
+                        <li class="divider"></li>
+                        <li><a href="/SIALSS_AERO/Almacen/Proximos.jsp">Reporte Proximos a Caducar</a></li>
+                    </ul> 
+                </li>
+
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">CATALOGOS<b class="caret"></b></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#" onclick="window.open('/SIALSS_AERO/modula/catalogoCB.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de CB</a></li>
+                        <li><a href="#" onclick="window.open('/SIALSS_AERO/marcas.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Marcas</a></li>
+                        <li class="divider"></li>
+                        <li><a href="#" onclick="window.open('/SIALSS_AERO/medicamento.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Medicamento</a></li>
+                        <li class="divider"></li>
+                        <li><a href="#" onclick="window.open('/SIALSS_AERO/catalogoProveedor.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Proveedores</a></li>
+                        <li><a href="#" onclick="window.open('/SIALSS_AERO/catalogoUnidades.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Unidades</a></li>
+                    </ul>
+                </li>
+                
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">USUARIO<b class="caret"></b></a>
+                    <ul class="dropdown-menu">
+                         <li><a href="/SIALSS_AERO/Password/EditaPasswordUsuario.jsp">Cambio Contraseña</a></li>
                     </ul>
                 </li>
 
@@ -1419,7 +732,7 @@
             </ul>
             <ul class="nav navbar-nav navbar-right">
                 <li><a href="#"><span class="glyphicon glyphicon-user"></span> <%=usua%></a></li>
-                <li class="active"><a href="/SIALSS_MULTI/index.jsp"><span class="glyphicon glyphicon-log-out"></span></a></li>
+                <li class="active"><a href="/SIALSS_AERO/index.jsp"><span class="glyphicon glyphicon-log-out"></span></a></li>
             </ul>
         </div><!--/.nav-collapse -->
     </div>

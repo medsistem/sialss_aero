@@ -59,13 +59,13 @@ String ubicaciones = "";
     </head>
     <body>
         <div class="container">
-            <h1>SIALSS_MULTI</h1>
+            <h1>SIALSS_AERO</h1>
             <h4>SISTEMA INTEGRAL DE ADMINISTRACIÓN Y LOGÍSTICA PARA SERVICIOS DE SALUD</h4>
 
             <%@include file="jspf/menuPrincipal.jspf" %>
 
             <div class="panel-heading">
-                <h3 class="panel-title">Parametro facturacón para Usuarios SIALSS_MULTI</h3>
+                <h3 class="panel-title">Parametro facturacón para Usuarios SIALSS_AERO</h3>
             </div>
             <form action="ParametroCsrd" method="post">
              

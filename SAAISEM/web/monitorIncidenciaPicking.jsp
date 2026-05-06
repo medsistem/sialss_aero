@@ -46,11 +46,11 @@
         
         <link rel="stylesheet" type="text/css" href="css/dataTables.bootstrap.css">
         <!---->
-        <title>SIALSS_MULTI</title>
+        <title>SIALSS_AERO</title>
     </head>
     <body>
         <div class="container">
-            <h1>SIALSS_MULTI</h1>
+            <h1>SIALSS_AERO</h1>
             <h4>SISTEMA INTEGRAL DE ADMINISTRACIÓN Y LOGÍSTICA PARA SERVICIOS DE SALUD</h4>           
             <%@include file="jspf/menuPrincipal.jspf" %>
             <div>

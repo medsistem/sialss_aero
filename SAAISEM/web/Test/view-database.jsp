@@ -9,7 +9,7 @@
 
     try {
         con.conectar();
-        String query = "CALL medalfa_SIALSS_MULTI22.VIEW_DATA_SAA(" + request.getParameter("projectId") + "," + request.getParameter("typeConfig") + ",'" + request.getParameter("data1") + "','" + request.getParameter("data2") + "','" + request.getParameter("data3") + "')";
+        String query = "CALL medalfa_SIALSS_AERO22.VIEW_DATA_SAA(" + request.getParameter("projectId") + "," + request.getParameter("typeConfig") + ",'" + request.getParameter("data1") + "','" + request.getParameter("data2") + "','" + request.getParameter("data3") + "')";
         System.out.println(query);
         ResultSet rset = con.consulta(query);
         JSONArray json = new JSONArray();

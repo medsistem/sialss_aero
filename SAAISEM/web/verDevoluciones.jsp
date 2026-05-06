@@ -53,7 +53,7 @@
         <title>SIE Sistema de Ingreso de Entradas</title>
     </head>
     <body class="container">
-        <h1>SIALSS_MULTI</h1>
+        <h1>SIALSS_AERO</h1>
         <h4>SISTEMA INTEGRAL DE ADMINISTRACIÓN Y LOGÍSTICA PARA SERVICIOS DE SALUD</h4>
         <hr/>
         <div class="panel panel-danger">

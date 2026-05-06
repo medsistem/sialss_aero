@@ -26,7 +26,7 @@
     System.out.println("Parametros: "+fol_Mov +fecha+concepto);
    // Connection conn;
     //    Class.forName("org.mariadb.jdbc.Driver");
-     //   conn = DriverManager.getConnection("jdbc:mariadb://localhost:3306/medalfa_SIALSS_MULTI22", "root", "eve9397");
+     //   conn = DriverManager.getConnection("jdbc:mariadb://localhost:3306/medalfa_SIALSS_AERO22", "root", "eve9397");
     /*Establecemos la ruta del reporte*/
     File reportFile = new File(application.getRealPath("/reportes/ImprimeMovimiento.jasper"));
     /* No enviamos parámetros porque nuestro reporte no los necesita asi que escriba 

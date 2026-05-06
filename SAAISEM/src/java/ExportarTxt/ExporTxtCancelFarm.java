@@ -32,7 +32,7 @@ public class ExporTxtCancelFarm {
 
             archivo = new File("C:\\TXTISEM\\CF_" + fecha1 + "_al_" + fecha2 + ".txt");
             Class.forName("org.mariadb.jdbc.Driver").newInstance();
-            Connection conn = DriverManager.getConnection("jdbc:mariadb://localhost:3306/sialss_multi", "saa_sialss", "C3n+05@2605@2022");
+            Connection conn = DriverManager.getConnection("jdbc:mariadb://localhost:3306/SIALSS_AERO", "sialss_aero", "C3n+05@2605@2026");
             BufferedWriter fw = new BufferedWriter(new FileWriter(archivo));
 
             String query = "SELECT F_Secuencial FROM tb_txtis where F_Fecsur between '" + fecha1 + "' and '" + fecha2 + "' and F_Status='C' AND F_FacGNKLAgr LIKE 'AG-F%'";

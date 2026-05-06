@@ -13,7 +13,7 @@
 <!DOCTYPE html>
 <html lang="en">
     <head>
-        <title>SIALSS_MULTI</title>
+        <title>SIALSS_AERO</title>
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <!-- Bootstrap -->
         <link href="css/bootstrap.css" rel="stylesheet" media="screen">
@@ -28,7 +28,7 @@
                 <!-- Icon -->
                 <div class="fadeIn first">
                     
-                    <h2>SIALSS MULTIPROYECTOS</h2>
+                    <h2>SIALSS AEROPUERTO</h2>
                 </div>
                 <!-- Login Form -->
                 <form name ="form" id="forma-login" class="marco" action="login" method="post" >

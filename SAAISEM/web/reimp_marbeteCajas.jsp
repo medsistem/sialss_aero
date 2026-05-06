@@ -87,7 +87,7 @@
     if ((Proyecto == 3) || (Proyecto == 9) || (Proyecto == 14) || (Proyecto == 15)) {
         Imagen = "LogoThomas.png";
     } else {
-        Imagen = "SIALSS_MULTI.png";
+        Imagen = "SIALSS_AERO.png";
     }
     Connection conexion;
     Class.forName("org.mariadb.jdbc.Driver").newInstance();

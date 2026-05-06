@@ -14,6 +14,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.json.JSONObject;
 import org.json.JSONArray;
+import org.json.JSONException;
 
 /**
  *
@@ -36,6 +37,8 @@ public class OrdenesCompraService {
                     json.put("proveedor", rs.getString("F_NomPro"));
                     information.put(json);
                 }
+            } catch (JSONException ex) {
+                Logger.getLogger(OrdenesCompraService.class.getName()).log(Level.SEVERE, null, ex);
             }
 
         } catch (SQLException ex) {
@@ -61,6 +64,8 @@ public class OrdenesCompraService {
                     json.put("proveedor", rs.getString("F_NomPro"));
                     information.put(json);
                 }
+            } catch (JSONException ex) {
+                Logger.getLogger(OrdenesCompraService.class.getName()).log(Level.SEVERE, null, ex);
             }
 
         } catch (SQLException ex) {
@@ -71,7 +76,7 @@ public class OrdenesCompraService {
         return information;
     }
     
-    public JSONObject insertOrden(Connection conn, String noOrden, String idUsu)
+    public JSONObject insertOrden(Connection conn, String noOrden, String idUsu) throws JSONException
     {
         JSONObject result = new JSONObject();
         try (PreparedStatement ps = conn.prepareStatement(OrdenesCompraQuerys.INSERT_ESTATUS_ORDEN)) {
@@ -85,7 +90,9 @@ public class OrdenesCompraService {
         } catch (SQLException ex) {
             result.put("msj", "false");
             Logger.getLogger(OrdenesCompraService.class.getName()).log(Level.SEVERE, null, ex);
-        }     
+        } catch (JSONException ex) {     
+            Logger.getLogger(OrdenesCompraService.class.getName()).log(Level.SEVERE, null, ex);
+        }
         
         return result;
     }
@@ -103,6 +110,8 @@ public class OrdenesCompraService {
                     json.put("usuario", rs.getString("usuario"));
                     information.put(json);
                 }
+            } catch (JSONException ex) {
+                Logger.getLogger(OrdenesCompraService.class.getName()).log(Level.SEVERE, null, ex);
             }
 
         } catch (SQLException ex) {

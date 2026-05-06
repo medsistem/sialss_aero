@@ -56,11 +56,11 @@
         <link href="css/navbar-fixed-top.css" rel="stylesheet">
         <!---->
         <!---->
-        <title>SIALSS_MULTI</title>
+        <title>SIALSS_AERO</title>
     </head>
     <body>
         <div class="container">
-            <h1>SIALSS_MULTI</h1>
+            <h1>SIALSS_AERO</h1>
             <h4>Módulo - Sistema de Administración de Almacenes (SAA)</h4>
             <div class="navbar navbar-default">
                 <div class="container">

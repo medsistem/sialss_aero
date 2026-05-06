@@ -96,11 +96,11 @@
         <link rel="stylesheet" type="text/css" href="../css/dataTables.bootstrap.css">
         <!---->
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>SIALSS_MULTI</title>
+        <title>SIALSS_AERO</title>
     </head>
     <body class="container">
         <form action="ubicacionesConsultas.jsp" method="post">
-            <h1>SIALSS_MULTI</h1>
+            <h1>SIALSS_AERO</h1>
             <%@include file="../jspf/menuPrincipal.jspf" %>
             <hr />
             <div class="row small">

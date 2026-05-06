@@ -25,6 +25,7 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
 
 /**
@@ -132,7 +133,9 @@ public class CatalogoController extends HttpServlet {
 
                     } catch (SQLException | NamingException ex) {
                         Logger.getLogger(CatalogoController.class.getName()).log(Level.SEVERE, null, ex);
-                    }
+                    } catch (JSONException ex) {
+                Logger.getLogger(CatalogoController.class.getName()).log(Level.SEVERE, null, ex);
+            }
                 }
 
                 break;

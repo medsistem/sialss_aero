@@ -631,7 +631,7 @@ public class FacturacionTranDaoImpl implements FacturacionTranDao {
                     Costo = 0.0;
                 }
 
-                int  Diferencia = 0;
+                int Diferencia2 = 0, Diferencia = 0;
 //                if (Origen.equals("19")) {
 //                    Diferencia = cantidad;
 //                } else {
@@ -663,7 +663,7 @@ public class FacturacionTranDaoImpl implements FacturacionTranDao {
                     if (!picking) {
                         System.out.println("Estoy en Picking: ");
                         psActualizaLote = con.getConn().prepareStatement(ACTUALIZA_EXILOTE);
-                        psActualizaLote.setInt(1, Diferencia);
+                        psActualizaLote.setInt(1, Diferencia2);
                         psActualizaLote.setString(2, f.getIdLote());
                         psActualizaLote.execute();
                         psActualizaLote.clearParameters();

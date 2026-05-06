@@ -81,7 +81,7 @@
     </head>
     <body>
         <div class="container">
-            <h1>SIALSS_MULTI</h1>
+            <h1>SIALSS_AERO</h1>
             <h4>SISTEMA INTEGRAL DE ADMINISTRACIÓN Y LOGÍSTICA PARA SERVICIOS DE SALUD</h4>
 
             <%@include file="jspf/menuPrincipal.jspf" %>
@@ -101,7 +101,7 @@
                             <input class="form-control" id="fecha_fin" name="fecha_fin" value="<%=Fecha2%>" type="date" onchange="habilitar(this.value);"/>
                         </div>
                         <div class="col-sm-2 navbar-right">
-                           <a class="btn btn-block btn-default " href="" onclick="window.open('/SIALSS_MULTI/AltaClaveFria.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Alta Clave °C&nbsp;&nbsp;&nbsp;<span class="glyphicon glyphicon-pencil"></span></a>     
+                           <a class="btn btn-block btn-default " href="" onclick="window.open('/SIALSS_AERO/AltaClaveFria.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Alta Clave °C&nbsp;&nbsp;&nbsp;<span class="glyphicon glyphicon-pencil"></span></a>     
                         </div>
                     </div> 
                         

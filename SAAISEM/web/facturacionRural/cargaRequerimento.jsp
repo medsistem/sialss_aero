@@ -28,7 +28,7 @@
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>SIALSS_MULTI</title>
+        <title>SIALSS_AERO</title>
         <!-- Estilos CSS -->
         <link href="../css/bootstrap.css" rel="stylesheet">
         <link rel="stylesheet" href="../css/cupertino/jquery-ui-1.10.3.custom.css" />
@@ -38,7 +38,7 @@
     <body>
         <div class="container">
 
-            <h1>SIALSS_MULTI</h1>
+            <h1>SIALSS_AERO</h1>
             <h4>Módulo - Sistema de Administración de Almacenes (SAA)</h4>
             <div class="navbar navbar-default">
                 <div class="container">

@@ -34,7 +34,7 @@ public class AbastoGNKLitExport {
 
             archivo = new File("C:\\TXTISEM\\T_" + Folio + ".SGW");
             Class.forName("org.mariadb.jdbc.Driver").newInstance();
-            Connection conn = DriverManager.getConnection("jdbc:mariadb://localhost:3306/sialss_multi", "saa_sialss", "C3n+05@2605@2022");
+            Connection conn = DriverManager.getConnection("jdbc:mariadb://localhost:3306/SIALSS_AERO", "sialss_aero", "C3n+05@2605@2026");
             BufferedWriter fw = new BufferedWriter(new FileWriter(archivo));
 
             String query = "SELECT F_ClaDoc, F_FecApl, M.F_ClaPro, F_CantSur, F_Costo, F_Lote, F_DesArtIS, F_ClaLot, F_Monto, F_FecCad "

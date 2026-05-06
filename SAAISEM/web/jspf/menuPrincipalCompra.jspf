@@ -10,7 +10,7 @@
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
             </button>
-            <a class="navbar-brand" href="/SIALSS_MULTI/main_menuCompras.jsp">Inicio</a>
+            <a class="navbar-brand" href="/SIALSS_AERO/main_menuCompras.jsp">Inicio</a>
         </div>
         <div class="navbar-collapse collapse">
             <%if (tipo.equals("13")){%>
@@ -19,12 +19,12 @@
                     <a href="#" class="dropdown-toggle" data-toggle="dropdown">Crear<b class="caret"></b></a>
                     <ul class="dropdown-menu">
                         <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/crearOC.jsp">Crear OC</a></li>
+                        <li><a href="/SIALSS_AERO/crearOC.jsp">Crear OC</a></li>
                         <!--
-                        <li><a href="/SIALSS_MULTI/cargarOC.jsp">Cargar OC</a></li>
+                        <li><a href="/SIALSS_AERO/cargarOC.jsp">Cargar OC</a></li>
                         
                         <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/capturaEnseres.jsp">Crear OC Enseres</a></li>
+                        <li><a href="/SIALSS_AERO/capturaEnseres.jsp">Crear OC Enseres</a></li>
                     -->
                         </ul>
                 </li>
@@ -32,7 +32,7 @@
                     <a href="#" class="dropdown-toggle" data-toggle="dropdown">Ver OC<b class="caret"></b></a>
                     <ul class="dropdown-menu">
                         <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/verFoliosMCompras.jsp">VER OC</a></li>
+                        <li><a href="/SIALSS_AERO/verFoliosMCompras.jsp">VER OC</a></li>
                    
                     </ul>
                 </li>
@@ -40,43 +40,43 @@
                     <a href="#" class="dropdown-toggle" data-toggle="dropdown">Proveedores<b class="caret"></b></a>
                     <ul class="dropdown-menu">
                         <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/catalogoProveedor.jsp">Alta Proveedor</a></li>
+                        <li><a href="/SIALSS_AERO/catalogoProveedor.jsp">Alta Proveedor</a></li>
                     </ul>
                 </li>
                 <li class="dropdown">
                     <a href="#" class="dropdown-toggle" data-toggle="dropdown">Consultas<b class="caret"></b></a>
                     <ul class="dropdown-menu">
                         <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/AdministraRemisionesCompras?Accion=ListaRemision">Administrar Remisiones</a></li>
-                        <li><a href="/SIALSS_MULTI/reimpresionCliente.jsp">Administrar Remisiones de Ingreso</a></li>
-                        <li><a href="/SIALSS_MULTI/facturacion/BackOrderList.jsp">Back Order List</a></li>
-                        <li><a href="/SIALSS_MULTI/facturacion/ConsultasMoviCompra.jsp">Consulta Movimientos</a></li>
+                        <li><a href="/SIALSS_AERO/AdministraRemisionesCompras?Accion=ListaRemision">Administrar Remisiones</a></li>
+                        <li><a href="/SIALSS_AERO/reimpresionCliente.jsp">Administrar Remisiones de Ingreso</a></li>
+                        <li><a href="/SIALSS_AERO/facturacion/BackOrderList.jsp">Back Order List</a></li>
+                        <li><a href="/SIALSS_AERO/facturacion/ConsultasMoviCompra.jsp">Consulta Movimientos</a></li>
                          <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/hh/ExistenciaProyectoCompra.jsp">Existencias</a></li>
-                        <li><a href="/SIALSS_MULTI/Compras/existenciaCompras.jsp">Existencias disponibles</a></li>
-                        <li><a href="/SIALSS_MULTI/kardex/kardex.jsp">Kardex</a></li>
+                        <li><a href="/SIALSS_AERO/hh/ExistenciaProyectoCompra.jsp">Existencias</a></li>
+                        <li><a href="/SIALSS_AERO/Compras/existenciaCompras.jsp">Existencias disponibles</a></li>
+                        <li><a href="/SIALSS_AERO/kardex/kardex.jsp">Kardex</a></li>
                          <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/reportes/ReporteadorComprasM.jsp">Reporteador Estadística de Entrega</a></li>
-                        <li><a href="/SIALSS_MULTI/ReporteProveedor/ReporteFCompra.jsp">Reporte Fecha Proveedor</a></li>
-                        <li><a href="/SIALSS_MULTI/facturacion/ConsultasOCRecibo.jsp">Reporte OC</a></li>     
+                        <li><a href="/SIALSS_AERO/reportes/ReporteadorComprasM.jsp">Reporteador Estadística de Entrega</a></li>
+                        <li><a href="/SIALSS_AERO/ReporteProveedor/ReporteFCompra.jsp">Reporte Fecha Proveedor</a></li>
+                        <li><a href="/SIALSS_AERO/facturacion/ConsultasOCRecibo.jsp">Reporte OC</a></li>     
                          <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/semaforoCompras.jsp">Semaforización</a></li>
+                        <li><a href="/SIALSS_AERO/semaforoCompras.jsp">Semaforización</a></li>
                     </ul>
                 </li>
                 <li class="dropdown">
                     <a href="#" class="dropdown-toggle" data-toggle="dropdown">Catálogos<b class="caret"></b></a>
                     <ul class="dropdown-menu">
                         <li class="divider"></li>
-                        <li><a href="#" onclick="window.open('/SIALSS_MULTI/medicamento.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Medicamento</a></li>
-                        <li><a href="/SIALSS_MULTI/catalogoUnidadesCompras.jsp">Puntos de Entregas</a></li>
+                        <li><a href="#" onclick="window.open('/SIALSS_AERO/medicamento.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Catálogo de Medicamento</a></li>
+                        <li><a href="/SIALSS_AERO/catalogoUnidadesCompras.jsp">Puntos de Entregas</a></li>
                     </ul>
                 </li>
                 <li class="dropdown">
                     <a href="#" class="dropdown-toggle" data-toggle="dropdown">Extraordinario<b class="caret"></b></a>
                     <ul class="dropdown-menu">
                         
-                        <li><a href="/SIALSS_MULTI/capturaExtraordinario.jsp?Proyecto=2&DesProyecto=MICHOACAN&Campo=F_ProMichoacan">Capturar</a></li>
-                        <li><a href="/SIALSS_MULTI/facturacionManualExtra.jsp?Proyecto=2&DesProyecto=MICHOACAN&Campo=F_ProMichoacan">Facturar</a></li>
+                        <li><a href="/SIALSS_AERO/capturaExtraordinario.jsp?Proyecto=2&DesProyecto=MICHOACAN&Campo=F_ProMichoacan">Capturar</a></li>
+                        <li><a href="/SIALSS_AERO/facturacionManualExtra.jsp?Proyecto=2&DesProyecto=MICHOACAN&Campo=F_ProMichoacan">Facturar</a></li>
                     </ul>
                 </li>
              
@@ -87,7 +87,7 @@
                     <a href="#" class="dropdown-toggle" data-toggle="dropdown">Consultas<b class="caret"></b></a>
                     <ul class="dropdown-menu">
                         <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/hh/ExistenciaProyectoConsulta.jsp">Existencias</a></li>
+                        <li><a href="/SIALSS_AERO/hh/ExistenciaProyectoConsulta.jsp">Existencias</a></li>
                     </ul>
                 </li>
                </ul> 
@@ -96,7 +96,7 @@
                 <li class="dropdown">
                     <a href="#" class="dropdown-toggle" data-toggle="dropdown">Consultas<b class="caret"></b></a>
                     <ul class="dropdown-menu">
-                        <li><a href="/SIALSS_MULTI/reportes/ReporteadorComprasAuditoria.jsp">Reporteador de Entregas</a></li>
+                        <li><a href="/SIALSS_AERO/reportes/ReporteadorComprasAuditoria.jsp">Reporteador de Entregas</a></li>
                         <li class="divider"></li>
                         
                     </ul>
@@ -109,16 +109,16 @@
                     <a href="#" class="dropdown-toggle" data-toggle="dropdown">Consultas<b class="caret"></b></a>
                     <ul class="dropdown-menu">
                         <li class="divider"></li>
-                        <li><a href="/SIALSS_MULTI/hh/ExistenciaProyectoConsulta.jsp">Existencias disponibles</a></li>
-                        <li><a href="/SIALSS_MULTI/kardex/kardex.jsp">Kardex</a></li>
-                         <li><a href="/SIALSS_MULTI/reportes/ReporteadorCompras.jsp">Reporteador Estadística de Entrega</a></li>
+                        <li><a href="/SIALSS_AERO/hh/ExistenciaProyectoConsulta.jsp">Existencias disponibles</a></li>
+                        <li><a href="/SIALSS_AERO/kardex/kardex.jsp">Kardex</a></li>
+                         <li><a href="/SIALSS_AERO/reportes/ReporteadorCompras.jsp">Reporteador Estadística de Entrega</a></li>
                     </ul>
                 </li>
             </ul> 
             <% }%>
             <ul class="nav navbar-nav navbar-right">
                 <li><a href="#"><span class="glyphicon glyphicon-user"></span> <%=usua%></a></li>
-                <li class="active"><a href="/SIALSS_MULTI/indexCompras.jsp"><span class="glyphicon glyphicon-log-out"></span></a></li>
+                <li class="active"><a href="/SIALSS_AERO/indexCompras.jsp"><span class="glyphicon glyphicon-log-out"></span></a></li>
             </ul>
         </div><!--/.nav-collapse -->
     </div>

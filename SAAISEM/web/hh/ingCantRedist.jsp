@@ -92,7 +92,7 @@
     </head>
     <body>
         <div class="container">
-            <h1>SIALSS_MULTI</h1>
+            <h1>SIALSS_AERO</h1>
             
             <%if (tipo.equals("13")) { %>
                      <%@include file="../jspf/menuPrincipalCompra.jspf" %>

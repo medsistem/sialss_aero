@@ -52,11 +52,13 @@ public class ConectionDB {
     public ConectionDB() {
         //poner los datos apropiados
 
-        this.usuario = "saa_sialss";
-        this.clave = "C3n+05@2605@2022";
-//          this.url = "jdbc:mariadb://127.0.0.1:3306/sialss_multi?autoReconnect=true";  
-//          this.url = "jdbc:mariadb://192.168.0.180:3306/sialss_multi?autoReconnect=true";  
-        this.url = "jdbc:mariadb://192.168.0.184:3306/sialss_multi?autoReconnect=true"; 
+//        this.usuario = "sialss_aero";
+        //this.clave = "C3n+05@2605@2026";
+        this.usuario = "sialss_aero";
+        this.clave = "C3n+05@2605@2026";
+          this.url = "jdbc:mariadb://127.0.0.1:3306/SIALSS_AERO?autoReconnect=true";  
+//          this.url = "jdbc:mariadb://192.168.0.180:3306/SIALSS_AERO?autoReconnect=true";  
+//        this.url = "jdbc:mariadb://192.168.0.184:3306/SIALSS_AERO?autoReconnect=true"; 
 
         this.driverClassName = "org.mariadb.jdbc.Driver";
 

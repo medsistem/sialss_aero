@@ -73,7 +73,7 @@
     </head>
     <body>
         <div class="container">
-            <h1>SIALSS_MULTI</h1>
+            <h1>SIALSS_AERO</h1>
             <h4>SISTEMA INTEGRAL DE ADMINISTRACIÓN Y LOGÍSTICA PARA SERVICIOS DE SALUD</h4>
 
 <%@include file="../jspf/menuPrincipal.jspf" %>
@@ -123,7 +123,6 @@
                                         <th>No. Folio</th>
                                         <th>Punto de Entrega</th>
                                         <th>Fecha de Entrega</th>
-                                        <th>Proyecto</th>
                                         <th>Folio</th>
                                         <th>Exportar Ubicación</th>                                    
 
@@ -164,10 +163,10 @@
 
             if (Query.isEmpty()) {
                 System.out.println("sin datos");
-                rset = con.consulta("SELECT F_DocMov,c.F_IdCon,c.F_DesCon,F_FecMov, l.F_Proyecto, py.F_DesProy  FROM tb_movinv m INNER JOIN tb_coninv c on m.F_ConMov=c.F_IdCon INNER JOIN tb_lote l ON m.F_LotMov = l.F_FolLot and m.F_ProMov = l.F_ClaPro  INNER JOIN tb_proyectos py ON l.F_Proyecto = py.F_Id WHERE F_ConMov NOT IN (3,11,1000,1,51,1001,4,5,60,9) and F_FecMov BETWEEN CURDATE() - INTERVAL 7 DAY AND CURDATE()  GROUP BY F_DocMov,F_FecMov,F_ConMov ORDER BY F_DocMov+0;");
+                rset = con.consulta("SELECT F_DocMov,c.F_IdCon,c.F_DesCon,F_FecMov FROM tb_movinv m INNER JOIN tb_coninv c on m.F_ConMov=c.F_IdCon WHERE F_ConMov NOT IN (3,11,1000,1,51,1001,4,5,60,9) and F_FecMov BETWEEN CURDATE() - INTERVAL 7 DAY AND CURDATE()  GROUP BY F_DocMov,F_FecMov,F_ConMov ORDER BY F_DocMov+0;");
             } else {
                 System.out.println("datos fecha");
-                rset = con.consulta("SELECT F_DocMov,c.F_IdCon,c.F_DesCon,F_FecMov, l.F_Proyecto, py.F_DesProy  FROM tb_movinv m INNER JOIN tb_coninv c on m.F_ConMov=c.F_IdCon INNER JOIN tb_lote l ON m.F_LotMov = l.F_FolLot and m.F_ProMov = l.F_ClaPro  INNER JOIN tb_proyectos py ON l.F_Proyecto = py.F_Id WHERE F_ConMov NOT IN (3,11,1000,1,51,1001,4,5,60,9) and " + Query + "  GROUP BY F_DocMov,F_FecMov,F_ConMov ORDER BY F_DocMov+0;");
+                rset = con.consulta("SELECT F_DocMov,c.F_IdCon,c.F_DesCon,F_FecMov FROM tb_movinv m INNER JOIN tb_coninv c on m.F_ConMov=c.F_IdCon WHERE F_ConMov NOT IN (3,11,1000,1,51,1001,4,5,60,9) and " + Query + "  GROUP BY F_DocMov,F_FecMov,F_ConMov ORDER BY F_DocMov+0;");
             }
             int contar = 0;
             while (rset.next()) {
@@ -178,13 +177,12 @@
                                         <td><%=rset.getString(1)%></td>
                                         <td><%=rset.getString(3)%></td>
                                         <td><%=rset.getString(4)%></td>
-                                        <td><%=rset.getString(6)%></td>
                                
                                     <td>
-                                         <form action="../reportes/reimpMovimiento.jsp" target="_blank" >
+                                         <form action="../reportes/reimpreMovimiento.jsp" target="_blank" >
                                         <input class="hidden" name="fol_Mov" value="<%=rset.getString(1)%>">
+                                        <input class="hidden" name="fecha" value="<%=rset.getString(4)%>">
                                         <input class="hidden" name="concepto" value="<%=rset.getString(2)%>">
-                                        <input class="hidden" name="proyecto" value="<%=rset.getString(5)%>">
                                         <button class="btn btn-block btn-primary" id="btn_<%=contar%>" ><span class="glyphicon glyphicon-print"></span></button>
                                          </form>
                                     </td>

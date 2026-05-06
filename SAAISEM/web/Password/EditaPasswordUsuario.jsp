@@ -52,12 +52,12 @@
         <script src="${pageContext.request.contextPath}/ValidaPass/script.js"></script>
         <link href="${pageContext.request.contextPath}/css/select2.css" rel="stylesheet" type="text/css"/>
         <link href="${pageContext.request.contextPath}/css/bootstrap-switch.css" rel="stylesheet" type="text/css"/>
-        <title>SIALSS_MULTI</title>
+        <title>MEDALFA</title>
     </head>
     <body>
         <div class="container">
-            <h1>SIALSS_MULTI</h1>
-            <h4>SISTEMA INTEGRAL DE ADMINISTRACIÓN Y LOGÍSTICA PARA SERVICIOS DE SALUD (SIALSS_MULTI)</h4>
+            <h1>SIALSS_AERO</h1>
+            <h4>SISTEMA INTEGRAL DE ADMINISTRACIÓN Y LOGÍSTICA PARA SERVICIOS DE SALUD (SIALSS_AERO)</h4>
 
             <div class="row">
                 <div class="col-sm-12">

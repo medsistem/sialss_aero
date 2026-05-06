@@ -15,6 +15,7 @@ import java.sql.SQLException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
 
 /**
@@ -44,6 +45,8 @@ public class CatalogoService {
                     json.put("descripcion", rset.getString("descripcion"));
                     catalogo.put(json);
                 }
+            } catch (JSONException ex) {
+                Logger.getLogger(CatalogoService.class.getName()).log(Level.SEVERE, null, ex);
             }
 
         } catch (SQLException ex) {
@@ -64,7 +67,7 @@ public class CatalogoService {
      * @throws SQLException Si crear una nueva conexión.
      * @throws NamingException Si encuentra el recurso.
      */
-    public JSONObject informacionClave(Connection conn, String cricterio, String item, String fechaFinal) {
+    public JSONObject informacionClave(Connection conn, String cricterio, String item, String fechaFinal) throws JSONException {
         JSONObject informacion = new JSONObject();
         JSONObject json;
         JSONObject headerClave = new JSONObject();
@@ -95,6 +98,8 @@ public class CatalogoService {
                     headerClave.put("descripcion", rset.getString("descripcion"));
                     headerClave.put("existencia", rset.getInt("existencia"));
                 }
+            } catch (JSONException ex) {
+                Logger.getLogger(CatalogoService.class.getName()).log(Level.SEVERE, null, ex);
             }
 
             if (!fechaFinal.equals("")) {
@@ -151,6 +156,8 @@ public class CatalogoService {
                     informacion.put("origen", rs.getString("descripcionOrigen"));
                     informacion.put("idOrigen", rs.getInt("idOrigen"));
                 }
+            } catch (JSONException ex) {
+                Logger.getLogger(CatalogoService.class.getName()).log(Level.SEVERE, null, ex);
             }
 
         } catch (SQLException ex) {
@@ -175,6 +182,8 @@ public class CatalogoService {
                     informacion.put("descripcion", rs.getString("descripcion"));
                     informacion.put("existencia", rs.getInt("existencia"));
                 }
+            } catch (JSONException ex) {
+                Logger.getLogger(CatalogoService.class.getName()).log(Level.SEVERE, null, ex);
             }
             
             if (!fechaFinal.equals("")) 
@@ -201,6 +210,8 @@ public class CatalogoService {
             
 
         } catch (SQLException ex) {
+            Logger.getLogger(CatalogoService.class.getName()).log(Level.SEVERE, null, ex);
+        } catch (JSONException ex) {
             Logger.getLogger(CatalogoService.class.getName()).log(Level.SEVERE, null, ex);
         }
 

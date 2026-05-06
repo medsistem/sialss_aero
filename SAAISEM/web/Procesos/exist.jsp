@@ -56,7 +56,7 @@
     </head>
     <body>
         <div class="container">
-            <h1>SIALSS_MULTI</h1>
+            <h1>SIALSS_AERO</h1>
             <h4>SISTEMA INTEGRAL DE ADMINISTRACIÓN Y LOGÍSTICA PARA SERVICIOS DE SALUD</h4>
             <div class="navbar navbar-default">
                 <div class="container">
@@ -102,7 +102,7 @@
                                 </ul>
                             </li-->
                             <%
-                                if (usua.equals("saa_sialss")) {
+                                if (usua.equals("sialss_aero")) {
                             %>
                             <li class="dropdown">
                                 <a href="#" class="dropdown-toggle" data-toggle="dropdown">Usuario<b class="caret"></b></a>

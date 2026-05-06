@@ -63,11 +63,11 @@
         <link rel="stylesheet" type="text/css" href="css/dataTables.bootstrap.css">
         <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/v/dt/dt-1.11.3/date-1.1.1/datatables.min.css"/>
        
-        <title>SIALSS_MULTI CANCELADOS</title>
+        <title>SIALSS_AERO CANCELADOS</title>
     </head>
     <body>
             <div class="container">
-            <h1>SIALSS_MULTI</h1>
+            <h1>SIALSS_AERO</h1>
             <h4>SISTEMA INTEGRAL DE ADMINISTRACIÓN Y LOGÍSTICA PARA SERVICIOS DE SALUD</h4>
             <hr/>
             <div class="panel-heading">

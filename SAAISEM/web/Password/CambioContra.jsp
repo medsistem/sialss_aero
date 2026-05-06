@@ -69,11 +69,11 @@
         <script src="http://code.jquery.com/jquery-1.7.min.js"></script>
         <script src="ValidaPass/script.js"></script>
         <link href="css/select2.css" rel="stylesheet" type="text/css"/>
-        <title>SIALSS_MULTI</title>
+        <title>SIALSS_AERO</title>
     </head>
     <body>
         <div class="container">
-            <h1>SIALSS_MULTI</h1>
+            <h1>SIALSS_AERO</h1>
             <h4>Módulo - Sistema de Administraci&oacute;n de Almacenes (SAA)</h4>
 
             <%@include file="jspf/menuPrincipal.jspf"%>

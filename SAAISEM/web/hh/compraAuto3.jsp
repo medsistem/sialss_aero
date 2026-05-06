@@ -134,7 +134,7 @@
         <link href="../css/dataTables.bootstrap.css" rel="stylesheet" type="text/css" />
         <link href="../css/select2.css" rel="stylesheet" type="text/css"/>
         <link href="../css/sweetalert.css" rel="stylesheet" type="text/css"/>
-        <title>SIALSS_MULTI MULTI</title>
+        <title>SIALSS_AERO MULTI</title>
         <script src="../js/jquery-1.12.4.js" type="text/javascript"></script>
         <script src="../js/funcIngresos.js"></script>
         <script src="../js/jquery-ui.js" type="text/javascript"></script>
@@ -189,7 +189,7 @@
             <script>
                 $('#loadingModal').modal('show');
             </script>
-            <h1>SIALSS_MULTI</h1>
+            <h1>SIALSS_AERO</h1>
             <h4>Módulo - Sistema de Administración de Almacenes (SAA)</h4>
 
             <%@include file="../jspf/menuPrincipal.jspf" %>

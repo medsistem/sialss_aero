@@ -28,7 +28,7 @@ public class ExportMedico {
             File archivo;
             archivo = new File("C:\\TXTISEM\\T_Medicos.txt");
             Class.forName("org.mariadb.jdbc.Driver").newInstance();
-            Connection conn = DriverManager.getConnection("jdbc:mariadb://localhost:3306/sialss_multi", "saa_sialss", "C3n+05@2605@2022");
+            Connection conn = DriverManager.getConnection("jdbc:mariadb://localhost:3306/SIALSS_AERO", "sialss_aero", "C3n+05@2605@2026");
             BufferedWriter fw = new BufferedWriter(new FileWriter(archivo));
 
             String query = "Select F_JurUniIs, F_ClaUniIs, F_ClaMedis, F_DesMedis "

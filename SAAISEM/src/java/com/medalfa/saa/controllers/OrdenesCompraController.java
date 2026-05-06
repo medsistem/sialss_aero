@@ -26,6 +26,7 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
 
 /**
@@ -142,7 +143,9 @@ public class OrdenesCompraController extends HttpServlet {
 
                     } catch (SQLException | NamingException ex) {
                         Logger.getLogger(KardexController.class.getName()).log(Level.SEVERE, null, ex);
-                    }
+                    } catch (JSONException ex) {
+                Logger.getLogger(OrdenesCompraController.class.getName()).log(Level.SEVERE, null, ex);
+            }
                 }
 
                 break;

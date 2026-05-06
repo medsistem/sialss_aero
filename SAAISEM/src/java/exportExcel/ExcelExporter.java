@@ -14,6 +14,8 @@ import static java.sql.Types.SMALLINT;
 import static java.sql.Types.TINYINT;
 import java.util.Date;
 import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javax.servlet.http.HttpServletResponse;
 import org.apache.poi.hssf.util.HSSFColor;
 import org.apache.poi.ss.usermodel.BorderStyle;
@@ -28,7 +30,9 @@ import org.apache.poi.xssf.streaming.SXSSFRow;
 import org.apache.poi.xssf.streaming.SXSSFSheet;
 import org.apache.poi.xssf.streaming.SXSSFWorkbook;
 import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
+import org.json.*;
 
 /**
  * Permite exportar archivos de excel de manera generica apartir de consultas.
@@ -70,9 +74,14 @@ public class ExcelExporter {
      */
     public static JSONObject preparedReport(JSONObject data,
             List<SheetInformation> sheets)
-            throws SQLException {
+            throws SQLException, JSONException {
 
-        JSONObject settings = data.getJSONObject(SETTINGS_FIELD);
+        JSONObject settings = null;
+        try {
+            settings = data.getJSONObject(SETTINGS_FIELD);
+        } catch (JSONException ex) {
+            Logger.getLogger(ExcelExporter.class.getName()).log(Level.SEVERE, null, ex);
+        }
 
         SXSSFWorkbook wb = new SXSSFWorkbook(settings.getInt(MAX_TO_WRITE_FIELD));
         SXSSFSheet sheet;
@@ -172,8 +181,13 @@ public class ExcelExporter {
      *
      * @param data
      */
-    public static void exportInResponseHTTP(JSONObject data) throws IOException {
-        HttpServletResponse response = (HttpServletResponse) data.get(RESPONSE_HTTP_FIELD);
+    public static void exportInResponseHTTP(JSONObject data) throws IOException, JSONException {
+        HttpServletResponse response = null;
+        try {
+            response = (HttpServletResponse) data.get(RESPONSE_HTTP_FIELD);
+        } catch (JSONException ex) {
+            Logger.getLogger(ExcelExporter.class.getName()).log(Level.SEVERE, null, ex);
+        }
         SXSSFWorkbook wb = (SXSSFWorkbook) data.get(WORKBOOK_FIELD);
         JSONObject settings = data.getJSONObject(SETTINGS_FIELD);
 
@@ -188,7 +202,7 @@ public class ExcelExporter {
     }
 
     public static JSONObject getDefaultSettings(String filename, int maxLength, int width,
-            String name, String medicalUnit) {
+            String name, String medicalUnit) throws JSONException {
         JSONObject result = new JSONObject();
         result.put(FILENAME_FIELD, filename);
         result.put(MAX_TO_WRITE_FIELD, maxLength);
@@ -199,11 +213,11 @@ public class ExcelExporter {
         return result;
     }
 
-    public static JSONObject getDefaultSettings() {
+    public static JSONObject getDefaultSettings() throws JSONException {
         return getDefaultSettings("filename_report.xlsx", 500, 20, "lodimed_report", "all");
     }
 
-    public static JSONObject getDefaultSettings(String filename, String name, String medicalUnit) {
+    public static JSONObject getDefaultSettings(String filename, String name, String medicalUnit) throws JSONException {
         JSONObject result = getDefaultSettings();
         result.put(FILENAME_FIELD, filename);
         result.put(NAME_REPORT_FIELD, name);
@@ -250,11 +264,16 @@ public class ExcelExporter {
     protected static void addSubtotal(SXSSFSheet sheet, JSONArray numericColumns,
             int initCol, int endCol, int initRow, int endRow) {
 
-        if (numericColumns.isEmpty()) {
+        if (numericColumns == null || numericColumns.length() == 0) {
             return;
         }
 
-        int firstNumericColumn = numericColumns.getInt(0);
+        int firstNumericColumn = 0;
+        try {
+            firstNumericColumn = numericColumns.getInt(0);
+        } catch (JSONException ex) {
+            Logger.getLogger(ExcelExporter.class.getName()).log(Level.SEVERE, null, ex);
+        }
         int subtotalRow = endRow + 1;
         SXSSFRow subtotal = null;
 
@@ -279,7 +298,14 @@ public class ExcelExporter {
             subtotal = sheet.createRow(subtotalRow);
         }
 
-        for (Object aux : numericColumns) {
+        //for (Object aux : numericColumns) {
+        for (int i = 0; i < numericColumns.length(); i++) {  
+        Object aux = null;
+            try {
+                aux = numericColumns.get(i);
+            } catch (JSONException ex) {
+                Logger.getLogger(ExcelExporter.class.getName()).log(Level.SEVERE, null, ex);
+            }
             numericColumn = Integer.valueOf(aux.toString());
 
             cell = subtotal.createCell(numericColumn);
@@ -291,7 +317,7 @@ public class ExcelExporter {
 
     }
 
-    public static void addDefualtHeader(SXSSFSheet sheet, JSONObject data) {
+    public static void addDefualtHeader(SXSSFSheet sheet, JSONObject data) throws JSONException {
         int initRow = data.optInt(INITIAL_ROW_HEADER_FIELD, DEFAULT_INITIAL_ROW_HEADER);
         SXSSFRow row = sheet.createRow(initRow);
 
@@ -333,7 +359,7 @@ public class ExcelExporter {
 
     }
 
-    public static void exportInDirectory(JSONObject data) throws IOException {
+    public static void exportInDirectory(JSONObject data) throws IOException, JSONException {
        
         SXSSFWorkbook wb = (SXSSFWorkbook) data.get(WORKBOOK_FIELD);
         JSONObject settings = data.getJSONObject(SETTINGS_FIELD);

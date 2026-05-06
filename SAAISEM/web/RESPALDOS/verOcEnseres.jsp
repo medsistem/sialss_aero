@@ -57,7 +57,7 @@
     <body onload="focusLocus();">
         <div class="container">
             <div class="row">
-                <h1>SIALSS_MULTI</h1>
+                <h1>SIALSS_AERO</h1>
                 <h4>Módulo - Sistema de Administración de Almacenes (SAA)</h4>
                 <%@include file="jspf/menuPrincipalCompra.jspf" %>
                 <h4>Ver OC Enseres</h4>

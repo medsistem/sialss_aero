@@ -85,11 +85,11 @@ try {
         <link href="css/topPadding.css" rel="stylesheet">
         <link href="css/datepicker3.css" rel="stylesheet">
         <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
-        <title>SIALSS_MULTI</title>
+        <title>SIALSS_AERO</title>
     </head>
     <body>
         <div class="container">
-            <h1>SIALSS_MULTI</h1>
+            <h1>SIALSS_AERO</h1>
             <h4>Módulo - Sistema de Administración de Almacenes (SAA)</h4>
 
             <%@include file="jspf/menuPrincipal.jspf" %>
@@ -141,7 +141,7 @@ try {
                             <label class="control-label col-lg-2" for="fecha_fin">Sistema</label>
                             <div class="col-lg-4">
                                 <input type="radio" id="radioS" name="radioS" checked="true" value="gnklite" > GNKLite
-                                <input type="radio" id="radioS" name="radioS" value="SIALSS_MULTI"> SIALS-SCR
+                                <input type="radio" id="radioS" name="radioS" value="SIALSS_AERO"> SIALS-SCR
                             </div>
                             <label class="control-label col-lg-2" for="fecha_fin">Base de datos</label>
                             <div class="col-lg-4">

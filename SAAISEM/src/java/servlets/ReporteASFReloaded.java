@@ -30,6 +30,7 @@ import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import org.json.JSONException;
 import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 
@@ -118,8 +119,13 @@ public class ReporteASFReloaded extends HttpServlet {
         String Proyecto = request.getParameter("proyecto");
         String AND = "";
         String SAVE_DIR = "ASFExcel";
-        org.json.JSONObject settings = ExcelExporter.getDefaultSettings(filename, 10000, 30,
-                "ASF", "AUTO SUFICIENCIA");
+        org.json.JSONObject settings = null;
+        try {
+            settings = ExcelExporter.getDefaultSettings(filename, 10000, 30,
+                    "ASF", "AUTO SUFICIENCIA");
+        } catch (JSONException ex) {
+            Logger.getLogger(ReporteASFReloaded.class.getName()).log(Level.SEVERE, null, ex);
+        }
 
         int meses = Integer.parseInt(request.getParameter("meses"));
         int prioridad = Integer.parseInt(request.getParameter("prioridad"));
@@ -191,6 +197,8 @@ public class ReporteASFReloaded extends HttpServlet {
             //Exporta el excel
             ExcelExporter.exportInResponseHTTP(data);
             //ExcelExporter.exportInDirectory(data);
+        } catch (JSONException ex) {
+            Logger.getLogger(ReporteASFReloaded.class.getName()).log(Level.SEVERE, null, ex);
         }
     }
 

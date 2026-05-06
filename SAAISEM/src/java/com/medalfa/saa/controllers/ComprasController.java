@@ -32,6 +32,7 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
 
 /**
@@ -96,8 +97,13 @@ public class ComprasController extends HttpServlet {
         String filename = "existenciasDisponibles_"+proyectoDescripcion+".xlsx";
         int proyecto = Integer.parseInt(request.getParameter("proyecto"));
         String SAVE_DIR = "ExistenciasDescarga";
-        JSONObject settings = ExcelExporter.getDefaultSettings(filename, 10000, 30,
-                "Existencias", "Existencias disponibles");
+        JSONObject settings = null;
+        try {
+            settings = ExcelExporter.getDefaultSettings(filename, 10000, 30,
+                    "Existencias", "Existencias disponibles");
+        } catch (JSONException ex) {
+            Logger.getLogger(ComprasController.class.getName()).log(Level.SEVERE, null, ex);
+        }
         String path = request.getServletContext().getRealPath("");
         String rutaCarpeta = path + File.separatorChar + SAVE_DIR;
         try (PreparedStatement ps = con.prepareStatement(ComprasQuerys.OBTENER_EXISTENCIAS_POR_PROYECTO)) 
@@ -125,6 +131,8 @@ public class ComprasController extends HttpServlet {
             //Exporta el excel
             ExcelExporter.exportInResponseHTTP(data);
             //ExcelExporter.exportInDirectory(data);
+        } catch (JSONException ex) {
+            Logger.getLogger(ComprasController.class.getName()).log(Level.SEVERE, null, ex);
         }
      }
     

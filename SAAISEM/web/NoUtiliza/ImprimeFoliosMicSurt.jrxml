@@ -90,7 +90,7 @@
 				<textElement textAlignment="Center">
 					<font fontName="Arial" size="10" isBold="true"/>
 				</textElement>
-				<text><![CDATA[SIALSS_MULTI]]></text>
+				<text><![CDATA[SIALSS_AERO]]></text>
 			</staticText>
 			<staticText>
 				<reportElement uuid="3c2104cd-fbac-4ec2-b1cb-1f5e158556c7" x="186" y="33" width="184" height="12"/>

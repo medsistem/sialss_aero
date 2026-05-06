@@ -71,11 +71,11 @@
         <link href="css/bootstrap.css" rel="stylesheet">
         <link href="css/cupertino/jquery-ui-1.10.3.custom.css" rel="stylesheet">
         <link href="css/sweetalert.css" rel="stylesheet" type="text/css"/>
-        <title>SAA SIALSS_MULTI</title>
+        <title>SAA SIALSS_AERO</title>
     </head>
     <body>
         <div class="container">
-            <h1>SIALSS_MULTI CEDIS CENTRAL</h1>
+            <h1>SIALSS_AERO CEDIS CENTRAL</h1>
             <h4>Módulo - Sistema de Administración de Almacenes (SAA)</h4>
             <%@include file="jspf/menuPrincipal.jspf" %>
             <form action="verificarCompraAuto.jsp" method="post">
