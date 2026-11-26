@@ -67,7 +67,8 @@
                     <div class="row" >
                         <label class="col-lg-1 col-md-1 col-sm-1" style="margin-top: 5px" for="loteKardex">Lote:</label> 
                         <div class="col-lg-2 col-md-2 col-sm-2" >
-                            <select class="form-control" id="loteKardex" onchange="cambiaLoteCadu(this);" ></select>
+                            <input type="text" class="form-control" id="loteBusqueda" placeholder="Escribe o elige el lote" autocomplete="off" title="Escribe parte del lote para filtrar la lista" />
+                            <select class="form-control hidden" id="loteKardex" onchange="cambiaLoteCadu(this);" ></select>
                         </div>
                         <label class="col-lg-1 col-md-1 col-sm-1" style="margin-top: 5px" for="caducidadKardex">Caducidad:</label> 
                         <div class="col-lg-2 col-md-2 col-sm-2" >
@@ -84,10 +85,9 @@
                         <div class="col-lg-1 col-md-1 col-sm-1" >
                             <button type="button" class="btn btn-block btn-primary" id="downloadKardex" ><span class="glyphicon glyphicon-save"></span></button>
                         </div>
-                        <% if (tipo.equals("1")) {
-                        %>
+                        <% if (tipo.equals("1")) { %>
                          <div class="hidden" >
-                            <button type="hidden" class="btn btn-block btn-primary" id="downloadKardex_1" ><span class="glyphicon glyphicon-save"></span></button>
+                            <button type="button" class="btn btn-block btn-primary" id="downloadKardex_1" ><span class="glyphicon glyphicon-save"></span></button>
                         </div>
                         <% } %> 
                     </div>
@@ -99,21 +99,22 @@
                     <br/>
                     <h4>Existencia Actual: <span id="existenciaResult" ></span></h4>
                     <br/>
-
-                    <div class="panel panel-info" style="overflow:scroll; width:100%;" >
+                    
+                    <div class="panel panel-info" >
                         <h3>Ingresos / Egresos</h3>
-                        <div class="panel-body table-responsive" >
-                            <div id="dynamic"></div>
+                        <div class="panel-body" >
+                            <div id="dynamic" class="table-responsive" style="overflow:scroll; width:100%;"></div>
                         </div>
                     </div>
-                      <% if (ingreso.equals("normal")) {%>
+                      <% if (ingreso.equals("normal")) { %>
                     
                     <div class="panel panel-info"  style="overflow:scroll; width:100%;">
                         <h3>Redistribución en Almacén</h3>
-                        <div class="panel-body table-responsive" >
-                            <div id="dynamicRedistribucion"></div>
+                        <div class="panel-body" >
+                            <div id="dynamicRedistribucion" class="table-responsive" style="overflow:scroll; width:100%;"></div>
                         </div>
                     </div>
+                     
                     <% } %> 
 
                 </div>
@@ -216,6 +217,10 @@
                 if (clave === "" || lote === "")
                 {
                     swal("Atención", "Favor de verificar criterios de búsqueda", "warning");
+
+                } else if ($("#loteKardex").val() === "-" || !$("#loteKardex").val())
+                {
+                    swal("Atención", "Elige un lote de la lista", "warning");
 
                 } else
                 {
@@ -325,6 +330,71 @@
 
             });
 
+
+            /* Autocompletar del lote: filtra las opciones del select #loteKardex (que sigue siendo
+               el que leen la búsqueda y las descargas) y al elegir una la selecciona en el select. */
+            function opcionesLote() {
+                var lista = [];
+                $("#loteKardex option").each(function (i) {
+                    if (this.value === "-") return;
+                    var cad = $("#caducidadKardex option").eq(i).text();
+                    lista.push({label: $(this).text() + "  ·  Cad. " + cad + "  ·  Folio " + this.value, value: $(this).text(), idLote: this.value, indice: i});
+                });
+                return lista;
+            }
+            function elegirLote(op) {
+                var sel = document.getElementById("loteKardex");
+                sel.selectedIndex = op.indice;
+                cambiaLoteCadu(sel);
+                $("#loteBusqueda").val(op.value);
+            }
+            $("#loteBusqueda").autocomplete({
+                minLength: 0,
+                delay: 0,
+                source: function (request, response) {
+                    var term = $.trim(request.term).toUpperCase();
+                    var lista = $.grep(opcionesLote(), function (op) {
+                        return term === "" || op.value.toUpperCase().indexOf(term) !== -1;
+                    });
+                    response(lista.slice(0, 100));
+                },
+                select: function (event, ui) {
+                    elegirLote(ui.item);
+                    return false;
+                }
+            }).on("focus click", function () {
+                if (!$(this).autocomplete("widget").is(":visible")) {
+                    $(this).autocomplete("search", $(this).val());
+                }
+            }).on("input", function () {
+                /* Si cambia el texto, el lote elegido deja de valer hasta que se elija otro. */
+                document.getElementById("loteKardex").selectedIndex = 0;
+                document.getElementById("caducidadKardex").selectedIndex = 0;
+                $("#origenKardex").val("");
+                $("#origenKardexId").val("");
+            }).on("keydown", function (e) {
+                if (e.which === 13) conciliarLote(true);
+            }).on("keyup", function (e) {
+                /* Escape regresa el texto anterior sin avisar: volver a ligar el texto con su lote. */
+                if (e.which === 27) conciliarLote(false);
+            }).on("autocompletechange", function () {
+                conciliarLote(false);
+            });
+            /* Si el texto escrito es exactamente un lote y aún no hay lote elegido, lo elige;
+               si ese lote tiene varios folios, abre la lista para escoger cuál. */
+            function conciliarLote(abrirLista) {
+                var $in = $("#loteBusqueda");
+                if ($("#loteKardex").val() !== "-" && $("#loteKardex option:selected").text() === $.trim($in.val())) return;
+                var term = $.trim($in.val()).toUpperCase();
+                if (term === "") return;
+                var exactos = $.grep(opcionesLote(), function (op) { return op.value.toUpperCase() === term; });
+                if (exactos.length === 1) {
+                    elegirLote(exactos[0]);
+                    $in.autocomplete("close");
+                } else if (abrirLista) {
+                    $in.autocomplete("search", $in.val());
+                }
+            }
 
             function cambiaLoteCadu(elemento) {
                 var indice = elemento.selectedIndex;
